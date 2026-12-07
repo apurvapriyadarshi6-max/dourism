@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+:root {
+  --sky-cyan: #7CE8F3;
+  --ice-blue: #C2F5F9;
+  --seafoam: #8AE4D0;
+  --mint-green: #9EE5B5;
+  --sage-mist: #B6DDA8;
+  --buttercream: #E9EEAB;
+  --warm-ivory: #F5F7DC;
+  --pure-white: #FFFFFF;
+  --alabaster: #EDF7F6;
+  --charcoal: #4A4A4A;
+}
+
+body {
+  color: var(--charcoal);
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg,
+    var(--sky-cyan) 0%,
+    var(--ice-blue) 22%,
+    var(--seafoam) 45%,
+    var(--mint-green) 65%,
+    var(--buttercream) 85%,
+    var(--warm-ivory) 100%
+  );
+  background-attachment: fixed;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+/* Reusable Transparent Glass Panels */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.36);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  box-shadow: 0 8px 32px rgba(74, 74, 74, 0.08);
+}
+
+.glass-panel-strong {
+  background: rgba(237, 247, 246, 0.62);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+}
+
+/* Sacred Mandala Slow Rotation */
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinReverseSlow {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-mandala {
+  animation: spinSlow 90s linear infinite;
+}
+
+.animate-mandala-reverse {
+  animation: spinReverseSlow 120s linear infinite;
+}
