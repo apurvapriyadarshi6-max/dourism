@@ -1,8 +1,68 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { DESTINATIONS } from "../data/destinations";
-import { Search, MapPin } from "lucide-react";
+import {
+  Search,
+  MapPin,
+  Compass,
+  Home,
+  Sparkles,
+  MessageCircle,
+  Star,
+  Quote,
+} from "lucide-react";
 import Layout, { SacredMandalaSVG } from "../components/Layout";
+
+const WHY_DOURISM_FEATURES = [
+  {
+    icon: Compass,
+    title: "Verified Local Guides",
+    description:
+      "Knowledgeable local storytellers who explain the sacred history, legends, and rituals of every temple and ghat.",
+  },
+  {
+    icon: Home,
+    title: "Family Homestays",
+    description:
+      "Clean, peaceful, and verified family homes near temples—ideal for families, solo seekers, and senior citizens.",
+  },
+  {
+    icon: Sparkles,
+    title: "Custom Yatra Plans",
+    description:
+      "No rushed group buses—flexible dates, private cabs, and spiritual itineraries tailored to your family's pace.",
+  },
+  {
+    icon: MessageCircle,
+    title: "Direct WhatsApp Support",
+    description:
+      "Transparent pricing with personal 1-on-1 human assistance from yatra planning to peaceful darshan.",
+  },
+];
+
+const PILGRIM_TESTIMONIALS = [
+  {
+    name: "Rajeshwar Sharma & Family",
+    origin: "Patna, Bihar",
+    yatra: "Kashi & Ayodhya Circuit",
+    quote:
+      "Traveling with elderly parents was effortless. Our local guide arranged smooth morning darshan at Kashi Vishwanath and our homestay felt just like a clean family home.",
+  },
+  {
+    name: "Ananya Deshmukh",
+    origin: "Pune, Maharashtra",
+    yatra: "Bodh Gaya & Rajgir Retreat",
+    quote:
+      "Unlike rushed group tours, DOURISM gave us quiet time at Mahabodhi Temple and Vulture Peak. Every historical story shared by our guide made the journey deeply meaningful.",
+  },
+  {
+    name: "Dr. Subhash Verma",
+    origin: "Lucknow, Uttar Pradesh",
+    yatra: "Gaya Ji & Vishnupad Pind Daan",
+    quote:
+      "From airport pickup to connecting us with an experienced local pandit and peaceful accommodation near Falgu river, everything was transparent and handled over WhatsApp.",
+  },
+];
 
 export default function HomePage() {
   const [country, setCountry] = useState("India");
@@ -22,7 +82,8 @@ export default function HomePage() {
 
   return (
     <Layout>
-      <main className="max-w-6xl mx-auto px-4 py-10 space-y-10">
+      <main className="max-w-6xl mx-auto px-4 py-8 sm:py-10 space-y-8 sm:space-y-12">
+        {/* Hero Search Section */}
         <section className="relative overflow-hidden glass-panel rounded-3xl p-6 sm:p-10 text-center space-y-6">
           <SacredMandalaSVG className="w-72 h-72 text-white/35 absolute -top-20 -right-20 animate-mandala pointer-events-none" />
 
@@ -70,6 +131,41 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* Why Choose DOURISM Section */}
+        <section className="space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 px-2">
+            <h2 className="text-lg sm:text-xl font-bold">
+              Why Travel With DOURISM?
+            </h2>
+            <span className="text-xs font-medium opacity-75">
+              Authentic local hospitality across Bihar & Uttar Pradesh
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {WHY_DOURISM_FEATURES.map((feature, index) => {
+              const IconComponent = feature.icon;
+              return (
+                <div
+                  key={index}
+                  className="glass-panel rounded-2xl p-5 flex flex-col justify-between space-y-3 transition-transform hover:-translate-y-0.5"
+                >
+                  <div className="w-10 h-10 rounded-xl glass-panel-strong flex items-center justify-center">
+                    <IconComponent className="w-5 h-5 text-[#4A4A4A]" />
+                  </div>
+                  <div className="space-y-1.5">
+                    <h3 className="text-base font-bold">{feature.title}</h3>
+                    <p className="text-xs opacity-85 leading-relaxed">
+                      {feature.description}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Destinations Header */}
         <div className="flex items-center justify-between px-2">
           <h2 className="text-xl font-bold">
             {stateFilter ? `${stateFilter} Destinations` : "Featured UP & Bihar Destinations"}
@@ -79,6 +175,7 @@ export default function HomePage() {
           </span>
         </div>
 
+        {/* Destinations Grid */}
         {filteredPlaces.length === 0 ? (
           <div className="glass-panel rounded-3xl p-10 text-center space-y-2">
             <p className="text-lg font-semibold">No matching destination found</p>
@@ -128,6 +225,57 @@ export default function HomePage() {
             ))}
           </section>
         )}
+
+        {/* Pilgrim Testimonials Section */}
+        <section className="space-y-5 pt-2">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 px-2">
+            <div className="space-y-1">
+              <span className="inline-block text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full bg-white/55">
+                Pilgrim Voices
+              </span>
+              <h2 className="text-2xl font-bold">
+                Stories From Sacred Journeys
+              </h2>
+            </div>
+            <p className="text-xs sm:text-sm opacity-80">
+              Experiences shared by families & seekers across India
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {PILGRIM_TESTIMONIALS.map((item, idx) => (
+              <div
+                key={idx}
+                className="glass-panel rounded-3xl p-6 flex flex-col justify-between space-y-5 transition-transform hover:-translate-y-0.5"
+              >
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-1 text-[#4A4A4A]">
+                      {Array.from({ length: 5 }).map((_, starIdx) => (
+                        <Star
+                          key={starIdx}
+                          className="w-4 h-4 fill-[#4A4A4A] text-[#4A4A4A]"
+                        />
+                      ))}
+                    </div>
+                    <Quote className="w-5 h-5 opacity-40" />
+                  </div>
+
+                  <p className="text-sm leading-relaxed opacity-90">
+                    "{item.quote}"
+                  </p>
+                </div>
+
+                <div className="pt-3 border-t border-white/60 space-y-1">
+                  <div className="text-sm font-bold">{item.name}</div>
+                  <div className="text-xs opacity-75">
+                    {item.origin} • {item.yatra}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
       </main>
     </Layout>
   );
