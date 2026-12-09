@@ -6,7 +6,6 @@ import {
   ArrowLeft,
   MessageCircle,
   Mail,
-  Sparkles,
   CheckCircle2,
   Compass,
   Home,
@@ -157,12 +156,16 @@ export default function App() {
       )}
 
       {/* Navbar */}
-      <header className="sticky top-0 z-30 glass-panel px-6 py-4 flex items-center justify-between">
+      <header className="sticky top-0 z-30 glass-panel px-6 py-3 flex items-center justify-between">
         <div
           onClick={() => setSelectedPlace(null)}
-          className="flex items-center gap-2.5 cursor-pointer"
+          className="flex items-center gap-3 cursor-pointer"
         >
-          <Sparkles className="w-6 h-6 text-[#4A4A4A]" />
+          <img
+            src="/images/logo.png"
+            alt="DOURISM Logo"
+            className="h-11 w-auto object-contain rounded-lg"
+          />
           <span className="text-2xl font-bold tracking-widest text-[#4A4A4A]">
             DOURISM
           </span>
@@ -423,8 +426,12 @@ export default function App() {
         <div className="max-w-6xl mx-auto px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Brand & Direct Contact */}
           <div className="space-y-3">
-            <div className="flex items-center gap-2">
-              <Sparkles className="w-5 h-5" />
+            <div className="flex items-center gap-2.5">
+              <img
+                src="/images/logo.png"
+                alt="DOURISM Logo"
+                className="h-9 w-auto object-contain rounded-md"
+              />
               <span className="text-xl font-bold tracking-widest">DOURISM</span>
             </div>
             <p className="text-sm opacity-85 leading-relaxed">
