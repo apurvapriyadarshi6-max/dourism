@@ -15,7 +15,7 @@ import {
 
 const WHATSAPP_NUMBER = "919234949178";
 const DISPLAY_PHONE = "+91 92349 49178";
-const COMPANY_EMAIL = "apurva.explore@gmail.com";
+const COMPANY_EMAIL = "dourism.contact@gmail.com";
 
 function SacredMandalaSVG({ className = "" }) {
   return (
@@ -532,7 +532,7 @@ export default function App() {
 
             <p className="text-xs sm:text-sm opacity-85">
               {activeModal === "guide" &&
-                "Share your city, languages spoken, and guiding availability. Your application goes straight to apurva.explore@gmail.com or WhatsApp."}
+                "Share your city, languages spoken, and guiding availability. Your application goes straight to dourism.contact@gmail.com or WhatsApp."}
               {activeModal === "homestay" &&
                 "List your spare rooms or house for spiritual travelers in Bihar & UP. Send your property details below."}
               {activeModal === "contact" &&
