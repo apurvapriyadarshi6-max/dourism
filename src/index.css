@@ -13,6 +13,14 @@
   --charcoal: #4A4A4A;
 }
 
+/* Prevent horizontal overflow on small mobile screens */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
 body {
   color: var(--charcoal);
   min-height: 100vh;
@@ -27,6 +35,20 @@ body {
   );
   background-attachment: fixed;
   font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+/* Prevent iOS Safari auto-zoom on input, select, and textarea focus */
+@media screen and (max-width: 1024px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Smooth momentum scrolling on touch devices */
+* {
+  -webkit-overflow-scrolling: touch;
 }
 
 /* Reusable Transparent Glass Panels */

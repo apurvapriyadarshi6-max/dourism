@@ -1,5 +1,6 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Mail, Phone, Compass, Home, MessageCircle } from "lucide-react";
+import { Mail, Phone, Compass, Home, MessageCircle, Menu, X } from "lucide-react";
 
 export const WHATSAPP_NUMBER = "919234949178";
 export const DISPLAY_PHONE = "+91 92349 49178";
@@ -44,12 +45,14 @@ export function SacredMandalaSVG({ className = "" }) {
 }
 
 export default function Layout({ children, backgroundImage = null }) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   return (
     <div className="relative min-h-screen flex flex-col justify-between overflow-x-hidden text-[#4A4A4A]">
       {/* Fixed Sacred Mandala Watermarks */}
       <div className="fixed inset-0 pointer-events-none -z-20 overflow-hidden">
-        <SacredMandalaSVG className="w-[540px] h-[540px] text-white/45 absolute -top-32 -left-32 animate-mandala" />
-        <SacredMandalaSVG className="w-[620px] h-[620px] text-white/35 absolute -bottom-40 -right-40 animate-mandala-reverse" />
+        <SacredMandalaSVG className="w-[340px] h-[340px] sm:w-[540px] sm:h-[540px] text-white/45 absolute -top-24 -left-24 animate-mandala" />
+        <SacredMandalaSVG className="w-[380px] h-[380px] sm:w-[620px] sm:h-[620px] text-white/35 absolute -bottom-28 -right-28 animate-mandala-reverse" />
       </div>
 
       {/* Dynamic Page Background + Pastel Translucent Veil */}
@@ -66,45 +69,108 @@ export default function Layout({ children, backgroundImage = null }) {
               backdropFilter: "blur(6px)",
             }}
           />
-          <SacredMandalaSVG className="w-[460px] h-[460px] text-white/30 absolute top-12 right-8 animate-mandala pointer-events-none" />
+          <SacredMandalaSVG className="w-[320px] h-[320px] sm:w-[460px] sm:h-[460px] text-white/30 absolute top-12 right-4 sm:right-8 animate-mandala pointer-events-none" />
         </div>
       )}
 
-      {/* Navbar */}
-      <header className="sticky top-0 z-30 glass-panel px-6 py-3 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-3">
-          <img
-            src="/images/logo.png"
-            alt="DOURISM Logo"
-            className="h-12 w-auto object-contain rounded-lg"
-          />
-          <span className="text-2xl font-bold tracking-widest text-[#4A4A4A]">
-            DOURISM
-          </span>
-        </Link>
-
-        <div className="flex items-center gap-3">
+      {/* Responsive Navbar (Mobile + Tablet + Desktop) */}
+      <header className="sticky top-0 z-30 glass-panel px-4 sm:px-6 py-3">
+        <div className="max-w-6xl mx-auto flex items-center justify-between">
           <Link
             to="/"
-            className="hidden sm:inline-block text-xs sm:text-sm font-medium px-3.5 py-1.5 rounded-full bg-white/55 hover:bg-white/80 transition"
+            onClick={() => setMobileMenuOpen(false)}
+            className="flex items-center gap-2.5 sm:gap-3"
           >
-            Destinations
+            <img
+              src="/images/logo.png"
+              alt="DOURISM Logo"
+              className="h-10 sm:h-12 w-auto object-contain rounded-lg"
+            />
+            <span className="text-xl sm:text-2xl font-bold tracking-widest text-[#4A4A4A]">
+              DOURISM
+            </span>
           </Link>
-          <Link
-            to="/contact"
-            className="text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full bg-white/80 hover:bg-white transition"
+
+          {/* Desktop & Tablet Navigation */}
+          <nav className="hidden md:flex items-center gap-2.5">
+            <Link
+              to="/"
+              className="text-sm font-medium px-3.5 py-2 rounded-full bg-white/55 hover:bg-white/85 transition"
+            >
+              Destinations
+            </Link>
+            <Link
+              to="/join-guide"
+              className="text-sm font-medium px-3.5 py-2 rounded-full bg-white/55 hover:bg-white/85 transition"
+            >
+              Join as Guide
+            </Link>
+            <Link
+              to="/list-homestay"
+              className="text-sm font-medium px-3.5 py-2 rounded-full bg-white/55 hover:bg-white/85 transition"
+            >
+              List Homestay
+            </Link>
+            <Link
+              to="/contact"
+              className="text-sm font-semibold px-4 py-2 rounded-full bg-white/85 hover:bg-white transition shadow-sm"
+            >
+              Contact Us
+            </Link>
+          </nav>
+
+          {/* Mobile Menu Toggle Button */}
+          <button
+            type="button"
+            aria-label="Toggle Menu"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="md:hidden p-2.5 rounded-xl bg-white/75 hover:bg-white transition cursor-pointer"
           >
-            Contact Us
-          </Link>
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
+
+        {/* Mobile Dropdown Menu */}
+        {mobileMenuOpen && (
+          <nav className="md:hidden mt-3 pt-3 border-t border-white/60 flex flex-col gap-2">
+            <Link
+              to="/"
+              onClick={() => setMobileMenuOpen(false)}
+              className="px-4 py-3 rounded-xl bg-white/70 font-semibold text-sm"
+            >
+              All Destinations (UP & Bihar)
+            </Link>
+            <Link
+              to="/join-guide"
+              onClick={() => setMobileMenuOpen(false)}
+              className="px-4 py-3 rounded-xl bg-white/70 font-semibold text-sm flex items-center gap-2"
+            >
+              <Compass className="w-4 h-4" /> Join as a Local / Part-Time Guide
+            </Link>
+            <Link
+              to="/list-homestay"
+              onClick={() => setMobileMenuOpen(false)}
+              className="px-4 py-3 rounded-xl bg-white/70 font-semibold text-sm flex items-center gap-2"
+            >
+              <Home className="w-4 h-4" /> Rent Your Home as a Homestay
+            </Link>
+            <Link
+              to="/contact"
+              onClick={() => setMobileMenuOpen(false)}
+              className="px-4 py-3 rounded-xl bg-white font-bold text-sm flex items-center gap-2"
+            >
+              <Mail className="w-4 h-4" /> Contact Us
+            </Link>
+          </nav>
+        )}
       </header>
 
       {/* Active Route Content */}
       <div className="flex-grow">{children}</div>
 
-      {/* Footer with Links to Separate Form Pages */}
-      <footer className="mt-16 glass-panel border-t border-white/70">
-        <div className="max-w-6xl mx-auto px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+      {/* Responsive Footer (1 col Mobile, 2 col Tablet, 3 col Desktop) */}
+      <footer className="mt-12 sm:mt-16 glass-panel border-t border-white/70">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           <div className="space-y-3">
             <Link to="/" className="flex items-center gap-2.5">
               <img
@@ -117,12 +183,12 @@ export default function Layout({ children, backgroundImage = null }) {
             <p className="text-sm opacity-85 leading-relaxed">
               Curating soulful spiritual journeys across Bihar and Uttar Pradesh with trusted local hospitality.
             </p>
-            <div className="space-y-1.5 pt-1 text-sm font-medium">
-              <a href={`mailto:${COMPANY_EMAIL}`} className="flex items-center gap-2 hover:underline">
-                <Mail className="w-4 h-4" /> {COMPANY_EMAIL}
+            <div className="space-y-2 pt-1 text-sm font-medium">
+              <a href={`mailto:${COMPANY_EMAIL}`} className="flex items-center gap-2 hover:underline break-all">
+                <Mail className="w-4 h-4 shrink-0" /> {COMPANY_EMAIL}
               </a>
               <a href={`tel:+${WHATSAPP_NUMBER}`} className="flex items-center gap-2 hover:underline">
-                <Phone className="w-4 h-4" /> {DISPLAY_PHONE}
+                <Phone className="w-4 h-4 shrink-0" /> {DISPLAY_PHONE}
               </a>
             </div>
           </div>
@@ -135,7 +201,7 @@ export default function Layout({ children, backgroundImage = null }) {
             <div className="flex flex-col gap-2.5 pt-1">
               <Link
                 to="/join-guide"
-                className="glass-panel-strong px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2 hover:bg-white/90 transition"
+                className="glass-panel-strong px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-2 hover:bg-white/90 transition"
               >
                 <Compass className="w-4 h-4 shrink-0" />
                 Join as a Local / Part-Time Guide
@@ -143,7 +209,7 @@ export default function Layout({ children, backgroundImage = null }) {
 
               <Link
                 to="/list-homestay"
-                className="glass-panel-strong px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2 hover:bg-white/90 transition"
+                className="glass-panel-strong px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-2 hover:bg-white/90 transition"
               >
                 <Home className="w-4 h-4 shrink-0" />
                 Rent Your Home as a Homestay
@@ -151,7 +217,7 @@ export default function Layout({ children, backgroundImage = null }) {
             </div>
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-3 sm:col-span-2 lg:col-span-1">
             <h3 className="text-base font-bold uppercase tracking-wider">Need Assistance?</h3>
             <p className="text-xs opacity-80">
               Reach our travel desk directly via Mail, WhatsApp, or our dedicated contact page.
@@ -159,7 +225,7 @@ export default function Layout({ children, backgroundImage = null }) {
             <div className="flex flex-col gap-2.5 pt-1">
               <Link
                 to="/contact"
-                className="px-4 py-2.5 rounded-xl text-sm font-semibold bg-white/85 hover:bg-white transition flex items-center justify-center gap-2 shadow-sm"
+                className="px-4 py-3 rounded-xl text-sm font-semibold bg-white/85 hover:bg-white transition flex items-center justify-center gap-2 shadow-sm"
               >
                 <Mail className="w-4 h-4" /> Contact Us Page
               </Link>
@@ -168,7 +234,7 @@ export default function Layout({ children, backgroundImage = null }) {
                 href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Namaste DOURISM! I have a travel inquiry.")}`}
                 target="_blank"
                 rel="noreferrer"
-                className="px-4 py-2.5 rounded-xl text-sm font-semibold bg-[#9EE5B5]/85 hover:bg-[#9EE5B5] transition flex items-center justify-center gap-2"
+                className="px-4 py-3 rounded-xl text-sm font-semibold bg-[#9EE5B5]/85 hover:bg-[#9EE5B5] transition flex items-center justify-center gap-2"
               >
                 <MessageCircle className="w-4 h-4" /> Chat on WhatsApp ({DISPLAY_PHONE})
               </a>
@@ -176,7 +242,7 @@ export default function Layout({ children, backgroundImage = null }) {
           </div>
         </div>
 
-        <div className="border-t border-white/50 py-4 text-center text-xs opacity-75">
+        <div className="border-t border-white/50 py-4 px-4 text-center text-xs opacity-75">
           © {new Date().getFullYear()} DOURISM • Bihar & Uttar Pradesh Spiritual Tourism
         </div>
       </footer>
