@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { DESTINATIONS } from "../data/destinations";
 import {
@@ -11,7 +11,12 @@ import {
   Star,
   Quote,
 } from "lucide-react";
-import Layout, { SacredMandalaSVG } from "../components/Layout";
+import Layout, {
+  SacredMandalaSVG,
+  WHATSAPP_NUMBER,
+  COMPANY_EMAIL,
+} from "../components/Layout";
+import { usePageSEO } from "../utils/seo";
 
 const WHY_DOURISM_FEATURES = [
   {
@@ -68,6 +73,44 @@ export default function HomePage() {
   const [country, setCountry] = useState("India");
   const [stateFilter, setStateFilter] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
+
+  const homeSchema = useMemo(
+    () => ({
+      "@context": "https://schema.org",
+      "@type": "TravelAgency",
+      name: "DOURISM",
+      url: "https://www.dourism.com/",
+      logo: "https://www.dourism.com/images/logo.png",
+      image: "https://www.dourism.com/images/logo.png",
+      description:
+        "Spiritual and cultural tourism platform offering custom yatra packages, verified local guides, and family homestays across Bihar and Uttar Pradesh.",
+      telephone: `+${WHATSAPP_NUMBER}`,
+      email: COMPANY_EMAIL,
+      areaServed: ["Bihar", "Uttar Pradesh", "India"],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Spiritual Yatra Destinations",
+        itemListElement: DESTINATIONS.map((place, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: place.name,
+          url: `https://www.dourism.com/place/${place.id}`,
+        })),
+      },
+    }),
+    []
+  );
+
+  usePageSEO({
+    title: "DOURISM • Sacred Journeys, Local Guides & Homestays in Bihar & UP",
+    description:
+      "Book customized spiritual yatra packages, verified local guides, and family homestays across Bodh Gaya, Gaya Ji, Rajgir, Varanasi, Ayodhya, Prayagraj, and Vrindavan with DOURISM.",
+    keywords:
+      "DOURISM, Bihar spiritual tourism, UP pilgrimage packages, Bodh Gaya tour, Kashi Varanasi guide, Ayodhya Ram Mandir package, Gaya Ji Pind Daan, family homestay Bihar UP",
+    canonicalPath: "/",
+    ogImage: "https://www.dourism.com/images/logo.png",
+    schema: homeSchema,
+  });
 
   const filteredPlaces = DESTINATIONS.filter((place) => {
     const matchesCountry = place.country.toLowerCase() === country.toLowerCase();
