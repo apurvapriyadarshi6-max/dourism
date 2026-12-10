@@ -36,7 +36,7 @@ export default function BlogPostPage() {
         "@context": "https://schema.org",
         "@type": "BlogPosting",
         headline: post.title,
-        description: post.metaDescription,
+        description: post.metaDescription || post.excerpt,
         image: `https://www.dourism.com${post.coverImage}`,
         url: `https://www.dourism.com/blog/${post.slug}`,
         datePublished: post.publishedDate,
@@ -59,7 +59,7 @@ export default function BlogPostPage() {
       },
     ];
 
-    if (post.faqs && post.faqs.length > 0) {
+    if (Array.isArray(post.faqs) && post.faqs.length > 0) {
       schemas.push({
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -79,8 +79,10 @@ export default function BlogPostPage() {
 
   usePageSEO({
     title: post ? `${post.title} | DOURISM` : "Article Not Found | DOURISM",
-    description: post ? post.metaDescription : "DOURISM spiritual travel blog.",
-    keywords: post ? post.keywords : "",
+    description: post
+      ? post.metaDescription || post.excerpt
+      : "DOURISM spiritual travel blog.",
+    keywords: post ? post.keywords || "" : "",
     canonicalPath: post ? `/blog/${post.slug}` : "/blog",
     ogImage: post
       ? `https://www.dourism.com${post.coverImage}`
@@ -153,44 +155,65 @@ export default function BlogPostPage() {
               {post.excerpt}
             </p>
 
-            {/* Article Sections */}
+            {/* Article Sections (Safely supports both `sections` and `content`) */}
             <div className="space-y-8 pt-2">
-              {post.sections.map((sec, idx) => (
-                <section key={idx} className="space-y-3">
-                  <h2 className="text-xl sm:text-2xl font-bold">{sec.heading}</h2>
-                  {sec.paragraphs.map((para, pIdx) => (
-                    <p key={pIdx} className="text-sm sm:text-base leading-relaxed opacity-90">
+              {Array.isArray(post.sections) && post.sections.length > 0
+                ? post.sections.map((sec, idx) => (
+                    <section key={idx} className="space-y-3">
+                      <h2 className="text-xl sm:text-2xl font-bold">
+                        {sec.heading}
+                      </h2>
+                      {Array.isArray(sec.paragraphs) &&
+                        sec.paragraphs.map((para, pIdx) => (
+                          <p
+                            key={pIdx}
+                            className="text-sm sm:text-base leading-relaxed opacity-90"
+                          >
+                            {para}
+                          </p>
+                        ))}
+                      {Array.isArray(sec.bullets) && (
+                        <ul className="space-y-2 pt-1">
+                          {sec.bullets.map((bullet, bIdx) => (
+                            <li
+                              key={bIdx}
+                              className="glass-panel-strong rounded-xl p-3.5 text-sm flex items-start gap-2.5"
+                            >
+                              <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
+                              <span>{bullet}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </section>
+                  ))
+                : Array.isArray(post.content) &&
+                  post.content.map((para, idx) => (
+                    <p
+                      key={idx}
+                      className="text-sm sm:text-base leading-relaxed opacity-90"
+                    >
                       {para}
                     </p>
                   ))}
-                  {sec.bullets && (
-                    <ul className="space-y-2 pt-1">
-                      {sec.bullets.map((bullet, bIdx) => (
-                        <li
-                          key={bIdx}
-                          className="glass-panel-strong rounded-xl p-3.5 text-sm flex items-start gap-2.5"
-                        >
-                          <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
-                          <span>{bullet}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </section>
-              ))}
             </div>
 
             {/* FAQ Section (Boosts Google Rich Results) */}
-            {post.faqs && post.faqs.length > 0 && (
+            {Array.isArray(post.faqs) && post.faqs.length > 0 && (
               <section className="pt-6 border-t border-white/60 space-y-4">
                 <h2 className="text-xl sm:text-2xl font-bold flex items-center gap-2">
                   <HelpCircle className="w-5 h-5" /> Frequently Asked Questions
                 </h2>
                 <div className="space-y-3">
                   {post.faqs.map((faq, fIdx) => (
-                    <div key={fIdx} className="glass-panel-strong rounded-2xl p-4 sm:p-5 space-y-1.5">
+                    <div
+                      key={fIdx}
+                      className="glass-panel-strong rounded-2xl p-4 sm:p-5 space-y-1.5"
+                    >
                       <h3 className="font-bold text-base">{faq.question}</h3>
-                      <p className="text-sm opacity-85 leading-relaxed">{faq.answer}</p>
+                      <p className="text-sm opacity-85 leading-relaxed">
+                        {faq.answer}
+                      </p>
                     </div>
                   ))}
                 </div>
@@ -208,10 +231,12 @@ export default function BlogPostPage() {
                   <MapPin className="w-3.5 h-3.5" /> Plan This Yatra
                 </span>
                 <h3 className="text-xl sm:text-2xl font-bold">
-                  {relatedPlace.name} Packages ({relatedPlace.packages[0].price} onwards)
+                  {relatedPlace.name} Packages (
+                  {relatedPlace.packages?.[0]?.price || "Custom"} onwards)
                 </h3>
                 <p className="text-xs sm:text-sm opacity-85">
-                  Includes verified local guide, clean family stay, and custom itinerary.
+                  Includes verified local guide, clean family stay, and custom
+                  itinerary.
                 </p>
               </div>
 
