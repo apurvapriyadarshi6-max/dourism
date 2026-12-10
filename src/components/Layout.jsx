@@ -9,6 +9,7 @@ import {
   Menu,
   X,
   BookOpen,
+  MapPin,
 } from "lucide-react";
 
 export const WHATSAPP_NUMBER = "919234949178";
@@ -101,12 +102,24 @@ export default function Layout({ children, backgroundImage = null }) {
           </Link>
 
           {/* Desktop & Tablet Navigation */}
-          <nav className="hidden md:flex items-center gap-2">
+          <nav className="hidden lg:flex items-center gap-1.5">
             <Link
               to="/"
               className="text-sm font-medium px-3.5 py-2 rounded-full bg-white/55 hover:bg-white/85 transition"
             >
               Destinations
+            </Link>
+            <Link
+              to="/homestays"
+              className="text-sm font-medium px-3.5 py-2 rounded-full bg-white/55 hover:bg-white/85 transition"
+            >
+              Find Homestays
+            </Link>
+            <Link
+              to="/guides"
+              className="text-sm font-medium px-3.5 py-2 rounded-full bg-white/55 hover:bg-white/85 transition"
+            >
+              Local Guides
             </Link>
             <Link
               to="/blog"
@@ -134,26 +147,40 @@ export default function Layout({ children, backgroundImage = null }) {
             </Link>
           </nav>
 
-          {/* Mobile Menu Toggle Button */}
+          {/* Mobile & Tablet Menu Toggle Button */}
           <button
             type="button"
             aria-label="Toggle Menu"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2.5 rounded-xl bg-white/75 hover:bg-white transition cursor-pointer"
+            className="lg:hidden p-2.5 rounded-xl bg-white/75 hover:bg-white transition cursor-pointer"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
 
-        {/* Mobile Dropdown Menu */}
+        {/* Mobile & Tablet Dropdown Menu */}
         {mobileMenuOpen && (
-          <nav className="md:hidden mt-3 pt-3 border-t border-white/60 flex flex-col gap-2">
+          <nav className="lg:hidden mt-3 pt-3 border-t border-white/60 flex flex-col gap-2">
             <Link
               to="/"
               onClick={() => setMobileMenuOpen(false)}
-              className="px-4 py-3 rounded-xl bg-white/70 font-semibold text-sm"
+              className="px-4 py-3 rounded-xl bg-white/70 font-semibold text-sm flex items-center gap-2"
             >
-              All Destinations (UP & Bihar)
+              <MapPin className="w-4 h-4" /> All Destinations (UP & Bihar)
+            </Link>
+            <Link
+              to="/homestays"
+              onClick={() => setMobileMenuOpen(false)}
+              className="px-4 py-3 rounded-xl bg-white/70 font-semibold text-sm flex items-center gap-2"
+            >
+              <Home className="w-4 h-4" /> Find Family Homestays
+            </Link>
+            <Link
+              to="/guides"
+              onClick={() => setMobileMenuOpen(false)}
+              className="px-4 py-3 rounded-xl bg-white/70 font-semibold text-sm flex items-center gap-2"
+            >
+              <Compass className="w-4 h-4" /> Book Verified Local Guides
             </Link>
             <Link
               to="/blog"
@@ -216,11 +243,27 @@ export default function Layout({ children, backgroundImage = null }) {
           </div>
 
           <div className="space-y-3">
-            <h3 className="text-base font-bold uppercase tracking-wider">Partner With Us</h3>
+            <h3 className="text-base font-bold uppercase tracking-wider">Explore & Partner</h3>
             <p className="text-xs opacity-80">
-              Earn by sharing your local heritage or welcoming travelers to your home.
+              Book verified stays & local guides, or partner with us to host pilgrims.
             </p>
             <div className="flex flex-col gap-2.5 pt-1">
+              <Link
+                to="/homestays"
+                className="glass-panel-strong px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-2 hover:bg-white/90 transition"
+              >
+                <Home className="w-4 h-4 shrink-0" />
+                Find Family Homestays
+              </Link>
+
+              <Link
+                to="/guides"
+                className="glass-panel-strong px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-2 hover:bg-white/90 transition"
+              >
+                <Compass className="w-4 h-4 shrink-0" />
+                Book Verified Local Guides
+              </Link>
+
               <Link
                 to="/join-guide"
                 className="glass-panel-strong px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-2 hover:bg-white/90 transition"
@@ -268,6 +311,12 @@ export default function Layout({ children, backgroundImage = null }) {
         <div className="border-t border-white/50 py-4 px-4 text-center text-xs opacity-80 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
           <span>© {new Date().getFullYear()} DOURISM • Bihar & Uttar Pradesh Spiritual Tourism</span>
           <span className="hidden sm:inline">•</span>
+          <Link to="/homestays" className="hover:underline font-semibold">
+            Find Homestays
+          </Link>
+          <Link to="/guides" className="hover:underline font-semibold">
+            Local Guides
+          </Link>
           <Link to="/blog" className="hover:underline font-semibold">
             Travel Blog
           </Link>
