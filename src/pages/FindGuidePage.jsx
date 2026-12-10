@@ -10,6 +10,7 @@ import {
   MessageCircle,
   Search,
   UserPlus,
+  X,
 } from "lucide-react";
 import Layout, { SacredMandalaSVG, WHATSAPP_NUMBER } from "../components/Layout";
 import { usePageSEO } from "../utils/seo";
@@ -76,43 +77,53 @@ export default function FindGuidePage() {
 
   return (
     <Layout>
-      <main className="max-w-6xl mx-auto px-4 py-8 sm:py-10 space-y-8">
+      <main className="max-w-6xl mx-auto px-3 sm:px-4 py-4 sm:py-10 space-y-4 sm:space-y-8">
         {/* Hero Header */}
-        <section className="relative overflow-hidden glass-panel rounded-3xl p-6 sm:p-10 text-center space-y-5">
-          <SacredMandalaSVG className="w-72 h-72 text-white/35 absolute -top-20 -right-20 animate-mandala pointer-events-none" />
+        <section className="relative overflow-hidden glass-panel rounded-2xl sm:rounded-3xl p-4 sm:p-10 text-center space-y-3 sm:space-y-5">
+          <SacredMandalaSVG className="w-52 h-52 sm:w-72 sm:h-72 text-white/35 absolute -top-16 -right-16 sm:-top-20 sm:-right-20 animate-mandala pointer-events-none" />
 
-          <div className="relative z-10 space-y-3">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest px-3.5 py-1 rounded-full bg-white/60">
-              <Compass className="w-3.5 h-3.5" /> Local Storytellers & Ritual Experts
+          <div className="relative z-10 space-y-1.5 sm:space-y-3">
+            <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-semibold uppercase tracking-widest px-2.5 py-0.5 sm:px-3.5 sm:py-1 rounded-full bg-white/60">
+              <Compass className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> Local Storytellers & Ritual Experts
             </span>
-            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight">
+            <h1 className="text-2xl sm:text-5xl font-bold tracking-tight leading-tight">
               Book Verified Local Temple & Heritage Guides
             </h1>
-            <p className="max-w-2xl mx-auto text-sm sm:text-base opacity-90">
+            <p className="max-w-2xl mx-auto text-xs sm:text-base opacity-90 line-clamp-2 sm:line-clamp-none">
               Skip touts and rushed tours—walk with knowledgeable local guides who explain sacred history, darshan timings, and authentic rituals with transparent pricing.
             </p>
           </div>
 
-          {/* Search & City Filter */}
-          <div className="relative z-10 max-w-3xl mx-auto space-y-3 pt-1">
+          {/* Search & Horizontal City Filter */}
+          <div className="relative z-10 max-w-3xl mx-auto space-y-2.5 sm:space-y-3 pt-1">
             <div className="relative">
-              <Search className="w-4 h-4 absolute left-3.5 top-3.5 opacity-60" />
+              <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4 absolute left-3 sm:left-3.5 top-2.5 sm:top-3.5 opacity-60" />
               <input
                 type="text"
-                placeholder="Search by city, language, or specialty (e.g. Pind Daan, English, Buddhist, Kashi)..."
+                placeholder="Search city, language, or specialty (Pind Daan, English, Kashi)..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full glass-panel-strong rounded-xl pl-10 pr-4 py-3 text-sm outline-none placeholder:text-[#4A4A4A]/60"
+                className="w-full glass-panel-strong rounded-xl pl-8 sm:pl-10 pr-8 sm:pr-10 py-2 sm:py-3 text-xs sm:text-sm outline-none placeholder:text-[#4A4A4A]/60"
               />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  aria-label="Clear search"
+                  className="absolute right-2.5 top-2 sm:top-3 p-0.5 rounded-full hover:bg-white/60 transition cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5 sm:w-4 sm:h-4 opacity-70" />
+                </button>
+              )}
             </div>
 
-            <div className="flex flex-wrap justify-center gap-2">
+            <div className="flex sm:flex-wrap sm:justify-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 sm:pb-0 no-scrollbar">
               {cities.map((city) => (
                 <button
                   key={city}
                   type="button"
                   onClick={() => setCityFilter(city)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
+                  className={`shrink-0 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition cursor-pointer ${
                     cityFilter === city
                       ? "bg-white shadow-sm"
                       : "bg-white/55 hover:bg-white/85"
@@ -126,75 +137,96 @@ export default function FindGuidePage() {
         </section>
 
         {/* Results Header */}
-        <div className="flex items-center justify-between px-2">
-          <h2 className="text-lg sm:text-xl font-bold">
+        <div className="flex items-center justify-between px-1 sm:px-2">
+          <h2 className="text-base sm:text-xl font-bold">
             {cityFilter === "All"
               ? "All Verified Local Guides"
               : `Local Guides in ${cityFilter}`}
           </h2>
-          <span className="text-xs font-semibold px-3 py-1 rounded-full glass-panel">
+          <span className="text-[11px] sm:text-xs font-semibold px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full glass-panel">
             {filteredGuides.length}{" "}
             {filteredGuides.length === 1 ? "Guide" : "Guides"}
           </span>
         </div>
 
-        {/* Guides Grid */}
+        {/* Guides Grid (2-Column Compact on Mobile -> 4 Guides Visible at Once!) */}
         {filteredGuides.length === 0 ? (
-          <div className="glass-panel rounded-3xl p-10 text-center space-y-3">
-            <p className="text-lg font-bold">No matching local guide found</p>
+          <div className="glass-panel rounded-2xl sm:rounded-3xl p-8 sm:p-10 text-center space-y-2.5 sm:space-y-3">
+            <p className="text-base sm:text-lg font-bold">No matching local guide found</p>
             <button
               type="button"
               onClick={() => {
                 setCityFilter("All");
                 setSearchQuery("");
               }}
-              className="px-5 py-2.5 rounded-xl bg-white/85 text-sm font-semibold cursor-pointer"
+              className="px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-white/85 text-xs sm:text-sm font-semibold cursor-pointer"
             >
               Show All Local Guides
             </button>
           </div>
         ) : (
-          <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <section className="grid grid-cols-2 gap-3 sm:gap-6">
             {filteredGuides.map((guide) => (
               <article
                 key={guide.id}
-                className="glass-panel rounded-3xl overflow-hidden flex flex-col justify-between transition-transform hover:-translate-y-1"
+                className="glass-panel rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col justify-between transition-transform hover:-translate-y-1"
               >
                 <div>
-                  <div className="h-48 overflow-hidden relative">
+                  <div className="h-28 sm:h-48 overflow-hidden relative">
                     <img
                       src={guide.coverImage}
                       alt={`${guide.name} - ${guide.city} Guide`}
                       className="w-full h-full object-cover"
                     />
-                    <span className="absolute top-3 left-3 glass-panel-strong text-xs font-semibold px-3 py-1 rounded-full flex items-center gap-1">
-                      <MapPin className="w-3.5 h-3.5" /> {guide.city}, {guide.state}
+                    <span className="absolute top-2 left-2 sm:top-3 sm:left-3 glass-panel-strong text-[10px] sm:text-xs font-semibold px-2 py-0.5 sm:px-3 sm:py-1 rounded-full flex items-center gap-1">
+                      <MapPin className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 shrink-0" />
+                      <span className="truncate max-w-[75px] sm:max-w-none">
+                        {guide.city}
+                      </span>
                     </span>
-                    <span className="absolute top-3 right-3 glass-panel-strong text-xs font-semibold px-3 py-1 rounded-full flex items-center gap-1">
+                    <span className="hidden sm:flex absolute top-3 right-3 glass-panel-strong text-xs font-semibold px-3 py-1 rounded-full items-center gap-1">
                       <Award className="w-3.5 h-3.5" /> {guide.experience}
                     </span>
                   </div>
 
-                  <div className="p-6 space-y-4">
+                  <div className="p-3 sm:p-6 space-y-2 sm:space-y-4">
                     <div>
-                      <h3 className="text-2xl font-bold">{guide.name}</h3>
-                      <p className="text-xs font-semibold uppercase tracking-wider opacity-75 pt-0.5">
+                      <h3 className="text-sm sm:text-2xl font-bold leading-snug line-clamp-1">
+                        {guide.name}
+                      </h3>
+                      <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider opacity-75 pt-0.5 line-clamp-1">
                         {guide.specialty}
                       </p>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-                      <span className="px-3 py-1 rounded-full bg-white/70 flex items-center gap-1.5">
-                        <Languages className="w-3.5 h-3.5" />
-                        {guide.languages.join(" • ")}
+                    <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-semibold">
+                      <span className="px-2 py-0.5 sm:px-3 sm:py-1 rounded-full bg-white/70 flex items-center gap-1 sm:gap-1.5 max-w-full">
+                        <Languages className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+                        <span className="truncate">
+                          {guide.languages.join(" • ")}
+                        </span>
+                      </span>
+                      <span className="sm:hidden px-2 py-0.5 rounded-full bg-white/60 flex items-center gap-1">
+                        <Award className="w-2.5 h-2.5 shrink-0" /> {guide.experience}
                       </span>
                     </div>
 
-                    <ul className="space-y-1.5">
-                      {guide.highlights.map((item, idx) => (
+                    <ul className="space-y-1 sm:space-y-1.5">
+                      {guide.highlights.slice(0, 2).map((item, idx) => (
                         <li
                           key={idx}
-                          className="text-xs sm:text-sm flex items-start gap-2 opacity-90"
+                          className="text-[11px] sm:text-sm flex items-start gap-1.5 sm:gap-2 opacity-90"
+                        >
+                          <CheckCircle2 className="w-3 h-3 sm:w-4 sm:h-4 shrink-0 mt-0.5" />
+                          <span className="line-clamp-1 sm:line-clamp-none">
+                            {item}
+                          </span>
+                        </li>
+                      ))}
+                      {guide.highlights.slice(2).map((item, idx) => (
+                        <li
+                          key={`extra-${idx}`}
+                          className="hidden sm:flex text-sm items-start gap-2 opacity-90"
                         >
                           <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
                           <span>{item}</span>
@@ -204,24 +236,24 @@ export default function FindGuidePage() {
                   </div>
                 </div>
 
-                <div className="px-6 pb-6 pt-3 border-t border-white/50 flex flex-wrap items-center justify-between gap-3">
-                  <div className="text-xs space-y-0.5">
+                <div className="px-3 pb-3 sm:px-6 sm:pb-6 pt-2 sm:pt-3 border-t border-white/50 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
+                  <div className="text-[11px] sm:text-xs flex sm:block items-baseline justify-between gap-1">
                     <div>
-                      <span className="text-base font-extrabold">
+                      <span className="text-sm sm:text-base font-extrabold">
                         {guide.halfDayFee}
                       </span>{" "}
-                      <span className="opacity-75">Half-Day</span>
+                      <span className="opacity-75">Half</span>
                     </div>
                     <div>
                       <span className="font-bold">{guide.fullDayFee}</span>{" "}
-                      <span className="opacity-75">Full-Day</span>
+                      <span className="opacity-75">Full</span>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1.5 sm:gap-2 w-full sm:w-auto">
                     <Link
                       to={`/place/${guide.placeId}`}
-                      className="px-3.5 py-2.5 rounded-xl text-xs font-semibold glass-panel-strong hover:bg-white/85 transition"
+                      className="hidden sm:inline-block px-3.5 py-2.5 rounded-xl text-xs font-semibold glass-panel-strong hover:bg-white/85 transition"
                     >
                       {guide.city} Packages
                     </Link>
@@ -231,9 +263,10 @@ export default function FindGuidePage() {
                       )}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm bg-[#9EE5B5]/90 hover:bg-[#9EE5B5] transition flex items-center gap-1.5 shadow-sm"
+                      className="w-full sm:w-auto px-3 py-1.5 sm:px-4 sm:py-2.5 rounded-lg sm:rounded-xl font-semibold text-[11px] sm:text-sm bg-[#9EE5B5]/90 hover:bg-[#9EE5B5] transition flex items-center justify-center gap-1 sm:gap-1.5 shadow-sm"
                     >
-                      <MessageCircle className="w-4 h-4" /> Book Guide
+                      <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                      <span>Book Guide</span>
                     </a>
                   </div>
                 </div>
@@ -243,9 +276,9 @@ export default function FindGuidePage() {
         )}
 
         {/* Guide Onboarding CTA Banner */}
-        <section className="glass-panel rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <section className="glass-panel rounded-2xl sm:rounded-3xl p-4 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
           <div className="space-y-1">
-            <h3 className="text-xl font-bold">
+            <h3 className="text-base sm:text-xl font-bold leading-snug">
               Are You a Knowledgeable Local Storyteller or Student?
             </h3>
             <p className="text-xs sm:text-sm opacity-85">
@@ -254,7 +287,7 @@ export default function FindGuidePage() {
           </div>
           <Link
             to="/join-guide"
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm bg-white/90 hover:bg-white transition shadow-sm shrink-0"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl font-semibold text-xs sm:text-sm bg-white/90 hover:bg-white transition shadow-sm shrink-0"
           >
             <UserPlus className="w-4 h-4" /> Apply as a Guide
           </Link>
