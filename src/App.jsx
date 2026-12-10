@@ -3,6 +3,8 @@ import { BrowserRouter, Routes, Route, Link, useLocation } from "react-router-do
 import { ArrowLeft } from "lucide-react";
 import HomePage from "./pages/HomePage";
 import PlacePage from "./pages/PlacePage";
+import FindHomestayPage from "./pages/FindHomestayPage";
+import FindGuidePage from "./pages/FindGuidePage";
 import BlogListPage from "./pages/BlogListPage";
 import BlogPostPage from "./pages/BlogPostPage";
 import JoinGuidePage from "./pages/JoinGuidePage";
@@ -64,6 +66,8 @@ export default function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/place/:placeId" element={<PlacePage />} />
+        <Route path="/homestays" element={<FindHomestayPage />} />
+        <Route path="/guides" element={<FindGuidePage />} />
         <Route path="/blog" element={<BlogListPage />} />
         <Route path="/blog/:slug" element={<BlogPostPage />} />
         <Route path="/join-guide" element={<JoinGuidePage />} />
