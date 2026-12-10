@@ -1,26 +1,22 @@
 {
-  "cleanUrls": true,
-  "trailingSlash": false,
-  "routes": [
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
     {
-      "src": "/(.*)",
+      "source": "/:path*",
       "has": [
         {
           "type": "host",
           "value": "dourism.com"
         }
       ],
-      "headers": {
-        "Location": "https://www.dourism.com/$1"
-      },
-      "status": 308
-    },
+      "destination": "https://www.dourism.com/:path*",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
     {
-      "handle": "filesystem"
-    },
-    {
-      "src": "/(.*)",
-      "dest": "/index.html"
+      "source": "/(.*)",
+      "destination": "/index.html"
     }
   ]
 }
