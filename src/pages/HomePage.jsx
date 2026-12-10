@@ -12,6 +12,7 @@ import {
   Quote,
   Calculator,
   ArrowRight,
+  ShieldCheck,
 } from "lucide-react";
 import Layout, {
   SacredMandalaSVG,
@@ -69,6 +70,13 @@ const PILGRIM_TESTIMONIALS = [
     yatra: "Gaya Ji & Vishnupad Pind Daan",
     quote:
       "From airport pickup to connecting us with an experienced local pandit and peaceful accommodation near Falgu river, everything was transparent and handled over WhatsApp.",
+  },
+  {
+    name: "Meenakshi & Suresh Iyer",
+    origin: "Bengaluru, Karnataka",
+    yatra: "Prayagraj & Varanasi Yatra",
+    quote:
+      "Having a verified local guide at Triveni Sangam and Dashashwamedh Ghat made all the difference. Zero confusion, honest pricing, and peaceful rooms.",
   },
 ];
 
@@ -192,7 +200,7 @@ export default function HomePage() {
               className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl font-semibold text-[11px] sm:text-sm bg-white/85 hover:bg-white transition shadow-sm cursor-pointer"
             >
               <Calculator className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-              <span>Yatra Cost Estimator</span>
+              <span>Instant Yatra Estimator</span>
             </button>
             <Link
               to="/blog"
@@ -201,6 +209,33 @@ export default function HomePage() {
               <span>Pilgrim Guides</span>
               <ArrowRight className="w-3.5 h-3.5 shrink-0" />
             </Link>
+          </div>
+        </section>
+
+        {/* Continuous Left-to-Right Sliding Sacred Circuits Strip */}
+        <section className="marquee-wrapper overflow-hidden glass-panel rounded-2xl py-2.5 sm:py-3 px-2">
+          <div className="animate-marquee-right gap-2.5 sm:gap-3 items-center">
+            {[...DESTINATIONS, ...DESTINATIONS].map((place, idx) => (
+              <Link
+                key={`${place.id}-${idx}`}
+                to={`/place/${place.id}`}
+                className="shrink-0 glass-panel-strong hover:bg-white transition rounded-xl px-3 py-1.5 sm:px-4 sm:py-2 flex items-center gap-2.5"
+              >
+                <img
+                  src={place.defaultBg}
+                  alt={place.name}
+                  className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg object-cover shrink-0"
+                />
+                <div className="text-left">
+                  <div className="text-xs sm:text-sm font-bold leading-tight">
+                    {place.name}
+                  </div>
+                  <div className="text-[10px] sm:text-xs opacity-75">
+                    {place.state} • From {place.packages[0].price}
+                  </div>
+                </div>
+              </Link>
+            ))}
           </div>
         </section>
 
@@ -306,57 +341,59 @@ export default function HomePage() {
           </section>
         )}
 
-        {/* Interactive Yatra Cost & Day Estimator */}
+        {/* Interactive Instant Yatra Cost & Day Estimator */}
         <YatraEstimator />
 
-        {/* Pilgrim Testimonials Section (Horizontal Swipe on Mobile, 3-Col Grid on Desktop) */}
+        {/* Pilgrim Testimonials Section (Continuous Auto-Sliding Marquee) */}
         <section className="space-y-3 sm:space-y-5 pt-1 sm:pt-2">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-1 px-1 sm:px-2">
             <div className="space-y-1">
-              <span className="inline-block text-[10px] sm:text-xs font-semibold uppercase tracking-widest px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-white/55">
-                Pilgrim Voices
+              <span className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-semibold uppercase tracking-widest px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-white/55">
+                <ShieldCheck className="w-3 h-3" /> Pilgrim Voices
               </span>
               <h2 className="text-lg sm:text-2xl font-bold">
                 Stories From Sacred Journeys
               </h2>
             </div>
             <p className="text-xs sm:text-sm opacity-80">
-              Experiences shared by families & seekers across India
+              Verified experiences shared by families & seekers across India
             </p>
           </div>
 
-          <div className="flex md:grid md:grid-cols-3 gap-3 sm:gap-6 overflow-x-auto pb-2 md:pb-0 snap-x snap-mandatory">
-            {PILGRIM_TESTIMONIALS.map((item, idx) => (
-              <div
-                key={idx}
-                className="min-w-[82%] sm:min-w-[60%] md:min-w-0 snap-start glass-panel rounded-2xl sm:rounded-3xl p-4 sm:p-6 flex flex-col justify-between space-y-3 sm:space-y-5 transition-transform hover:-translate-y-0.5"
-              >
-                <div className="space-y-2 sm:space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-1 text-[#4A4A4A]">
-                      {Array.from({ length: 5 }).map((_, starIdx) => (
-                        <Star
-                          key={starIdx}
-                          className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-[#4A4A4A] text-[#4A4A4A]"
-                        />
-                      ))}
+          <div className="marquee-wrapper overflow-hidden py-1">
+            <div className="animate-marquee-left gap-3 sm:gap-5">
+              {[...PILGRIM_TESTIMONIALS, ...PILGRIM_TESTIMONIALS].map((item, idx) => (
+                <div
+                  key={idx}
+                  className="w-[270px] sm:w-[360px] shrink-0 glass-panel rounded-2xl sm:rounded-3xl p-4 sm:p-6 flex flex-col justify-between space-y-3 sm:space-y-4"
+                >
+                  <div className="space-y-2 sm:space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-1 text-[#4A4A4A]">
+                        {Array.from({ length: 5 }).map((_, starIdx) => (
+                          <Star
+                            key={starIdx}
+                            className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-[#4A4A4A] text-[#4A4A4A]"
+                          />
+                        ))}
+                      </div>
+                      <Quote className="w-4 h-4 sm:w-5 sm:h-5 opacity-40" />
                     </div>
-                    <Quote className="w-4 h-4 sm:w-5 sm:h-5 opacity-40" />
+
+                    <p className="text-xs sm:text-sm leading-relaxed opacity-90">
+                      "{item.quote}"
+                    </p>
                   </div>
 
-                  <p className="text-xs sm:text-sm leading-relaxed opacity-90">
-                    "{item.quote}"
-                  </p>
-                </div>
-
-                <div className="pt-2.5 sm:pt-3 border-t border-white/60 space-y-0.5 sm:space-y-1">
-                  <div className="text-xs sm:text-sm font-bold">{item.name}</div>
-                  <div className="text-[11px] sm:text-xs opacity-75">
-                    {item.origin} • {item.yatra}
+                  <div className="pt-2.5 sm:pt-3 border-t border-white/60 space-y-0.5">
+                    <div className="text-xs sm:text-sm font-bold">{item.name}</div>
+                    <div className="text-[11px] sm:text-xs opacity-75">
+                      {item.origin} • {item.yatra}
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </section>
       </main>

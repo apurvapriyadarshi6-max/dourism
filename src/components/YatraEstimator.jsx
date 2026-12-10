@@ -17,6 +17,7 @@ const STAY_TIERS = [
   {
     id: "homestay",
     label: "Family Homestay",
+    shortLabel: "Homestay",
     sub: "Clean home stay • Ideal for families",
     multiplier: 1.0,
     badge: "Most Loved",
@@ -24,6 +25,7 @@ const STAY_TIERS = [
   {
     id: "comfort",
     label: "Comfort Hotel (3★)",
+    shortLabel: "3★ Hotel",
     sub: "AC rooms • Near temple corridor",
     multiplier: 1.35,
     badge: null,
@@ -31,6 +33,7 @@ const STAY_TIERS = [
   {
     id: "premium",
     label: "Premium Heritage",
+    shortLabel: "Premium",
     sub: "Boutique stay • Priority VIP assistance",
     multiplier: 1.8,
     badge: null,
@@ -84,7 +87,6 @@ export default function YatraEstimator() {
       };
     }
 
-    // 1. Parse starting package price from each selected destination
     const basePerPersonSum = selectedPlaces.reduce((sum, place) => {
       const numericPrice = Number(
         String(place.packages?.[0]?.price || "2500").replace(/[^\d]/g, "")
@@ -92,7 +94,6 @@ export default function YatraEstimator() {
       return sum + (numericPrice || 2500);
     }, 0);
 
-    // 2. Calculate recommended days (plus 1 transit buffer if combining Bihar + UP)
     const statesCovered = new Set(selectedPlaces.map((p) => p.state));
     const hasInterstate = statesCovered.size > 1;
     const rawDays = selectedPlaces.reduce(
@@ -102,24 +103,23 @@ export default function YatraEstimator() {
     const days = Math.max(1, Math.ceil(rawDays + (hasInterstate ? 0.5 : 0)));
     const nights = Math.max(0, days - 1);
 
-    // 3. Apply stay multiplier + optional private cab / guide adjustments
     let adjustedPerPerson = basePerPersonSum * activeStay.multiplier;
 
     if (!includeCab) {
-      adjustedPerPerson *= 0.78; // Sightseeing-only without dedicated inter-city cab
+      adjustedPerPerson *= 0.78;
     }
     if (!includeGuide) {
-      adjustedPerPerson *= 0.88; // Self-guided option
+      adjustedPerPerson *= 0.88;
     }
 
-    // 4. Group size efficiency (shared cab & family room savings for 4+ travelers)
     let groupDiscountPercent = 0;
     if (travelers >= 6) groupDiscountPercent = 12;
     else if (travelers >= 4) groupDiscountPercent = 7;
 
-    const discountedPerPerson = Math.round(
-      (adjustedPerPerson * (1 - groupDiscountPercent / 100)) / 50
-    ) * 50;
+    const discountedPerPerson =
+      Math.round(
+        (adjustedPerPerson * (1 - groupDiscountPercent / 100)) / 50
+      ) * 50;
 
     const total = discountedPerPerson * travelers;
 
@@ -166,19 +166,19 @@ export default function YatraEstimator() {
   return (
     <section
       id="yatra-estimator"
-      className="glass-panel rounded-3xl p-6 sm:p-8 lg:p-10 space-y-6"
+      className="glass-panel rounded-2xl sm:rounded-3xl p-4 sm:p-8 lg:p-10 space-y-4 sm:space-y-6"
     >
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="flex items-start sm:items-center justify-between gap-2">
         <div className="space-y-1">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full bg-white/60">
-            <Calculator className="w-3.5 h-3.5" /> Instant Yatra Planner
+          <span className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-semibold uppercase tracking-widest px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-white/60">
+            <Calculator className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> Instant Yatra Planner
           </span>
-          <h2 className="text-2xl sm:text-3xl font-bold">
+          <h2 className="text-lg sm:text-3xl font-bold leading-snug">
             Custom Yatra Cost & Day Estimator
           </h2>
-          <p className="text-xs sm:text-sm opacity-85">
-            Select one or multiple sacred destinations across Bihar & UP to get an instant duration and budget estimate.
+          <p className="text-xs sm:text-sm opacity-85 line-clamp-2 sm:line-clamp-none">
+            Tap sacred destinations across Bihar & UP for an instant duration and budget estimate.
           </p>
         </div>
 
@@ -186,28 +186,29 @@ export default function YatraEstimator() {
           <button
             type="button"
             onClick={() => setSelectedIds([])}
-            className="self-start sm:self-center inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-xl glass-panel-strong hover:bg-white/80 transition cursor-pointer"
+            className="shrink-0 inline-flex items-center gap-1 text-[11px] sm:text-xs font-semibold px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl glass-panel-strong hover:bg-white/80 transition cursor-pointer"
           >
-            <RotateCcw className="w-3.5 h-3.5" /> Clear Selection
+            <RotateCcw className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+            <span>Clear</span>
           </button>
         )}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
         {/* Left Controls (7 Cols) */}
-        <div className="lg:col-span-7 space-y-6">
-          {/* Step 1: Multi-Select Destinations */}
-          <div className="space-y-2.5">
+        <div className="lg:col-span-7 space-y-4 sm:space-y-6">
+          {/* Step 1: Compact 2-Column Multi-Select Destinations on Mobile */}
+          <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <label className="text-sm font-bold flex items-center gap-1.5">
-                <MapPin className="w-4 h-4" /> 1. Choose Sacred Destinations
+              <label className="text-xs sm:text-sm font-bold flex items-center gap-1.5">
+                <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> 1. Sacred Destinations
               </label>
-              <span className="text-xs font-semibold opacity-75">
+              <span className="text-[11px] sm:text-xs font-semibold opacity-75">
                 {selectedIds.length} selected
               </span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-2 gap-2 sm:gap-2.5">
               {DESTINATIONS.map((place) => {
                 const isSelected = selectedIds.includes(place.id);
                 return (
@@ -215,29 +216,29 @@ export default function YatraEstimator() {
                     key={place.id}
                     type="button"
                     onClick={() => toggleDestination(place.id)}
-                    className={`p-3.5 rounded-2xl text-left transition flex items-center justify-between gap-2 cursor-pointer ${
+                    className={`p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl text-left transition flex items-center justify-between gap-1.5 cursor-pointer ${
                       isSelected
                         ? "bg-white shadow-sm ring-2 ring-[#4A4A4A]/30"
                         : "glass-panel-strong hover:bg-white/75 opacity-90"
                     }`}
                   >
                     <div className="min-w-0">
-                      <div className="text-sm font-bold truncate">
+                      <div className="text-xs sm:text-sm font-bold truncate">
                         {place.name}
                       </div>
-                      <div className="text-[11px] opacity-75">
+                      <div className="text-[10px] sm:text-[11px] opacity-75 truncate">
                         {place.state} • {place.packages?.[0]?.price}
                       </div>
                     </div>
 
                     <span
-                      className={`w-6 h-6 rounded-full shrink-0 flex items-center justify-center transition ${
+                      className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full shrink-0 flex items-center justify-center transition ${
                         isSelected
                           ? "bg-[#9EE5B5] text-[#222222]"
                           : "bg-white/60 text-transparent"
                       }`}
                     >
-                      <Check className="w-3.5 h-3.5" />
+                      <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                     </span>
                   </button>
                 );
@@ -246,22 +247,22 @@ export default function YatraEstimator() {
           </div>
 
           {/* Step 2: Group Size */}
-          <div className="space-y-2.5">
-            <div className="flex items-center justify-between">
+          <div className="space-y-2">
+            <div className="flex items-center justify-between gap-2">
               <label
                 htmlFor="traveler-slider"
-                className="text-sm font-bold flex items-center gap-1.5"
+                className="text-xs sm:text-sm font-bold flex items-center gap-1.5"
               >
-                <Users className="w-4 h-4" /> 2. Number of Pilgrims
+                <Users className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> 2. Pilgrims
               </label>
-              <span className="text-xs font-bold px-3 py-1 rounded-full bg-white/75">
+              <span className="text-[11px] sm:text-xs font-bold px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-white/75">
                 {travelers} {travelers === 1 ? "Pilgrim" : "Pilgrims"}
                 {estimate.groupDiscountPercent > 0 &&
-                  ` (${estimate.groupDiscountPercent}% Group Savings)`}
+                  ` • ${estimate.groupDiscountPercent}% Off`}
               </span>
             </div>
 
-            <div className="glass-panel-strong rounded-2xl p-4 space-y-2">
+            <div className="glass-panel-strong rounded-xl sm:rounded-2xl p-3 sm:p-4 space-y-2">
               <input
                 id="traveler-slider"
                 type="range"
@@ -271,22 +272,22 @@ export default function YatraEstimator() {
                 onChange={(e) => setTravelers(Number(e.target.value))}
                 className="w-full accent-[#4A4A4A] cursor-pointer"
               />
-              <div className="flex justify-between text-[11px] font-medium opacity-70">
-                <span>1 (Solo)</span>
-                <span>4 (Family)</span>
-                <span>8 (Joint Family)</span>
-                <span>15 (Group Yatra)</span>
+              <div className="flex justify-between text-[10px] sm:text-[11px] font-medium opacity-70">
+                <span>1 Solo</span>
+                <span>4 Family</span>
+                <span>8 Joint</span>
+                <span>15 Group</span>
               </div>
             </div>
           </div>
 
-          {/* Step 3: Stay Preference & Add-ons */}
-          <div className="space-y-2.5">
-            <label className="text-sm font-bold flex items-center gap-1.5">
-              <Home className="w-4 h-4" /> 3. Stay Comfort & Inclusions
+          {/* Step 3: Compact 3-Column Stay Preference & Toggles */}
+          <div className="space-y-2">
+            <label className="text-xs sm:text-sm font-bold flex items-center gap-1.5">
+              <Home className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> 3. Stay & Inclusions
             </label>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div className="grid grid-cols-3 gap-1.5 sm:gap-2.5">
               {STAY_TIERS.map((tier) => {
                 const isSelected = stayTierId === tier.id;
                 return (
@@ -294,21 +295,24 @@ export default function YatraEstimator() {
                     key={tier.id}
                     type="button"
                     onClick={() => setStayTierId(tier.id)}
-                    className={`p-3.5 rounded-2xl text-left transition flex flex-col justify-between space-y-1.5 cursor-pointer ${
+                    className={`p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl text-left transition flex flex-col justify-between space-y-1 cursor-pointer ${
                       isSelected
                         ? "bg-white shadow-sm ring-2 ring-[#4A4A4A]/30"
                         : "glass-panel-strong hover:bg-white/75 opacity-90"
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-1">
-                      <span className="text-xs font-bold">{tier.label}</span>
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                      <span className="text-[11px] sm:text-xs font-bold leading-tight">
+                        <span className="sm:hidden">{tier.shortLabel}</span>
+                        <span className="hidden sm:inline">{tier.label}</span>
+                      </span>
                       {tier.badge && (
-                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#9EE5B5]/70">
+                        <span className="self-start text-[9px] sm:text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-[#9EE5B5]/75">
                           {tier.badge}
                         </span>
                       )}
                     </div>
-                    <p className="text-[11px] opacity-75 leading-snug">
+                    <p className="text-[10px] sm:text-[11px] opacity-75 leading-snug line-clamp-2">
                       {tier.sub}
                     </p>
                   </button>
@@ -316,67 +320,67 @@ export default function YatraEstimator() {
               })}
             </div>
 
-            {/* Cab & Guide Toggles */}
-            <div className="flex flex-wrap gap-3 pt-1">
+            {/* Side-by-side Cab & Guide Toggles on Mobile */}
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 sm:gap-3 pt-0.5">
               <button
                 type="button"
                 onClick={() => setIncludeCab((v) => !v)}
-                className={`px-4 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-2 cursor-pointer ${
+                className={`px-2.5 py-2 sm:px-4 sm:py-2 rounded-xl text-[11px] sm:text-xs font-semibold transition flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 cursor-pointer ${
                   includeCab
                     ? "bg-white shadow-sm"
                     : "glass-panel-strong opacity-75"
                 }`}
               >
                 <span
-                  className={`w-4 h-4 rounded flex items-center justify-center ${
+                  className={`w-3.5 h-3.5 sm:w-4 sm:h-4 rounded shrink-0 flex items-center justify-center ${
                     includeCab ? "bg-[#9EE5B5]" : "bg-white/60"
                   }`}
                 >
-                  {includeCab && <Check className="w-3 h-3" />}
+                  {includeCab && <Check className="w-2.5 h-2.5 sm:w-3 sm:h-3" />}
                 </span>
-                Private AC Cab Included
+                <span>Private AC Cab</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setIncludeGuide((v) => !v)}
-                className={`px-4 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-2 cursor-pointer ${
+                className={`px-2.5 py-2 sm:px-4 sm:py-2 rounded-xl text-[11px] sm:text-xs font-semibold transition flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 cursor-pointer ${
                   includeGuide
                     ? "bg-white shadow-sm"
                     : "glass-panel-strong opacity-75"
                 }`}
               >
                 <span
-                  className={`w-4 h-4 rounded flex items-center justify-center ${
+                  className={`w-3.5 h-3.5 sm:w-4 sm:h-4 rounded shrink-0 flex items-center justify-center ${
                     includeGuide ? "bg-[#9EE5B5]" : "bg-white/60"
                   }`}
                 >
-                  {includeGuide && <Check className="w-3 h-3" />}
+                  {includeGuide && <Check className="w-2.5 h-2.5 sm:w-3 sm:h-3" />}
                 </span>
-                Verified Local Guide Included
+                <span>Local Guide</span>
               </button>
             </div>
           </div>
         </div>
 
         {/* Right Live Estimate Card (5 Cols) */}
-        <div className="lg:col-span-5 glass-panel-strong rounded-3xl p-6 space-y-5">
+        <div className="lg:col-span-5 glass-panel-strong rounded-2xl sm:rounded-3xl p-4 sm:p-6 space-y-3.5 sm:space-y-5">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider opacity-75 flex items-center gap-1.5">
+            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider opacity-75 flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5" /> Live Yatra Summary
             </span>
             {estimate.hasInterstate && (
-              <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#8AE4D0]/70">
+              <span className="text-[10px] sm:text-[11px] font-semibold px-2 py-0.5 sm:px-2.5 rounded-full bg-[#8AE4D0]/70">
                 Bihar + UP Circuit
               </span>
             )}
           </div>
 
           {selectedPlaces.length === 0 ? (
-            <div className="py-10 text-center space-y-2">
-              <p className="text-base font-bold">No destinations selected yet</p>
+            <div className="py-6 sm:py-10 text-center space-y-1.5">
+              <p className="text-sm sm:text-base font-bold">No destinations selected yet</p>
               <p className="text-xs opacity-80">
-                Tap one or more sacred places on the left to calculate days and estimated package cost.
+                Tap one or more sacred places above to calculate days and estimated cost.
               </p>
             </div>
           ) : (
@@ -386,7 +390,7 @@ export default function YatraEstimator() {
                 {selectedPlaces.map((place) => (
                   <span
                     key={place.id}
-                    className="text-xs font-semibold px-3 py-1 rounded-full bg-white/80"
+                    className="text-[11px] sm:text-xs font-semibold px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-white/80"
                   >
                     {place.name}
                   </span>
@@ -394,59 +398,58 @@ export default function YatraEstimator() {
               </div>
 
               {/* Duration & Price Metrics */}
-              <div className="grid grid-cols-2 gap-3 pt-1">
-                <div className="rounded-2xl bg-white/70 p-3.5 space-y-1">
-                  <div className="text-[11px] font-semibold opacity-75 flex items-center gap-1">
-                    <Calendar className="w-3.5 h-3.5" /> Recommended Duration
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+                <div className="rounded-xl sm:rounded-2xl bg-white/70 p-3 sm:p-3.5 space-y-0.5 sm:space-y-1">
+                  <div className="text-[10px] sm:text-[11px] font-semibold opacity-75 flex items-center gap-1">
+                    <Calendar className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> Duration
                   </div>
-                  <div className="text-lg sm:text-xl font-extrabold">
+                  <div className="text-base sm:text-xl font-extrabold">
                     {estimate.days} {estimate.days === 1 ? "Day" : "Days"}
                   </div>
-                  <div className="text-[11px] opacity-75">
-                    {estimate.nights}{" "}
-                    {estimate.nights === 1 ? "Night" : "Nights"} Stay
+                  <div className="text-[10px] sm:text-[11px] opacity-75">
+                    {estimate.nights} {estimate.nights === 1 ? "Night" : "Nights"} Stay
                   </div>
                 </div>
 
-                <div className="rounded-2xl bg-white/70 p-3.5 space-y-1">
-                  <div className="text-[11px] font-semibold opacity-75">
-                    Per Person Estimate
+                <div className="rounded-xl sm:rounded-2xl bg-white/70 p-3 sm:p-3.5 space-y-0.5 sm:space-y-1">
+                  <div className="text-[10px] sm:text-[11px] font-semibold opacity-75">
+                    Per Person
                   </div>
-                  <div className="text-lg sm:text-xl font-extrabold">
+                  <div className="text-base sm:text-xl font-extrabold">
                     {formatINR(estimate.perPerson)}
                   </div>
-                  <div className="text-[11px] opacity-75">
+                  <div className="text-[10px] sm:text-[11px] opacity-75 truncate">
                     {activeStay.label}
                   </div>
                 </div>
               </div>
 
               {/* Total Group Estimate */}
-              <div className="rounded-2xl bg-white/85 p-4 flex items-center justify-between">
+              <div className="rounded-xl sm:rounded-2xl bg-white/85 p-3.5 sm:p-4 flex items-center justify-between">
                 <div>
-                  <div className="text-xs font-semibold opacity-75">
+                  <div className="text-[11px] sm:text-xs font-semibold opacity-75">
                     Estimated Total ({travelers}{" "}
                     {travelers === 1 ? "Traveler" : "Travelers"})
                   </div>
-                  <div className="text-2xl sm:text-3xl font-extrabold">
+                  <div className="text-xl sm:text-3xl font-extrabold">
                     {formatINR(estimate.total)}
                   </div>
                 </div>
                 {estimate.groupDiscountPercent > 0 && (
-                  <span className="text-xs font-bold px-3 py-1 rounded-full bg-[#9EE5B5]">
+                  <span className="text-[11px] sm:text-xs font-bold px-2.5 py-1 rounded-full bg-[#9EE5B5]">
                     Saved {estimate.groupDiscountPercent}%
                   </span>
                 )}
               </div>
 
-              <p className="text-[11px] opacity-75 leading-relaxed">
-                *Indicative package estimate including accommodation, local temple coordination, and selected add-ons. Final fare depends on exact travel dates and pickup city.
+              <p className="text-[10px] sm:text-[11px] opacity-75 leading-relaxed">
+                *Indicative package estimate including accommodation, local temple coordination, and selected add-ons.
               </p>
 
               <button
                 type="button"
                 onClick={handleSendWhatsAppQuote}
-                className="w-full py-3.5 px-5 rounded-xl font-bold text-sm bg-[#9EE5B5]/90 hover:bg-[#9EE5B5] transition flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                className="w-full py-3 sm:py-3.5 px-4 sm:px-5 rounded-xl font-bold text-xs sm:text-sm bg-[#9EE5B5]/90 hover:bg-[#9EE5B5] transition flex items-center justify-center gap-2 shadow-sm cursor-pointer"
               >
                 <MessageCircle className="w-4 h-4" /> Get Exact Quote on WhatsApp
               </button>
