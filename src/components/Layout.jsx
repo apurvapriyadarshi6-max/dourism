@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import {
   Mail,
   Phone,
@@ -56,6 +56,12 @@ export function SacredMandalaSVG({ className = "" }) {
 
 export default function Layout({ children, backgroundImage = null }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { pathname } = useLocation();
+
+  const isActive = (path) =>
+    pathname === path
+      ? "bg-white font-bold shadow-xs"
+      : "bg-white/60 hover:bg-white/85 font-medium";
 
   return (
     <div className="relative min-h-screen flex flex-col justify-between overflow-x-hidden text-[#4A4A4A]">
@@ -83,20 +89,20 @@ export default function Layout({ children, backgroundImage = null }) {
         </div>
       )}
 
-      {/* Responsive Navbar (Mobile + Tablet + Desktop) */}
-      <header className="sticky top-0 z-30 glass-panel px-4 sm:px-6 py-3">
+      {/* Responsive Navbar (Compact on Mobile, Full on Desktop) */}
+      <header className="sticky top-0 z-30 glass-panel px-3 sm:px-6 py-2 sm:py-3">
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <Link
             to="/"
             onClick={() => setMobileMenuOpen(false)}
-            className="flex items-center gap-2.5 sm:gap-3"
+            className="flex items-center gap-2 sm:gap-3"
           >
             <img
               src="/images/logo.png"
               alt="DOURISM Logo"
-              className="h-10 sm:h-12 w-auto object-contain rounded-lg"
+              className="h-8 sm:h-12 w-auto object-contain rounded-lg"
             />
-            <span className="text-xl sm:text-2xl font-bold tracking-widest text-[#4A4A4A]">
+            <span className="text-lg sm:text-2xl font-bold tracking-widest text-[#4A4A4A]">
               DOURISM
             </span>
           </Link>
@@ -152,63 +158,95 @@ export default function Layout({ children, backgroundImage = null }) {
             type="button"
             aria-label="Toggle Menu"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2.5 rounded-xl bg-white/75 hover:bg-white transition cursor-pointer"
+            className="lg:hidden p-2 rounded-xl bg-white/75 hover:bg-white transition cursor-pointer"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileMenuOpen ? <X className="w-4 h-4 sm:w-5 sm:h-5" /> : <Menu className="w-4 h-4 sm:w-5 sm:h-5" />}
           </button>
         </div>
 
-        {/* Mobile & Tablet Dropdown Menu */}
+        {/* Mobile Quick-Access Pill Bar (1-Tap Navigation Without Opening Menu) */}
+        <div className="lg:hidden flex items-center gap-1.5 overflow-x-auto pt-2 mt-2 border-t border-white/50 no-scrollbar">
+          <Link
+            to="/"
+            onClick={() => setMobileMenuOpen(false)}
+            className={`shrink-0 text-[11px] px-2.5 py-1 rounded-full transition flex items-center gap-1 ${isActive("/")}`}
+          >
+            <MapPin className="w-3 h-3" /> Destinations
+          </Link>
+          <Link
+            to="/homestays"
+            onClick={() => setMobileMenuOpen(false)}
+            className={`shrink-0 text-[11px] px-2.5 py-1 rounded-full transition flex items-center gap-1 ${isActive("/homestays")}`}
+          >
+            <Home className="w-3 h-3" /> Homestays
+          </Link>
+          <Link
+            to="/guides"
+            onClick={() => setMobileMenuOpen(false)}
+            className={`shrink-0 text-[11px] px-2.5 py-1 rounded-full transition flex items-center gap-1 ${isActive("/guides")}`}
+          >
+            <Compass className="w-3 h-3" /> Guides
+          </Link>
+          <Link
+            to="/blog"
+            onClick={() => setMobileMenuOpen(false)}
+            className={`shrink-0 text-[11px] px-2.5 py-1 rounded-full transition flex items-center gap-1 ${isActive("/blog")}`}
+          >
+            <BookOpen className="w-3 h-3" /> Blog
+          </Link>
+        </div>
+
+        {/* Mobile & Tablet Compact 2-Column Dropdown Menu */}
         {mobileMenuOpen && (
-          <nav className="lg:hidden mt-3 pt-3 border-t border-white/60 flex flex-col gap-2">
+          <nav className="lg:hidden mt-2.5 pt-2.5 border-t border-white/60 grid grid-cols-2 gap-1.5">
             <Link
               to="/"
               onClick={() => setMobileMenuOpen(false)}
-              className="px-4 py-3 rounded-xl bg-white/70 font-semibold text-sm flex items-center gap-2"
+              className="px-3 py-2 rounded-xl bg-white/75 font-semibold text-xs flex items-center gap-1.5"
             >
-              <MapPin className="w-4 h-4" /> All Destinations (UP & Bihar)
+              <MapPin className="w-3.5 h-3.5 shrink-0" /> Destinations
             </Link>
             <Link
               to="/homestays"
               onClick={() => setMobileMenuOpen(false)}
-              className="px-4 py-3 rounded-xl bg-white/70 font-semibold text-sm flex items-center gap-2"
+              className="px-3 py-2 rounded-xl bg-white/75 font-semibold text-xs flex items-center gap-1.5"
             >
-              <Home className="w-4 h-4" /> Find Family Homestays
+              <Home className="w-3.5 h-3.5 shrink-0" /> Find Homestays
             </Link>
             <Link
               to="/guides"
               onClick={() => setMobileMenuOpen(false)}
-              className="px-4 py-3 rounded-xl bg-white/70 font-semibold text-sm flex items-center gap-2"
+              className="px-3 py-2 rounded-xl bg-white/75 font-semibold text-xs flex items-center gap-1.5"
             >
-              <Compass className="w-4 h-4" /> Book Verified Local Guides
+              <Compass className="w-3.5 h-3.5 shrink-0" /> Local Guides
             </Link>
             <Link
               to="/blog"
               onClick={() => setMobileMenuOpen(false)}
-              className="px-4 py-3 rounded-xl bg-white/70 font-semibold text-sm flex items-center gap-2"
+              className="px-3 py-2 rounded-xl bg-white/75 font-semibold text-xs flex items-center gap-1.5"
             >
-              <BookOpen className="w-4 h-4" /> Spiritual Travel Blog
+              <BookOpen className="w-3.5 h-3.5 shrink-0" /> Travel Blog
             </Link>
             <Link
               to="/join-guide"
               onClick={() => setMobileMenuOpen(false)}
-              className="px-4 py-3 rounded-xl bg-white/70 font-semibold text-sm flex items-center gap-2"
+              className="px-3 py-2 rounded-xl bg-white/75 font-semibold text-xs flex items-center gap-1.5"
             >
-              <Compass className="w-4 h-4" /> Join as a Local / Part-Time Guide
+              <Compass className="w-3.5 h-3.5 shrink-0" /> Join as Guide
             </Link>
             <Link
               to="/list-homestay"
               onClick={() => setMobileMenuOpen(false)}
-              className="px-4 py-3 rounded-xl bg-white/70 font-semibold text-sm flex items-center gap-2"
+              className="px-3 py-2 rounded-xl bg-white/75 font-semibold text-xs flex items-center gap-1.5"
             >
-              <Home className="w-4 h-4" /> Rent Your Home as a Homestay
+              <Home className="w-3.5 h-3.5 shrink-0" /> List Homestay
             </Link>
             <Link
               to="/contact"
               onClick={() => setMobileMenuOpen(false)}
-              className="px-4 py-3 rounded-xl bg-white font-bold text-sm flex items-center gap-2"
+              className="col-span-2 px-3 py-2 rounded-xl bg-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-xs"
             >
-              <Mail className="w-4 h-4" /> Contact Us
+              <Mail className="w-3.5 h-3.5 shrink-0" /> Contact Us
             </Link>
           </nav>
         )}
@@ -217,99 +255,99 @@ export default function Layout({ children, backgroundImage = null }) {
       {/* Active Route Content */}
       <div className="flex-grow">{children}</div>
 
-      {/* Responsive Footer (1 col Mobile, 2 col Tablet, 3 col Desktop) */}
-      <footer className="mt-12 sm:mt-16 glass-panel border-t border-white/70">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          <div className="space-y-3">
-            <Link to="/" className="flex items-center gap-2.5">
+      {/* Responsive Footer (Compact on Mobile, 3-Col on Desktop) */}
+      <footer className="mt-8 sm:mt-16 glass-panel border-t border-white/70">
+        <div className="max-w-6xl mx-auto px-3.5 sm:px-6 py-6 sm:py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <div className="space-y-2.5 sm:space-y-3">
+            <Link to="/" className="flex items-center gap-2">
               <img
                 src="/images/logo.png"
                 alt="DOURISM Logo"
-                className="h-9 w-auto object-contain rounded-md"
+                className="h-8 sm:h-9 w-auto object-contain rounded-md"
               />
-              <span className="text-xl font-bold tracking-widest">DOURISM</span>
+              <span className="text-lg sm:text-xl font-bold tracking-widest">DOURISM</span>
             </Link>
-            <p className="text-sm opacity-85 leading-relaxed">
+            <p className="text-xs sm:text-sm opacity-85 leading-relaxed">
               Curating soulful spiritual journeys across Bihar and Uttar Pradesh with trusted local hospitality.
             </p>
-            <div className="space-y-2 pt-1 text-sm font-medium">
+            <div className="space-y-1.5 pt-0.5 text-xs sm:text-sm font-medium">
               <a href={`mailto:${COMPANY_EMAIL}`} className="flex items-center gap-2 hover:underline break-all">
-                <Mail className="w-4 h-4 shrink-0" /> {COMPANY_EMAIL}
+                <Mail className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" /> {COMPANY_EMAIL}
               </a>
               <a href={`tel:+${WHATSAPP_NUMBER}`} className="flex items-center gap-2 hover:underline">
-                <Phone className="w-4 h-4 shrink-0" /> {DISPLAY_PHONE}
+                <Phone className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" /> {DISPLAY_PHONE}
               </a>
             </div>
           </div>
 
-          <div className="space-y-3">
-            <h3 className="text-base font-bold uppercase tracking-wider">Explore & Partner</h3>
+          <div className="space-y-2.5 sm:space-y-3">
+            <h3 className="text-sm sm:text-base font-bold uppercase tracking-wider">Explore & Partner</h3>
             <p className="text-xs opacity-80">
               Book verified stays & local guides, or partner with us to host pilgrims.
             </p>
-            <div className="flex flex-col gap-2.5 pt-1">
+            <div className="grid grid-cols-2 sm:flex sm:flex-col gap-2 pt-0.5">
               <Link
                 to="/homestays"
-                className="glass-panel-strong px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-2 hover:bg-white/90 transition"
+                className="glass-panel-strong px-3 py-2 sm:px-4 sm:py-3 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 sm:gap-2 hover:bg-white/90 transition"
               >
-                <Home className="w-4 h-4 shrink-0" />
-                Find Family Homestays
+                <Home className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                <span>Find Homestays</span>
               </Link>
 
               <Link
                 to="/guides"
-                className="glass-panel-strong px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-2 hover:bg-white/90 transition"
+                className="glass-panel-strong px-3 py-2 sm:px-4 sm:py-3 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 sm:gap-2 hover:bg-white/90 transition"
               >
-                <Compass className="w-4 h-4 shrink-0" />
-                Book Verified Local Guides
+                <Compass className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                <span>Local Guides</span>
               </Link>
 
               <Link
                 to="/join-guide"
-                className="glass-panel-strong px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-2 hover:bg-white/90 transition"
+                className="glass-panel-strong px-3 py-2 sm:px-4 sm:py-3 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 sm:gap-2 hover:bg-white/90 transition"
               >
-                <Compass className="w-4 h-4 shrink-0" />
-                Join as a Local / Part-Time Guide
+                <Compass className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                <span>Join as Guide</span>
               </Link>
 
               <Link
                 to="/list-homestay"
-                className="glass-panel-strong px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-2 hover:bg-white/90 transition"
+                className="glass-panel-strong px-3 py-2 sm:px-4 sm:py-3 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 sm:gap-2 hover:bg-white/90 transition"
               >
-                <Home className="w-4 h-4 shrink-0" />
-                Rent Your Home as a Homestay
+                <Home className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                <span>List Homestay</span>
               </Link>
             </div>
           </div>
 
-          <div className="space-y-3 sm:col-span-2 lg:col-span-1">
-            <h3 className="text-base font-bold uppercase tracking-wider">Need Assistance?</h3>
+          <div className="space-y-2.5 sm:space-y-3 sm:col-span-2 lg:col-span-1">
+            <h3 className="text-sm sm:text-base font-bold uppercase tracking-wider">Need Assistance?</h3>
             <p className="text-xs opacity-80">
               Reach our travel desk directly via Mail, WhatsApp, or our dedicated contact page.
             </p>
-            <div className="flex flex-col gap-2.5 pt-1">
+            <div className="grid grid-cols-2 sm:flex sm:flex-col gap-2 pt-0.5">
               <Link
                 to="/contact"
-                className="px-4 py-3 rounded-xl text-sm font-semibold bg-white/85 hover:bg-white transition flex items-center justify-center gap-2 shadow-sm"
+                className="px-3 py-2.5 sm:px-4 sm:py-3 rounded-xl text-xs sm:text-sm font-semibold bg-white/85 hover:bg-white transition flex items-center justify-center gap-1.5 sm:gap-2 shadow-sm"
               >
-                <Mail className="w-4 h-4" /> Contact Us Page
+                <Mail className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" /> Contact Page
               </Link>
 
               <a
                 href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Namaste DOURISM! I have a travel inquiry.")}`}
                 target="_blank"
                 rel="noreferrer"
-                className="px-4 py-3 rounded-xl text-sm font-semibold bg-[#9EE5B5]/85 hover:bg-[#9EE5B5] transition flex items-center justify-center gap-2"
+                className="px-3 py-2.5 sm:px-4 sm:py-3 rounded-xl text-xs sm:text-sm font-semibold bg-[#9EE5B5]/85 hover:bg-[#9EE5B5] transition flex items-center justify-center gap-1.5 sm:gap-2"
               >
-                <MessageCircle className="w-4 h-4" /> Chat on WhatsApp ({DISPLAY_PHONE})
+                <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" /> WhatsApp Chat
               </a>
             </div>
           </div>
         </div>
 
-        {/* Bottom Copyright & AdSense Mandatory Policy Links */}
-        <div className="border-t border-white/50 py-4 px-4 text-center text-xs opacity-80 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-          <span>© {new Date().getFullYear()} DOURISM • Bihar & Uttar Pradesh Spiritual Tourism</span>
+        {/* Bottom Copyright & Policy Links */}
+        <div className="border-t border-white/50 py-3.5 px-3 text-center text-[11px] sm:text-xs opacity-80 flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-4 gap-y-1.5">
+          <span>© {new Date().getFullYear()} DOURISM • Bihar & UP Spiritual Tourism</span>
           <span className="hidden sm:inline">•</span>
           <Link to="/homestays" className="hover:underline font-semibold">
             Find Homestays
