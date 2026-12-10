@@ -85,51 +85,52 @@ export default function BlogListPage() {
 
   return (
     <Layout>
-      <main className="max-w-6xl mx-auto px-4 py-8 sm:py-10 space-y-8">
-        <section className="glass-panel rounded-3xl p-6 sm:p-10 text-center space-y-4">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full bg-white/60">
-            <BookOpen className="w-3.5 h-3.5" /> DOURISM Yatra Journal
+      <main className="max-w-6xl mx-auto px-3 sm:px-4 py-4 sm:py-10 space-y-4 sm:space-y-8">
+        {/* Compact Header & Search */}
+        <section className="glass-panel rounded-2xl sm:rounded-3xl p-4 sm:p-10 text-center space-y-3 sm:space-y-4">
+          <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-semibold uppercase tracking-widest px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-white/60">
+            <BookOpen className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> DOURISM Yatra Journal
           </span>
-          <h1 className="text-3xl sm:text-5xl font-bold tracking-tight">
+          <h1 className="text-2xl sm:text-5xl font-bold tracking-tight leading-tight">
             Sacred Travel Guides & Local Wisdom
           </h1>
-          <p className="max-w-2xl mx-auto text-sm sm:text-base opacity-85">
-            Practical temple timings, ritual guides, and peaceful itineraries written to help families plan stress-free yatras across Bihar and Uttar Pradesh.
+          <p className="max-w-2xl mx-auto text-xs sm:text-base opacity-85 line-clamp-2 sm:line-clamp-none">
+            Practical temple timings, ritual guides, and peaceful itineraries to help families plan stress-free yatras across Bihar and Uttar Pradesh.
           </p>
 
-          {/* Search & Category Filter */}
-          <div className="max-w-2xl mx-auto pt-2 space-y-3">
+          {/* Search & Horizontal Category Pills */}
+          <div className="max-w-2xl mx-auto pt-1 sm:pt-2 space-y-2.5 sm:space-y-3">
             <div className="relative">
-              <Search className="w-4 h-4 absolute left-3.5 top-3.5 opacity-60" />
+              <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4 absolute left-3 sm:left-3.5 top-2.5 sm:top-3.5 opacity-60" />
               <input
                 type="text"
-                placeholder="Search guides (e.g. Pind Daan, Kashi, Ram Mandir, Vrindavan, Sangam)..."
+                placeholder="Search Pind Daan, Kashi, Ram Mandir, Rajgir..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full glass-panel-strong rounded-xl pl-10 pr-10 py-3 outline-none placeholder:text-[#4A4A4A]/60"
+                className="w-full glass-panel-strong rounded-xl pl-8 sm:pl-10 pr-8 sm:pr-10 py-2 sm:py-3 text-xs sm:text-base outline-none placeholder:text-[#4A4A4A]/60"
               />
               {search && (
                 <button
                   type="button"
                   onClick={() => setSearch("")}
                   aria-label="Clear search"
-                  className="absolute right-3 top-3 p-0.5 rounded-full hover:bg-white/60 transition cursor-pointer"
+                  className="absolute right-2.5 top-2 sm:top-3 p-0.5 rounded-full hover:bg-white/60 transition cursor-pointer"
                 >
-                  <X className="w-4 h-4 opacity-70" />
+                  <X className="w-3.5 h-3.5 sm:w-4 sm:h-4 opacity-70" />
                 </button>
               )}
             </div>
 
-            <div className="flex flex-wrap justify-center gap-2">
+            <div className="flex sm:flex-wrap sm:justify-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 sm:pb-0 no-scrollbar">
               {categories.map((cat) => (
                 <button
                   key={cat.name}
                   type="button"
                   onClick={() => setSelectedCategory(cat.name)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
+                  className={`shrink-0 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition cursor-pointer ${
                     selectedCategory === cat.name
                       ? "bg-white shadow-sm"
-                      : "bg-white/50 hover:bg-white/80"
+                      : "bg-white/55 hover:bg-white/80"
                   }`}
                 >
                   {cat.name} ({cat.count})
@@ -139,11 +140,13 @@ export default function BlogListPage() {
           </div>
         </section>
 
-        {/* Blog Cards Grid */}
+        {/* Blog Cards Grid (2-Column Compact on Mobile -> 4 Guides Visible at Once!) */}
         {filteredPosts.length === 0 ? (
-          <div className="glass-panel rounded-3xl p-10 text-center space-y-3">
-            <p className="text-lg font-bold">No matching travel guides found</p>
-            <p className="text-sm opacity-80">
+          <div className="glass-panel rounded-2xl sm:rounded-3xl p-8 sm:p-10 text-center space-y-2.5 sm:space-y-3">
+            <p className="text-base sm:text-lg font-bold">
+              No matching travel guides found
+            </p>
+            <p className="text-xs sm:text-sm opacity-80">
               Try another temple name or reset your search and category filter.
             </p>
             <button
@@ -152,61 +155,61 @@ export default function BlogListPage() {
                 setSearch("");
                 setSelectedCategory("All");
               }}
-              className="px-5 py-2.5 rounded-xl text-sm font-semibold bg-white/85 hover:bg-white transition cursor-pointer"
+              className="px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white/85 hover:bg-white transition cursor-pointer"
             >
               Show All {BLOG_POSTS.length} Guides
             </button>
           </div>
         ) : (
-          <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <section className="grid grid-cols-2 gap-3 sm:gap-6">
             {filteredPosts.map((post) => (
-              <article
+              <Link
                 key={post.slug}
-                className="glass-panel rounded-3xl overflow-hidden flex flex-col justify-between transition-transform hover:-translate-y-1"
+                to={`/blog/${post.slug}`}
+                className="glass-panel rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col justify-between transition-transform hover:-translate-y-1 group"
               >
                 <div>
-                  <div className="h-56 overflow-hidden relative">
+                  <div className="h-28 sm:h-56 overflow-hidden relative">
                     <img
                       src={post.coverImage}
                       alt={post.title}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <span className="absolute top-3 left-3 glass-panel-strong text-xs font-semibold px-3 py-1 rounded-full">
+                    <span className="absolute top-2 left-2 sm:top-3 sm:left-3 glass-panel-strong text-[9px] sm:text-xs font-semibold px-2 py-0.5 sm:px-3 sm:py-1 rounded-full max-w-[85%] truncate">
                       {post.category}
                     </span>
                   </div>
 
-                  <div className="p-6 space-y-3">
-                    <div className="flex items-center gap-3 text-xs opacity-75 font-medium">
+                  <div className="p-3 sm:p-6 space-y-1.5 sm:space-y-3">
+                    <div className="flex items-center gap-1.5 sm:gap-3 text-[10px] sm:text-xs opacity-75 font-medium">
                       <span className="flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5" /> {post.readTime}
+                        <Clock className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />{" "}
+                        {post.readTime}
                       </span>
-                      <span>•</span>
-                      <span>{post.publishedDate}</span>
+                      <span className="hidden sm:inline">•</span>
+                      <span className="hidden sm:inline">{post.publishedDate}</span>
                     </div>
 
-                    <h2 className="text-xl sm:text-2xl font-bold leading-snug">
-                      <Link to={`/blog/${post.slug}`} className="hover:underline">
-                        {post.title}
-                      </Link>
+                    <h2 className="text-xs sm:text-2xl font-bold leading-snug line-clamp-2 group-hover:underline">
+                      {post.title}
                     </h2>
 
-                    <p className="text-sm opacity-85 leading-relaxed">
+                    <p className="text-[11px] sm:text-sm opacity-85 leading-relaxed line-clamp-2 sm:line-clamp-3">
                       {post.excerpt}
                     </p>
                   </div>
                 </div>
 
-                <div className="px-6 pb-6 pt-2 flex items-center justify-between">
-                  <span className="text-xs font-medium opacity-75">{post.author}</span>
-                  <Link
-                    to={`/blog/${post.slug}`}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold bg-white/85 hover:bg-white transition shadow-sm"
-                  >
-                    Read Guide <ArrowRight className="w-4 h-4" />
-                  </Link>
+                <div className="px-3 pb-3 sm:px-6 sm:pb-6 pt-1 sm:pt-2 flex items-center justify-between">
+                  <span className="hidden sm:inline text-xs font-medium opacity-75">
+                    {post.author}
+                  </span>
+                  <span className="w-full sm:w-auto inline-flex items-center justify-center gap-1 sm:gap-1.5 px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg sm:rounded-xl text-[11px] sm:text-sm font-semibold bg-white/85 group-hover:bg-white transition shadow-sm">
+                    <span>Read Guide</span>
+                    <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4" />
+                  </span>
                 </div>
-              </article>
+              </Link>
             ))}
           </section>
         )}
