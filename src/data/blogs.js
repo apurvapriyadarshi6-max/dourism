@@ -207,7 +207,7 @@ export const BLOG_POSTS = [
     publishedDate: "2026-12-10",
     readTime: "7 min read",
     relatedPlaceId: "varanasi",
-    coverImage: "/images/varanasi.png",
+    coverImage: "/images/varansai.png",
     excerpt:
       "A seamlessly connected 7-day family pilgrimage route linking Gaya Ji, Bodh Gaya, Rajgir-Nalanda, Varanasi, Prayagraj, and Ayodhya—with realistic drive times, senior-friendly pacing, and route tips.",
     metaDescription:
