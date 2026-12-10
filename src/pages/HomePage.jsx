@@ -11,6 +11,7 @@ import {
   Star,
   Quote,
   Calculator,
+  ArrowRight,
 } from "lucide-react";
 import Layout, {
   SacredMandalaSVG,
@@ -134,99 +135,105 @@ export default function HomePage() {
 
   return (
     <Layout>
-      <main className="max-w-6xl mx-auto px-4 py-8 sm:py-10 space-y-8 sm:space-y-12">
-        {/* Hero Search Section */}
-        <section className="relative overflow-hidden glass-panel rounded-3xl p-6 sm:p-10 text-center space-y-6">
-          <SacredMandalaSVG className="w-72 h-72 text-white/35 absolute -top-20 -right-20 animate-mandala pointer-events-none" />
+      <main className="max-w-6xl mx-auto px-3 sm:px-4 py-4 sm:py-10 space-y-5 sm:space-y-12">
+        {/* Hero Search Section (Compact on Mobile, Spacious on Desktop) */}
+        <section className="relative overflow-hidden glass-panel rounded-2xl sm:rounded-3xl p-4 sm:p-10 text-center space-y-3.5 sm:space-y-6">
+          <SacredMandalaSVG className="w-52 h-52 sm:w-72 sm:h-72 text-white/35 absolute -top-16 -right-16 sm:-top-20 sm:-right-20 animate-mandala pointer-events-none" />
 
-          <div className="relative z-10 space-y-3">
-            <span className="inline-block text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full bg-white/55">
+          <div className="relative z-10 space-y-1.5 sm:space-y-3">
+            <span className="inline-block text-[10px] sm:text-xs font-semibold uppercase tracking-widest px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-white/55">
               Spiritual & Cultural Expeditions
             </span>
-            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight">
+            <h1 className="text-2xl sm:text-5xl font-bold tracking-tight leading-tight">
               Discover Sacred & Timeless India
             </h1>
-            <p className="max-w-2xl mx-auto text-sm sm:text-base opacity-90">
-              Explore ancient temples, sacred rivers, and spiritual heritage across Bihar and Uttar Pradesh with transparent glassmorphism serenity.
+            <p className="max-w-2xl mx-auto text-xs sm:text-base opacity-90 line-clamp-2 sm:line-clamp-none">
+              Explore ancient temples, sacred rivers, and spiritual heritage across Bihar and Uttar Pradesh with verified guides & family homestays.
             </p>
           </div>
 
-          <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+          {/* Filter Inputs: Side-by-side dropdowns on mobile to save vertical height */}
+          <div className="relative z-10 grid grid-cols-2 md:grid-cols-3 gap-2 sm:gap-4 pt-1">
             <select
               value={country}
               onChange={(e) => setCountry(e.target.value)}
-              className="glass-panel-strong rounded-xl px-4 py-3 outline-none font-medium"
+              className="glass-panel-strong rounded-xl px-2.5 py-2 sm:px-4 sm:py-3 text-xs sm:text-base outline-none font-medium"
             >
-              <option value="India">Country: India (Default)</option>
+              <option value="India">India (Default)</option>
             </select>
 
             <select
               value={stateFilter}
               onChange={(e) => setStateFilter(e.target.value)}
-              className="glass-panel-strong rounded-xl px-4 py-3 outline-none font-medium"
+              className="glass-panel-strong rounded-xl px-2.5 py-2 sm:px-4 sm:py-3 text-xs sm:text-base outline-none font-medium"
             >
               <option value="">All States (UP & Bihar)</option>
               <option value="Bihar">Bihar</option>
               <option value="Uttar Pradesh">Uttar Pradesh</option>
             </select>
 
-            <div className="relative">
-              <Search className="w-4 h-4 absolute left-3.5 top-3.5 opacity-60" />
+            <div className="relative col-span-2 md:col-span-1">
+              <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4 absolute left-3 sm:left-3.5 top-2.5 sm:top-3.5 opacity-60" />
               <input
                 type="text"
-                placeholder="Type place (e.g. Bodh Gaya, Kashi, Ayodhya)..."
+                placeholder="Search Bodh Gaya, Kashi, Ayodhya..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full glass-panel-strong rounded-xl pl-10 pr-4 py-3 outline-none placeholder:text-[#4A4A4A]/60"
+                className="w-full glass-panel-strong rounded-xl pl-8 sm:pl-10 pr-3 sm:pr-4 py-2 sm:py-3 text-xs sm:text-base outline-none placeholder:text-[#4A4A4A]/60"
               />
             </div>
           </div>
 
-          <div className="relative z-10 flex flex-wrap items-center justify-center gap-3 pt-1">
+          {/* Action Buttons */}
+          <div className="relative z-10 flex items-center justify-center gap-2 sm:gap-3 pt-0.5">
             <button
               type="button"
               onClick={scrollToEstimator}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm bg-white/85 hover:bg-white transition shadow-sm cursor-pointer"
+              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl font-semibold text-[11px] sm:text-sm bg-white/85 hover:bg-white transition shadow-sm cursor-pointer"
             >
-              <Calculator className="w-4 h-4" /> Estimate Custom Yatra Cost & Days
+              <Calculator className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+              <span>Yatra Cost Estimator</span>
             </button>
             <Link
               to="/blog"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm glass-panel-strong hover:bg-white/80 transition"
+              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl font-semibold text-[11px] sm:text-sm glass-panel-strong hover:bg-white/80 transition"
             >
-              Read Pilgrim Travel Guides →
+              <span>Pilgrim Guides</span>
+              <ArrowRight className="w-3.5 h-3.5 shrink-0" />
             </Link>
           </div>
         </section>
 
-        {/* Why Choose DOURISM Section */}
-        <section className="space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 px-2">
-            <h2 className="text-lg sm:text-xl font-bold">
+        {/* Why Choose DOURISM Section (2x2 Grid on Mobile) */}
+        <section className="space-y-2.5 sm:space-y-4">
+          <div className="flex items-center justify-between px-1 sm:px-2">
+            <h2 className="text-base sm:text-xl font-bold">
               Why Travel With DOURISM?
             </h2>
-            <span className="text-xs font-medium opacity-75">
+            <span className="hidden sm:inline text-xs font-medium opacity-75">
               Authentic local hospitality across Bihar & Uttar Pradesh
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
             {WHY_DOURISM_FEATURES.map((feature, index) => {
               const IconComponent = feature.icon;
               return (
                 <div
                   key={index}
-                  className="glass-panel rounded-2xl p-5 flex flex-col justify-between space-y-3 transition-transform hover:-translate-y-0.5"
+                  className="glass-panel rounded-xl sm:rounded-2xl p-3 sm:p-5 flex flex-col justify-between space-y-2 sm:space-y-3 transition-transform hover:-translate-y-0.5"
                 >
-                  <div className="w-10 h-10 rounded-xl glass-panel-strong flex items-center justify-center">
-                    <IconComponent className="w-5 h-5 text-[#4A4A4A]" />
+                  <div className="flex items-center gap-2 sm:block sm:space-y-3">
+                    <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl glass-panel-strong flex items-center justify-center shrink-0">
+                      <IconComponent className="w-3.5 h-3.5 sm:w-5 sm:h-5 text-[#4A4A4A]" />
+                    </div>
+                    <h3 className="text-xs sm:text-base font-bold leading-snug">
+                      {feature.title}
+                    </h3>
                   </div>
-                  <div className="space-y-1.5">
-                    <h3 className="text-base font-bold">{feature.title}</h3>
-                    <p className="text-xs opacity-85 leading-relaxed">
-                      {feature.description}
-                    </p>
-                  </div>
+                  <p className="text-[11px] sm:text-xs opacity-85 leading-relaxed line-clamp-3 sm:line-clamp-none">
+                    {feature.description}
+                  </p>
                 </div>
               );
             })}
@@ -234,62 +241,67 @@ export default function HomePage() {
         </section>
 
         {/* Destinations Header */}
-        <div className="flex items-center justify-between px-2">
-          <h2 className="text-xl font-bold">
+        <div className="flex items-center justify-between px-1 sm:px-2">
+          <h2 className="text-base sm:text-xl font-bold">
             {stateFilter ? `${stateFilter} Destinations` : "Featured UP & Bihar Destinations"}
           </h2>
-          <span className="text-xs font-semibold px-3 py-1 rounded-full glass-panel">
-            {filteredPlaces.length} Sacred {filteredPlaces.length === 1 ? "Place" : "Places"}
+          <span className="text-[11px] sm:text-xs font-semibold px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full glass-panel">
+            {filteredPlaces.length} {filteredPlaces.length === 1 ? "Place" : "Places"}
           </span>
         </div>
 
-        {/* Destinations Grid */}
+        {/* Destinations Grid (2-Column Compact Cards on Mobile -> 4 Places Visible at Once!) */}
         {filteredPlaces.length === 0 ? (
-          <div className="glass-panel rounded-3xl p-10 text-center space-y-2">
-            <p className="text-lg font-semibold">No matching destination found</p>
-            <p className="text-sm opacity-80">
+          <div className="glass-panel rounded-2xl sm:rounded-3xl p-8 sm:p-10 text-center space-y-2">
+            <p className="text-base sm:text-lg font-semibold">No matching destination found</p>
+            <p className="text-xs sm:text-sm opacity-80">
               Try clearing your search filter or selecting "All States (UP & Bihar)".
             </p>
           </div>
         ) : (
-          <section className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <section className="grid grid-cols-2 gap-3 sm:gap-6">
             {filteredPlaces.map((place) => (
-              <div
+              <Link
                 key={place.id}
-                className="glass-panel rounded-3xl overflow-hidden flex flex-col justify-between transition-transform hover:-translate-y-1"
+                to={`/place/${place.id}`}
+                className="glass-panel rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col justify-between transition-transform hover:-translate-y-1 group"
               >
                 <div>
-                  <div className="h-56 overflow-hidden relative">
+                  <div className="h-28 sm:h-56 overflow-hidden relative">
                     <img
                       src={place.defaultBg}
                       alt={place.name}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <span className="absolute top-3 left-3 glass-panel-strong text-xs font-semibold px-3 py-1 rounded-full flex items-center gap-1">
-                      <MapPin className="w-3.5 h-3.5" /> {place.state}, {place.country}
+                    <span className="absolute top-2 left-2 sm:top-3 sm:left-3 glass-panel-strong text-[10px] sm:text-xs font-semibold px-2 py-0.5 sm:px-3 sm:py-1 rounded-full flex items-center gap-1">
+                      <MapPin className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 shrink-0" />
+                      <span className="truncate max-w-[90px] sm:max-w-none">
+                        {place.state}
+                      </span>
                     </span>
                   </div>
-                  <div className="p-6 space-y-2">
-                    <h3 className="text-2xl font-bold">{place.name}</h3>
-                    <p className="text-xs font-semibold uppercase tracking-wider opacity-75">
+                  <div className="p-3 sm:p-6 space-y-1 sm:space-y-2">
+                    <h3 className="text-sm sm:text-2xl font-bold leading-snug line-clamp-1">
+                      {place.name}
+                    </h3>
+                    <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider opacity-75 line-clamp-1">
                       {place.tagline}
                     </p>
-                    <p className="text-sm leading-relaxed pt-1">{place.shortDesc}</p>
+                    <p className="text-xs sm:text-sm leading-relaxed pt-0.5 sm:pt-1 line-clamp-2 sm:line-clamp-none opacity-90">
+                      {place.shortDesc}
+                    </p>
                   </div>
                 </div>
 
-                <div className="px-6 pb-6 pt-2 flex items-center justify-between">
-                  <span className="text-sm font-semibold">
-                    Starts at {place.packages[0].price}
+                <div className="px-3 pb-3 sm:px-6 sm:pb-6 pt-1 sm:pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <span className="text-xs sm:text-sm font-bold sm:font-semibold">
+                    From {place.packages[0].price}
                   </span>
-                  <Link
-                    to={`/place/${place.id}`}
-                    className="px-5 py-2.5 rounded-xl font-semibold text-sm bg-white/80 hover:bg-white transition shadow-sm"
-                  >
-                    Know About This Place →
-                  </Link>
+                  <span className="w-full sm:w-auto text-center px-3 py-1.5 sm:px-5 sm:py-2.5 rounded-lg sm:rounded-xl font-semibold text-[11px] sm:text-sm bg-white/85 group-hover:bg-white transition shadow-sm">
+                    Explore →
+                  </span>
                 </div>
-              </div>
+              </Link>
             ))}
           </section>
         )}
@@ -297,14 +309,14 @@ export default function HomePage() {
         {/* Interactive Yatra Cost & Day Estimator */}
         <YatraEstimator />
 
-        {/* Pilgrim Testimonials Section */}
-        <section className="space-y-5 pt-2">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 px-2">
+        {/* Pilgrim Testimonials Section (Horizontal Swipe on Mobile, 3-Col Grid on Desktop) */}
+        <section className="space-y-3 sm:space-y-5 pt-1 sm:pt-2">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-1 px-1 sm:px-2">
             <div className="space-y-1">
-              <span className="inline-block text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full bg-white/55">
+              <span className="inline-block text-[10px] sm:text-xs font-semibold uppercase tracking-widest px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-white/55">
                 Pilgrim Voices
               </span>
-              <h2 className="text-2xl font-bold">
+              <h2 className="text-lg sm:text-2xl font-bold">
                 Stories From Sacred Journeys
               </h2>
             </div>
@@ -313,33 +325,33 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="flex md:grid md:grid-cols-3 gap-3 sm:gap-6 overflow-x-auto pb-2 md:pb-0 snap-x snap-mandatory">
             {PILGRIM_TESTIMONIALS.map((item, idx) => (
               <div
                 key={idx}
-                className="glass-panel rounded-3xl p-6 flex flex-col justify-between space-y-5 transition-transform hover:-translate-y-0.5"
+                className="min-w-[82%] sm:min-w-[60%] md:min-w-0 snap-start glass-panel rounded-2xl sm:rounded-3xl p-4 sm:p-6 flex flex-col justify-between space-y-3 sm:space-y-5 transition-transform hover:-translate-y-0.5"
               >
-                <div className="space-y-3">
+                <div className="space-y-2 sm:space-y-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-1 text-[#4A4A4A]">
                       {Array.from({ length: 5 }).map((_, starIdx) => (
                         <Star
                           key={starIdx}
-                          className="w-4 h-4 fill-[#4A4A4A] text-[#4A4A4A]"
+                          className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-[#4A4A4A] text-[#4A4A4A]"
                         />
                       ))}
                     </div>
-                    <Quote className="w-5 h-5 opacity-40" />
+                    <Quote className="w-4 h-4 sm:w-5 sm:h-5 opacity-40" />
                   </div>
 
-                  <p className="text-sm leading-relaxed opacity-90">
+                  <p className="text-xs sm:text-sm leading-relaxed opacity-90">
                     "{item.quote}"
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-white/60 space-y-1">
-                  <div className="text-sm font-bold">{item.name}</div>
-                  <div className="text-xs opacity-75">
+                <div className="pt-2.5 sm:pt-3 border-t border-white/60 space-y-0.5 sm:space-y-1">
+                  <div className="text-xs sm:text-sm font-bold">{item.name}</div>
+                  <div className="text-[11px] sm:text-xs opacity-75">
                     {item.origin} • {item.yatra}
                   </div>
                 </div>
