@@ -35,21 +35,25 @@ export default function BlogPostPage() {
         "@type": "BlogPosting",
         headline: post.title,
         description: post.metaDescription,
-        image: `https://dourism.com${post.coverImage}`,
+        image: `https://www.dourism.com${post.coverImage}`,
+        url: `https://www.dourism.com/blog/${post.slug}`,
         datePublished: post.publishedDate,
         author: {
           "@type": "Person",
-          name: "Apurva Priyadarshi",
+          name: post.author || "Apurva Priyadarshi",
         },
         publisher: {
           "@type": "Organization",
           name: "DOURISM",
           logo: {
             "@type": "ImageObject",
-            url: "https://dourism.com/images/logo.png",
+            url: "https://www.dourism.com/images/logo.png",
           },
         },
-        mainEntityOfPage: `https://dourism.com/blog/${post.slug}`,
+        mainEntityOfPage: {
+          "@type": "WebPage",
+          "@id": `https://www.dourism.com/blog/${post.slug}`,
+        },
       },
     ];
 
@@ -77,9 +81,10 @@ export default function BlogPostPage() {
     keywords: post ? post.keywords : "",
     canonicalPath: post ? `/blog/${post.slug}` : "/blog",
     ogImage: post
-      ? `https://dourism.com${post.coverImage}`
-      : "https://dourism.com/images/logo.png",
+      ? `https://www.dourism.com${post.coverImage}`
+      : "https://www.dourism.com/images/logo.png",
     schema: seoSchema,
+    noIndex: !post,
   });
 
   if (!post) {
