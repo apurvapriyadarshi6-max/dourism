@@ -1,12 +1,22 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useParams, Link } from "react-router-dom";
 import { DESTINATIONS } from "../data/destinations";
-import { ArrowLeft, MessageCircle, Mail, CheckCircle2 } from "lucide-react";
+import { BLOG_POSTS } from "../data/blogs";
+import {
+  ArrowLeft,
+  MessageCircle,
+  Mail,
+  CheckCircle2,
+  BookOpen,
+  ArrowRight,
+} from "lucide-react";
 import Layout, { WHATSAPP_NUMBER, COMPANY_EMAIL } from "../components/Layout";
+import { usePageSEO } from "../utils/seo";
 
 export default function PlacePage() {
   const { placeId } = useParams();
   const place = DESTINATIONS.find((p) => p.id === placeId);
+  const relatedBlog = BLOG_POSTS.find((b) => b.relatedPlaceId === placeId);
 
   const [travelerName, setTravelerName] = useState("");
   const [queryText, setQueryText] = useState("");
@@ -14,6 +24,47 @@ export default function PlacePage() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [placeId]);
+
+  const placeSchema = useMemo(() => {
+    if (!place) return null;
+    return {
+      "@context": "https://schema.org",
+      "@type": "TouristAttraction",
+      name: `${place.name} Spiritual Tour & Packages`,
+      description: place.fullDetails,
+      image: `https://dourism.com${place.defaultBg}`,
+      url: `https://dourism.com/place/${place.id}`,
+      address: {
+        "@type": "PostalAddress",
+        addressRegion: place.state,
+        addressCountry: "IN",
+      },
+      offers: place.packages.map((pkg) => ({
+        "@type": "Offer",
+        name: pkg.title,
+        price: pkg.price.replace(/[^\d]/g, ""),
+        priceCurrency: "INR",
+        description: pkg.includes,
+      })),
+    };
+  }, [place]);
+
+  usePageSEO({
+    title: place
+      ? `${place.name} Yatra Packages, Local Guides & Homestays | DOURISM`
+      : "Destination Not Found | DOURISM",
+    description: place
+      ? `Book ${place.name} spiritual tour packages starting at ${place.packages[0].price}. Explore ${place.highlights.join(", ")} with verified local guides & family homestays.`
+      : "Explore spiritual destinations across Bihar and Uttar Pradesh with DOURISM.",
+    keywords: place
+      ? `${place.name} tour package, ${place.name} local guide, ${place.name} homestay, ${place.state} spiritual tourism, ${place.highlights.join(", ")}`
+      : "",
+    canonicalPath: place ? `/place/${place.id}` : "/",
+    ogImage: place
+      ? `https://dourism.com${place.defaultBg}`
+      : "https://dourism.com/images/logo.png",
+    schema: placeSchema,
+  });
 
   if (!place) {
     return (
@@ -86,6 +137,25 @@ export default function PlacePage() {
             ))}
           </div>
         </section>
+
+        {/* Related Travel Guide Banner (Internal SEO Link) */}
+        {relatedBlog && (
+          <section className="glass-panel rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-white/65">
+                <BookOpen className="w-3.5 h-3.5" /> Pilgrim Travel Guide
+              </span>
+              <h2 className="text-lg sm:text-xl font-bold">{relatedBlog.title}</h2>
+              <p className="text-xs sm:text-sm opacity-85">{relatedBlog.excerpt}</p>
+            </div>
+            <Link
+              to={`/blog/${relatedBlog.slug}`}
+              className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold bg-white/85 hover:bg-white transition shadow-sm"
+            >
+              Read Guide <ArrowRight className="w-4 h-4" />
+            </Link>
+          </section>
+        )}
 
         <section className="space-y-4">
           <h2 className="text-2xl font-bold px-1">Curated Spiritual Packages</h2>
