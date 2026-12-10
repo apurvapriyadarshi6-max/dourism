@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import { useEffect } from "react";
+import { BrowserRouter, Routes, Route, Link, useLocation } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import HomePage from "./pages/HomePage";
 import PlacePage from "./pages/PlacePage";
@@ -12,6 +13,16 @@ import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
 import TermsPage from "./pages/TermsPage";
 import Layout from "./components/Layout";
 import { usePageSEO } from "./utils/seo";
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [pathname]);
+
+  return null;
+}
 
 function NotFoundPage() {
   usePageSEO({
@@ -49,6 +60,7 @@ function NotFoundPage() {
 export default function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/place/:placeId" element={<PlacePage />} />
