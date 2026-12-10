@@ -17,7 +17,7 @@ export default function PlacePage() {
   const { placeId } = useParams();
   const cleanId = placeId?.toLowerCase().trim();
 
-  // 1. Pehle exact match check karein, nahi mila toh partial match (e.g. "vrindavan" -> "mathura-vrindavan")
+  // 1. Exact match first, then partial match (e.g., "vrindavan" -> "mathura-vrindavan")
   const place = useMemo(() => {
     if (!cleanId) return null;
     return (
@@ -49,8 +49,8 @@ export default function PlacePage() {
       "@type": "TouristAttraction",
       name: `${place.name} Spiritual Tour & Packages`,
       description: place.fullDetails,
-      image: `https://dourism.com${place.defaultBg}`,
-      url: `https://dourism.com/place/${place.id}`,
+      image: `https://www.dourism.com${place.defaultBg}`,
+      url: `https://www.dourism.com/place/${place.id}`,
       address: {
         "@type": "PostalAddress",
         addressRegion: place.state,
@@ -78,17 +78,18 @@ export default function PlacePage() {
       : "",
     canonicalPath: place ? `/place/${place.id}` : "/",
     ogImage: place
-      ? `https://dourism.com${place.defaultBg}`
-      : "https://dourism.com/images/logo.png",
+      ? `https://www.dourism.com${place.defaultBg}`
+      : "https://www.dourism.com/images/logo.png",
     schema: placeSchema,
+    noIndex: !place,
   });
 
-  // 2. Agar partial match mila hai (e.g., /place/vrindavan), toh canonical URL (/place/mathura-vrindavan) par redirect karein
+  // 2. Redirect partial/case-mismatched slugs to the canonical URL
   if (place && place.id !== placeId) {
     return <Navigate to={`/place/${place.id}`} replace />;
   }
 
-  // 3. Agar koi bhi match nahi mila tabhi Not Found dikhayein
+  // 3. Render 404 glass panel if no destination matches
   if (!place) {
     return (
       <Layout>

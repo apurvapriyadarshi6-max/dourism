@@ -1,15 +1,24 @@
 import { useEffect } from "react";
 
+const SITE_URL = "https://www.dourism.com";
+
 export function usePageSEO({
   title,
   description,
   keywords = "",
   canonicalPath = "/",
-  ogImage = "https://dourism.com/images/logo.png",
+  ogImage = `${SITE_URL}/images/logo.png`,
   schema = null,
+  noIndex = false,
 }) {
   useEffect(() => {
-    const fullUrl = `https://dourism.com${canonicalPath}`;
+    const normalizedPath = canonicalPath.startsWith("/")
+      ? canonicalPath
+      : `/${canonicalPath}`;
+    const fullUrl = `${SITE_URL}${normalizedPath}`;
+    const normalizedOgImage = ogImage.startsWith("http")
+      ? ogImage.replace("https://dourism.com", SITE_URL)
+      : `${SITE_URL}${ogImage.startsWith("/") ? ogImage : `/${ogImage}`}`;
 
     // 1. Update Document Title
     if (title) {
@@ -30,10 +39,23 @@ export function usePageSEO({
 
     setMeta('meta[name="description"]', "name", "description", description);
     setMeta('meta[name="keywords"]', "name", "keywords", keywords);
+    setMeta(
+      'meta[name="robots"]',
+      "name",
+      "robots",
+      noIndex ? "noindex, nofollow" : "index, follow"
+    );
+
+    // Open Graph Tags
     setMeta('meta[property="og:title"]', "property", "og:title", title);
     setMeta('meta[property="og:description"]', "property", "og:description", description);
     setMeta('meta[property="og:url"]', "property", "og:url", fullUrl);
-    setMeta('meta[property="og:image"]', "property", "og:image", ogImage);
+    setMeta('meta[property="og:image"]', "property", "og:image", normalizedOgImage);
+
+    // Twitter Card Tags
+    setMeta('meta[name="twitter:title"]', "name", "twitter:title", title);
+    setMeta('meta[name="twitter:description"]', "name", "twitter:description", description);
+    setMeta('meta[name="twitter:image"]', "name", "twitter:image", normalizedOgImage);
 
     // 2. Update Canonical Link
     let canonical = document.querySelector('link[rel="canonical"]');
@@ -62,5 +84,5 @@ export function usePageSEO({
       const scriptToClean = document.getElementById("dynamic-seo-schema");
       if (scriptToClean) scriptToClean.remove();
     };
-  }, [title, description, keywords, canonicalPath, ogImage, schema]);
+  }, [title, description, keywords, canonicalPath, ogImage, schema, noIndex]);
 }
