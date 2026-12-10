@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, Navigate } from "react-router-dom";
 import { DESTINATIONS } from "../data/destinations";
 import { BLOG_POSTS } from "../data/blogs";
 import {
@@ -15,8 +15,25 @@ import { usePageSEO } from "../utils/seo";
 
 export default function PlacePage() {
   const { placeId } = useParams();
-  const place = DESTINATIONS.find((p) => p.id === placeId);
-  const relatedBlog = BLOG_POSTS.find((b) => b.relatedPlaceId === placeId);
+  const cleanId = placeId?.toLowerCase().trim();
+
+  // 1. Pehle exact match check karein, nahi mila toh partial match (e.g. "vrindavan" -> "mathura-vrindavan")
+  const place = useMemo(() => {
+    if (!cleanId) return null;
+    return (
+      DESTINATIONS.find((p) => p.id.toLowerCase() === cleanId) ||
+      DESTINATIONS.find(
+        (p) =>
+          p.id.toLowerCase().includes(cleanId) ||
+          p.name.toLowerCase().includes(cleanId)
+      )
+    );
+  }, [cleanId]);
+
+  const relatedBlog = useMemo(() => {
+    if (!place) return null;
+    return BLOG_POSTS.find((b) => b.relatedPlaceId === place.id);
+  }, [place]);
 
   const [travelerName, setTravelerName] = useState("");
   const [queryText, setQueryText] = useState("");
@@ -66,6 +83,12 @@ export default function PlacePage() {
     schema: placeSchema,
   });
 
+  // 2. Agar partial match mila hai (e.g., /place/vrindavan), toh canonical URL (/place/mathura-vrindavan) par redirect karein
+  if (place && place.id !== placeId) {
+    return <Navigate to={`/place/${place.id}`} replace />;
+  }
+
+  // 3. Agar koi bhi match nahi mila tabhi Not Found dikhayein
   if (!place) {
     return (
       <Layout>
