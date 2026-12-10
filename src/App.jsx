@@ -16,11 +16,19 @@ import TermsPage from "./pages/TermsPage";
 import Layout from "./components/Layout";
 import { usePageSEO } from "./utils/seo";
 
+const GA_MEASUREMENT_ID = "G-7428L7S8B0";
+
 function ScrollToTop() {
   const { pathname } = useLocation();
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
+
+    if (typeof window.gtag === "function") {
+      window.gtag("config", GA_MEASUREMENT_ID, {
+        page_path: pathname,
+      });
+    }
   }, [pathname]);
 
   return null;
