@@ -1,23 +1,26 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
-  "redirects": [
+  "routes": [
     {
-      "source": "/:path*",
+      "src": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "dourism.com"
         }
       ],
-      "destination": "https://www.dourism.com/:path*",
-      "permanent": true
-    }
-  ],
-  "rewrites": [
+      "headers": {
+        "Location": "https://www.dourism.com/$1"
+      },
+      "status": 308
+    },
     {
-      "source": "/((?!sitemap\\.xml|robots\\.txt|images/|assets/|favicon\\.png).*)",
-      "destination": "/index.html"
+      "handle": "filesystem"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
     }
   ]
 }
