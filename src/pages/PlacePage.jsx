@@ -2,6 +2,8 @@ import { useState, useEffect, useMemo } from "react";
 import { useParams, Link, Navigate } from "react-router-dom";
 import { DESTINATIONS } from "../data/destinations";
 import { BLOG_POSTS } from "../data/blogs";
+import { VERIFIED_HOMESTAYS } from "../data/homestays";
+import { VERIFIED_GUIDES } from "../data/guides";
 import {
   ArrowLeft,
   MessageCircle,
@@ -9,6 +11,11 @@ import {
   CheckCircle2,
   BookOpen,
   ArrowRight,
+  Home,
+  Compass,
+  Star,
+  Award,
+  Languages,
 } from "lucide-react";
 import Layout, { WHATSAPP_NUMBER, COMPANY_EMAIL } from "../components/Layout";
 import { usePageSEO } from "../utils/seo";
@@ -33,6 +40,16 @@ export default function PlacePage() {
   const relatedBlog = useMemo(() => {
     if (!place) return null;
     return BLOG_POSTS.find((b) => b.relatedPlaceId === place.id);
+  }, [place]);
+
+  const matchingHomestays = useMemo(() => {
+    if (!place) return [];
+    return VERIFIED_HOMESTAYS.filter((h) => h.placeId === place.id);
+  }, [place]);
+
+  const matchingGuides = useMemo(() => {
+    if (!place) return [];
+    return VERIFIED_GUIDES.filter((g) => g.placeId === place.id);
   }, [place]);
 
   const [travelerName, setTravelerName] = useState("");
@@ -181,6 +198,7 @@ export default function PlacePage() {
           </section>
         )}
 
+        {/* Curated Spiritual Packages */}
         <section className="space-y-4">
           <h2 className="text-2xl font-bold px-1">Curated Spiritual Packages</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -197,6 +215,7 @@ export default function PlacePage() {
                   <p className="text-sm opacity-85">Includes: {pkg.includes}</p>
                 </div>
                 <button
+                  type="button"
                   onClick={() =>
                     openWhatsApp(
                       `Namaste DOURISM! I want to book the package "${pkg.title}" (${pkg.price}) for ${place.name}.`
@@ -211,6 +230,177 @@ export default function PlacePage() {
           </div>
         </section>
 
+        {/* Verified Family Homestay & Local Guide for This Destination */}
+        {(matchingHomestays.length > 0 || matchingGuides.length > 0) && (
+          <section className="space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 px-1">
+              <div className="space-y-1">
+                <span className="inline-block text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full bg-white/60">
+                  Trusted Local Hospitality
+                </span>
+                <h2 className="text-2xl font-bold">
+                  Verified Stay & Local Guide in {place.name}
+                </h2>
+              </div>
+              <div className="flex items-center gap-3 text-xs font-semibold">
+                <Link to="/homestays" className="hover:underline">
+                  All Homestays →
+                </Link>
+                <span>•</span>
+                <Link to="/guides" className="hover:underline">
+                  All Guides →
+                </Link>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {matchingHomestays.map((stay) => (
+                <div
+                  key={stay.id}
+                  className="glass-panel rounded-3xl p-6 flex flex-col justify-between space-y-5"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-white/70">
+                        <Home className="w-3.5 h-3.5" /> Verified Family Homestay
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full bg-white/70">
+                        <Star className="w-3.5 h-3.5 fill-[#4A4A4A]" /> {stay.rating}
+                      </span>
+                    </div>
+
+                    <div>
+                      <h3 className="text-xl font-bold">{stay.name}</h3>
+                      <p className="text-xs font-semibold opacity-75 pt-0.5">
+                        {stay.distanceFromTemple}
+                      </p>
+                    </div>
+
+                    <p className="text-xs sm:text-sm opacity-90 leading-relaxed">
+                      {stay.description}
+                    </p>
+
+                    <ul className="space-y-1.5 pt-1">
+                      {stay.amenities.slice(0, 3).map((amenity, idx) => (
+                        <li
+                          key={idx}
+                          className="text-xs flex items-start gap-2 opacity-90"
+                        >
+                          <CheckCircle2 className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                          <span>{amenity}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="pt-3 border-t border-white/50 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <span className="text-lg font-extrabold">
+                        {stay.pricePerNight}
+                      </span>
+                      <span className="text-xs opacity-75"> / night</span>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <Link
+                        to="/homestays"
+                        className="px-3.5 py-2 rounded-xl text-xs font-semibold glass-panel-strong hover:bg-white/85 transition flex items-center gap-1"
+                      >
+                        Details <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          openWhatsApp(
+                            `Namaste DOURISM! I want to book "${stay.name}" during my ${place.name} yatra.`
+                          )
+                        }
+                        className="px-4 py-2 rounded-xl text-xs font-semibold bg-[#9EE5B5]/90 hover:bg-[#9EE5B5] transition flex items-center gap-1.5 cursor-pointer"
+                      >
+                        <MessageCircle className="w-3.5 h-3.5" /> Book Stay
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+
+              {matchingGuides.map((guide) => (
+                <div
+                  key={guide.id}
+                  className="glass-panel rounded-3xl p-6 flex flex-col justify-between space-y-5"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-white/70">
+                        <Compass className="w-3.5 h-3.5" /> Verified Local Guide
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-white/70">
+                        <Award className="w-3.5 h-3.5" /> {guide.experience}
+                      </span>
+                    </div>
+
+                    <div>
+                      <h3 className="text-xl font-bold">{guide.name}</h3>
+                      <p className="text-xs font-semibold opacity-75 pt-0.5">
+                        {guide.specialty}
+                      </p>
+                    </div>
+
+                    <div className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-white/65">
+                      <Languages className="w-3.5 h-3.5" />
+                      <span>{guide.languages.join(" • ")}</span>
+                    </div>
+
+                    <ul className="space-y-1.5 pt-1">
+                      {guide.highlights.map((item, idx) => (
+                        <li
+                          key={idx}
+                          className="text-xs flex items-start gap-2 opacity-90"
+                        >
+                          <CheckCircle2 className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="pt-3 border-t border-white/50 flex flex-wrap items-center justify-between gap-3">
+                    <div className="text-xs">
+                      <span className="text-base font-extrabold">
+                        {guide.halfDayFee}
+                      </span>{" "}
+                      <span className="opacity-75">Half-Day</span> •{" "}
+                      <span className="font-bold">{guide.fullDayFee}</span>{" "}
+                      <span className="opacity-75">Full-Day</span>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <Link
+                        to="/guides"
+                        className="px-3.5 py-2 rounded-xl text-xs font-semibold glass-panel-strong hover:bg-white/85 transition flex items-center gap-1"
+                      >
+                        All Guides <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          openWhatsApp(
+                            `Namaste DOURISM! I want to book local guide "${guide.name}" for my ${place.name} yatra.`
+                          )
+                        }
+                        className="px-4 py-2 rounded-xl text-xs font-semibold bg-[#9EE5B5]/90 hover:bg-[#9EE5B5] transition flex items-center gap-1.5 cursor-pointer"
+                      >
+                        <MessageCircle className="w-3.5 h-3.5" /> Book Guide
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Custom Package & Travel Query */}
         <section className="glass-panel rounded-3xl p-6 sm:p-8 space-y-4">
           <h2 className="text-2xl font-bold">Custom Package & Travel Query</h2>
           <p className="text-sm opacity-85">
@@ -235,6 +425,7 @@ export default function PlacePage() {
 
           <div className="flex flex-wrap gap-4 pt-2">
             <button
+              type="button"
               onClick={() =>
                 openWhatsApp(
                   `Namaste DOURISM!\nName: ${travelerName || "Traveler"}\nDestination: ${place.name}\nQuery: ${queryText || "Please share package details."}`
@@ -246,6 +437,7 @@ export default function PlacePage() {
             </button>
 
             <button
+              type="button"
               onClick={() =>
                 openEmail(
                   `DOURISM Package Query - ${place.name}`,
