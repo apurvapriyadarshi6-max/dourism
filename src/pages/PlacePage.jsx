@@ -110,12 +110,12 @@ export default function PlacePage() {
   if (!place) {
     return (
       <Layout>
-        <main className="max-w-3xl mx-auto px-4 py-16 text-center space-y-4">
-          <div className="glass-panel rounded-3xl p-10 space-y-4">
-            <h1 className="text-2xl font-bold">Destination Not Found</h1>
+        <main className="max-w-3xl mx-auto px-3 sm:px-4 py-12 sm:py-16 text-center space-y-4">
+          <div className="glass-panel rounded-2xl sm:rounded-3xl p-6 sm:p-10 space-y-4">
+            <h1 className="text-xl sm:text-2xl font-bold">Destination Not Found</h1>
             <Link
               to="/"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/85 font-semibold text-sm"
+              className="inline-flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-white/85 font-semibold text-xs sm:text-sm"
             >
               <ArrowLeft className="w-4 h-4" /> Back to All Destinations
             </Link>
@@ -135,45 +135,59 @@ export default function PlacePage() {
   };
 
   const openEmail = (subject, body) => {
-    window.location.href = `mailto:${COMPANY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:${COMPANY_EMAIL}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
   };
 
   return (
     <Layout backgroundImage={activeBg}>
-      <main className="max-w-5xl mx-auto px-4 py-8 space-y-8">
-        <div className="flex items-center justify-between">
+      <main className="max-w-5xl mx-auto px-3 sm:px-4 py-4 sm:py-8 space-y-4 sm:space-y-8">
+        {/* Top Bar */}
+        <div className="flex items-center justify-between gap-2">
           <Link
             to="/"
-            className="glass-panel-strong px-4 py-2.5 rounded-xl font-semibold text-sm flex items-center gap-2 hover:bg-white/85 transition"
+            className="glass-panel-strong px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl font-semibold text-xs sm:text-sm flex items-center gap-1.5 sm:gap-2 hover:bg-white/85 transition"
           >
-            <ArrowLeft className="w-4 h-4" /> Back to Destinations
+            <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> Destinations
           </Link>
-          <span className="text-xs font-semibold px-3.5 py-1.5 rounded-full glass-panel-strong">
+          <span className="text-[11px] sm:text-xs font-semibold px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full glass-panel-strong">
             {place.state} • {place.country}
           </span>
         </div>
 
-        <section className="glass-panel rounded-3xl p-6 sm:p-10 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="px-3.5 py-1 rounded-full text-xs font-semibold bg-white/65">
+        {/* Hero Overview Card */}
+        <section className="glass-panel rounded-2xl sm:rounded-3xl p-4 sm:p-10 space-y-3 sm:space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-1.5">
+            <span className="px-2.5 py-0.5 sm:px-3.5 sm:py-1 rounded-full text-[10px] sm:text-xs font-semibold bg-white/65">
               {place.state}, {place.country}
             </span>
-            <span className="text-xs font-semibold px-3 py-1 rounded-full bg-white/45">
-              Best Season: {place.bestTime}
+            <span className="text-[10px] sm:text-xs font-semibold px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-white/45">
+              Best: {place.bestTime}
             </span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-bold">{place.name}</h1>
-          <p className="text-base font-medium opacity-80">{place.tagline}</p>
-          <p className="text-sm sm:text-base leading-relaxed">{place.fullDetails}</p>
+          <div className="space-y-1">
+            <h1 className="text-2xl sm:text-5xl font-bold leading-tight">
+              {place.name}
+            </h1>
+            <p className="text-xs sm:text-base font-medium opacity-80">
+              {place.tagline}
+            </p>
+          </div>
 
-          <div className="pt-2 flex flex-wrap gap-2">
+          <p className="text-xs sm:text-base leading-relaxed opacity-95">
+            {place.fullDetails}
+          </p>
+
+          {/* Horizontal Highlight Pills on Mobile, Wrapped on Desktop */}
+          <div className="pt-1 flex sm:flex-wrap gap-1.5 sm:gap-2 overflow-x-auto pb-1 sm:pb-0 no-scrollbar">
             {place.highlights.map((item, idx) => (
               <span
                 key={idx}
-                className="glass-panel-strong text-xs font-semibold px-3 py-1.5 rounded-full flex items-center gap-1.5"
+                className="shrink-0 glass-panel-strong text-[11px] sm:text-xs font-semibold px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full flex items-center gap-1 sm:gap-1.5"
               >
-                <CheckCircle2 className="w-3.5 h-3.5" /> {item}
+                <CheckCircle2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" /> {item}
               </span>
             ))}
           </div>
@@ -181,38 +195,52 @@ export default function PlacePage() {
 
         {/* Related Travel Guide Banner (Internal SEO Link) */}
         {relatedBlog && (
-          <section className="glass-panel rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <section className="glass-panel rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
             <div className="space-y-1">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-white/65">
-                <BookOpen className="w-3.5 h-3.5" /> Pilgrim Travel Guide
+              <span className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-white/65">
+                <BookOpen className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> Pilgrim Travel Guide
               </span>
-              <h2 className="text-lg sm:text-xl font-bold">{relatedBlog.title}</h2>
-              <p className="text-xs sm:text-sm opacity-85">{relatedBlog.excerpt}</p>
+              <h2 className="text-sm sm:text-xl font-bold leading-snug">
+                {relatedBlog.title}
+              </h2>
+              <p className="text-xs sm:text-sm opacity-85 line-clamp-2 sm:line-clamp-none">
+                {relatedBlog.excerpt}
+              </p>
             </div>
             <Link
               to={`/blog/${relatedBlog.slug}`}
-              className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold bg-white/85 hover:bg-white transition shadow-sm"
+              className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white/85 hover:bg-white transition shadow-sm"
             >
-              Read Guide <ArrowRight className="w-4 h-4" />
+              <span>Read Guide</span>
+              <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </Link>
           </section>
         )}
 
-        {/* Curated Spiritual Packages */}
-        <section className="space-y-4">
-          <h2 className="text-2xl font-bold px-1">Curated Spiritual Packages</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Curated Spiritual Packages (2-Column Side-by-Side on Mobile) */}
+        <section className="space-y-2.5 sm:space-y-4">
+          <h2 className="text-base sm:text-2xl font-bold px-1">
+            Curated Spiritual Packages
+          </h2>
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-6">
             {place.packages.map((pkg, idx) => (
               <div
                 key={idx}
-                className="glass-panel rounded-3xl p-6 flex flex-col justify-between space-y-4"
+                className="glass-panel rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 flex flex-col justify-between space-y-3 sm:space-y-4"
               >
-                <div className="space-y-2">
-                  <h3 className="text-xl font-bold">{pkg.title}</h3>
-                  <p className="text-2xl font-extrabold">
-                    {pkg.price} <span className="text-xs font-normal">/ person</span>
+                <div className="space-y-1 sm:space-y-2">
+                  <h3 className="text-sm sm:text-xl font-bold leading-snug">
+                    {pkg.title}
+                  </h3>
+                  <p className="text-base sm:text-2xl font-extrabold">
+                    {pkg.price}{" "}
+                    <span className="text-[10px] sm:text-xs font-normal opacity-80">
+                      / person
+                    </span>
                   </p>
-                  <p className="text-sm opacity-85">Includes: {pkg.includes}</p>
+                  <p className="text-[11px] sm:text-sm opacity-85 leading-relaxed">
+                    Includes: {pkg.includes}
+                  </p>
                 </div>
                 <button
                   type="button"
@@ -221,28 +249,29 @@ export default function PlacePage() {
                       `Namaste DOURISM! I want to book the package "${pkg.title}" (${pkg.price}) for ${place.name}.`
                     )
                   }
-                  className="w-full py-3 rounded-xl font-semibold bg-[#9EE5B5]/85 hover:bg-[#9EE5B5] transition flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-2 sm:py-3 px-2.5 rounded-xl font-semibold text-[11px] sm:text-base bg-[#9EE5B5]/85 hover:bg-[#9EE5B5] transition flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer"
                 >
-                  <MessageCircle className="w-4 h-4" /> Book Package on WhatsApp
+                  <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                  <span>Book Now</span>
                 </button>
               </div>
             ))}
           </div>
         </section>
 
-        {/* Verified Family Homestay & Local Guide for This Destination */}
+        {/* Verified Family Homestay & Local Guide (2-Column Side-by-Side on Mobile) */}
         {(matchingHomestays.length > 0 || matchingGuides.length > 0) && (
-          <section className="space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 px-1">
+          <section className="space-y-2.5 sm:space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-1 px-1">
               <div className="space-y-1">
-                <span className="inline-block text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full bg-white/60">
+                <span className="inline-block text-[10px] sm:text-xs font-semibold uppercase tracking-widest px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-white/60">
                   Trusted Local Hospitality
                 </span>
-                <h2 className="text-2xl font-bold">
-                  Verified Stay & Local Guide in {place.name}
+                <h2 className="text-base sm:text-2xl font-bold">
+                  Stay & Local Guide in {place.name}
                 </h2>
               </div>
-              <div className="flex items-center gap-3 text-xs font-semibold">
+              <div className="flex items-center gap-2.5 sm:gap-3 text-[11px] sm:text-xs font-semibold">
                 <Link to="/homestays" className="hover:underline">
                   All Homestays →
                 </Link>
@@ -253,58 +282,64 @@ export default function PlacePage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-6">
               {matchingHomestays.map((stay) => (
                 <div
                   key={stay.id}
-                  className="glass-panel rounded-3xl p-6 flex flex-col justify-between space-y-5"
+                  className="glass-panel rounded-2xl sm:rounded-3xl p-3 sm:p-6 flex flex-col justify-between space-y-3 sm:space-y-5"
                 >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-white/70">
-                        <Home className="w-3.5 h-3.5" /> Verified Family Homestay
+                  <div className="space-y-2 sm:space-y-3">
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-semibold px-2 py-0.5 sm:px-3 sm:py-1 rounded-full bg-white/70">
+                        <Home className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+                        <span className="truncate">Homestay</span>
                       </span>
-                      <span className="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full bg-white/70">
-                        <Star className="w-3.5 h-3.5 fill-[#4A4A4A]" /> {stay.rating}
+                      <span className="inline-flex items-center gap-0.5 text-[10px] sm:text-xs font-bold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-white/70 shrink-0">
+                        <Star className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 fill-[#4A4A4A]" />{" "}
+                        {stay.rating}
                       </span>
                     </div>
 
                     <div>
-                      <h3 className="text-xl font-bold">{stay.name}</h3>
-                      <p className="text-xs font-semibold opacity-75 pt-0.5">
+                      <h3 className="text-xs sm:text-xl font-bold leading-snug line-clamp-1">
+                        {stay.name}
+                      </h3>
+                      <p className="text-[10px] sm:text-xs font-semibold opacity-75 pt-0.5 line-clamp-1">
                         {stay.distanceFromTemple}
                       </p>
                     </div>
 
-                    <p className="text-xs sm:text-sm opacity-90 leading-relaxed">
+                    <p className="text-[11px] sm:text-sm opacity-90 leading-relaxed line-clamp-2 sm:line-clamp-none">
                       {stay.description}
                     </p>
 
-                    <ul className="space-y-1.5 pt-1">
-                      {stay.amenities.slice(0, 3).map((amenity, idx) => (
+                    <ul className="space-y-1 sm:space-y-1.5 pt-0.5">
+                      {stay.amenities.slice(0, 2).map((amenity, idx) => (
                         <li
                           key={idx}
-                          className="text-xs flex items-start gap-2 opacity-90"
+                          className="text-[10px] sm:text-xs flex items-start gap-1.5 sm:gap-2 opacity-90"
                         >
-                          <CheckCircle2 className="w-3.5 h-3.5 shrink-0 mt-0.5" />
-                          <span>{amenity}</span>
+                          <CheckCircle2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 mt-0.5" />
+                          <span className="line-clamp-1 sm:line-clamp-none">
+                            {amenity}
+                          </span>
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  <div className="pt-3 border-t border-white/50 flex flex-wrap items-center justify-between gap-3">
+                  <div className="pt-2 sm:pt-3 border-t border-white/50 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
                     <div>
-                      <span className="text-lg font-extrabold">
+                      <span className="text-sm sm:text-lg font-extrabold">
                         {stay.pricePerNight}
                       </span>
-                      <span className="text-xs opacity-75"> / night</span>
+                      <span className="text-[10px] sm:text-xs opacity-75"> / night</span>
                     </div>
 
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-1.5 sm:gap-2 w-full sm:w-auto">
                       <Link
                         to="/homestays"
-                        className="px-3.5 py-2 rounded-xl text-xs font-semibold glass-panel-strong hover:bg-white/85 transition flex items-center gap-1"
+                        className="hidden sm:flex px-3.5 py-2 rounded-xl text-xs font-semibold glass-panel-strong hover:bg-white/85 transition items-center gap-1"
                       >
                         Details <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
@@ -315,9 +350,10 @@ export default function PlacePage() {
                             `Namaste DOURISM! I want to book "${stay.name}" during my ${place.name} yatra.`
                           )
                         }
-                        className="px-4 py-2 rounded-xl text-xs font-semibold bg-[#9EE5B5]/90 hover:bg-[#9EE5B5] transition flex items-center gap-1.5 cursor-pointer"
+                        className="w-full sm:w-auto px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-semibold bg-[#9EE5B5]/90 hover:bg-[#9EE5B5] transition flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer"
                       >
-                        <MessageCircle className="w-3.5 h-3.5" /> Book Stay
+                        <MessageCircle className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+                        <span>Book Stay</span>
                       </button>
                     </div>
                   </div>
@@ -327,57 +363,65 @@ export default function PlacePage() {
               {matchingGuides.map((guide) => (
                 <div
                   key={guide.id}
-                  className="glass-panel rounded-3xl p-6 flex flex-col justify-between space-y-5"
+                  className="glass-panel rounded-2xl sm:rounded-3xl p-3 sm:p-6 flex flex-col justify-between space-y-3 sm:space-y-5"
                 >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-white/70">
-                        <Compass className="w-3.5 h-3.5" /> Verified Local Guide
+                  <div className="space-y-2 sm:space-y-3">
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-semibold px-2 py-0.5 sm:px-3 sm:py-1 rounded-full bg-white/70">
+                        <Compass className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+                        <span className="truncate">Local Guide</span>
                       </span>
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-white/70">
-                        <Award className="w-3.5 h-3.5" /> {guide.experience}
+                      <span className="inline-flex items-center gap-0.5 text-[10px] sm:text-xs font-semibold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-white/70 shrink-0">
+                        <Award className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5" />{" "}
+                        {guide.experience}
                       </span>
                     </div>
 
                     <div>
-                      <h3 className="text-xl font-bold">{guide.name}</h3>
-                      <p className="text-xs font-semibold opacity-75 pt-0.5">
+                      <h3 className="text-xs sm:text-xl font-bold leading-snug line-clamp-1">
+                        {guide.name}
+                      </h3>
+                      <p className="text-[10px] sm:text-xs font-semibold opacity-75 pt-0.5 line-clamp-1">
                         {guide.specialty}
                       </p>
                     </div>
 
-                    <div className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-white/65">
-                      <Languages className="w-3.5 h-3.5" />
-                      <span>{guide.languages.join(" • ")}</span>
+                    <div className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-semibold px-2 py-0.5 sm:px-3 sm:py-1 rounded-full bg-white/65 max-w-full">
+                      <Languages className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+                      <span className="truncate">
+                        {guide.languages.join(" • ")}
+                      </span>
                     </div>
 
-                    <ul className="space-y-1.5 pt-1">
-                      {guide.highlights.map((item, idx) => (
+                    <ul className="space-y-1 sm:space-y-1.5 pt-0.5">
+                      {guide.highlights.slice(0, 2).map((item, idx) => (
                         <li
                           key={idx}
-                          className="text-xs flex items-start gap-2 opacity-90"
+                          className="text-[10px] sm:text-xs flex items-start gap-1.5 sm:gap-2 opacity-90"
                         >
-                          <CheckCircle2 className="w-3.5 h-3.5 shrink-0 mt-0.5" />
-                          <span>{item}</span>
+                          <CheckCircle2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 mt-0.5" />
+                          <span className="line-clamp-1 sm:line-clamp-none">
+                            {item}
+                          </span>
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  <div className="pt-3 border-t border-white/50 flex flex-wrap items-center justify-between gap-3">
-                    <div className="text-xs">
-                      <span className="text-base font-extrabold">
+                  <div className="pt-2 sm:pt-3 border-t border-white/50 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
+                    <div className="text-[10px] sm:text-xs">
+                      <span className="text-sm sm:text-base font-extrabold">
                         {guide.halfDayFee}
                       </span>{" "}
-                      <span className="opacity-75">Half-Day</span> •{" "}
+                      <span className="opacity-75">Half</span> •{" "}
                       <span className="font-bold">{guide.fullDayFee}</span>{" "}
-                      <span className="opacity-75">Full-Day</span>
+                      <span className="opacity-75">Full</span>
                     </div>
 
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-1.5 sm:gap-2 w-full sm:w-auto">
                       <Link
                         to="/guides"
-                        className="px-3.5 py-2 rounded-xl text-xs font-semibold glass-panel-strong hover:bg-white/85 transition flex items-center gap-1"
+                        className="hidden sm:flex px-3.5 py-2 rounded-xl text-xs font-semibold glass-panel-strong hover:bg-white/85 transition items-center gap-1"
                       >
                         All Guides <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
@@ -388,9 +432,10 @@ export default function PlacePage() {
                             `Namaste DOURISM! I want to book local guide "${guide.name}" for my ${place.name} yatra.`
                           )
                         }
-                        className="px-4 py-2 rounded-xl text-xs font-semibold bg-[#9EE5B5]/90 hover:bg-[#9EE5B5] transition flex items-center gap-1.5 cursor-pointer"
+                        className="w-full sm:w-auto px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-semibold bg-[#9EE5B5]/90 hover:bg-[#9EE5B5] transition flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer"
                       >
-                        <MessageCircle className="w-3.5 h-3.5" /> Book Guide
+                        <MessageCircle className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+                        <span>Book Guide</span>
                       </button>
                     </div>
                   </div>
@@ -401,18 +446,22 @@ export default function PlacePage() {
         )}
 
         {/* Custom Package & Travel Query */}
-        <section className="glass-panel rounded-3xl p-6 sm:p-8 space-y-4">
-          <h2 className="text-2xl font-bold">Custom Package & Travel Query</h2>
-          <p className="text-sm opacity-85">
-            Need custom dates, group pricing, or hotel preferences for {place.name}? Send your query directly:
-          </p>
+        <section className="glass-panel rounded-2xl sm:rounded-3xl p-4 sm:p-8 space-y-3 sm:space-y-4">
+          <div className="space-y-1">
+            <h2 className="text-lg sm:text-2xl font-bold">
+              Custom Package & Travel Query
+            </h2>
+            <p className="text-xs sm:text-sm opacity-85">
+              Need custom dates, group pricing, or hotel preferences for {place.name}? Send your query directly:
+            </p>
+          </div>
 
           <input
             type="text"
             placeholder="Your Name"
             value={travelerName}
             onChange={(e) => setTravelerName(e.target.value)}
-            className="w-full glass-panel-strong rounded-xl px-4 py-3 outline-none"
+            className="w-full glass-panel-strong rounded-xl px-3.5 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-base outline-none"
           />
 
           <textarea
@@ -420,10 +469,10 @@ export default function PlacePage() {
             placeholder={`Write your query for ${place.name} (travel dates, number of people, budget)...`}
             value={queryText}
             onChange={(e) => setQueryText(e.target.value)}
-            className="w-full glass-panel-strong rounded-xl p-4 outline-none"
+            className="w-full glass-panel-strong rounded-xl p-3.5 sm:p-4 text-xs sm:text-base outline-none"
           />
 
-          <div className="flex flex-wrap gap-4 pt-2">
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-4 pt-1">
             <button
               type="button"
               onClick={() =>
@@ -431,9 +480,10 @@ export default function PlacePage() {
                   `Namaste DOURISM!\nName: ${travelerName || "Traveler"}\nDestination: ${place.name}\nQuery: ${queryText || "Please share package details."}`
                 )
               }
-              className="flex-1 min-w-[200px] py-3 px-5 rounded-xl font-semibold bg-[#8AE4D0]/85 hover:bg-[#8AE4D0] transition flex items-center justify-center gap-2 cursor-pointer"
+              className="py-2.5 sm:py-3 px-3 sm:px-5 rounded-xl font-semibold text-xs sm:text-base bg-[#8AE4D0]/85 hover:bg-[#8AE4D0] transition flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer sm:flex-1"
             >
-              <MessageCircle className="w-4 h-4" /> Send Query on WhatsApp
+              <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+              <span>WhatsApp Query</span>
             </button>
 
             <button
@@ -444,9 +494,10 @@ export default function PlacePage() {
                   `Name: ${travelerName || "Traveler"}\nDestination: ${place.name}\n\nQuery:\n${queryText || "Please share package details."}`
                 )
               }
-              className="flex-1 min-w-[200px] py-3 px-5 rounded-xl font-semibold bg-white/85 hover:bg-white transition flex items-center justify-center gap-2 cursor-pointer"
+              className="py-2.5 sm:py-3 px-3 sm:px-5 rounded-xl font-semibold text-xs sm:text-base bg-white/85 hover:bg-white transition flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer sm:flex-1"
             >
-              <Mail className="w-4 h-4" /> Send Query on Mail
+              <Mail className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+              <span>Email Query</span>
             </button>
           </div>
         </section>
