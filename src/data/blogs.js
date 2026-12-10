@@ -8,7 +8,7 @@ export const BLOG_POSTS = [
     publishedDate: "2026-12-10",
     readTime: "6 min read",
     relatedPlaceId: "mathura-vrindavan",
-    coverImage: "/images/mathura-vrindavan.jpg",
+    coverImage: "/images/vrindavan.jpg",
     excerpt:
       "Plan a peaceful 2-day Krishna Janmabhoomi and Vrindavan pilgrimage with exact temple darshan timings, crowd-avoiding tips for Banke Bihari Ji, and senior-friendly Braj itinerary.",
     metaDescription:
@@ -74,7 +74,7 @@ export const BLOG_POSTS = [
     publishedDate: "2026-12-10",
     readTime: "5 min read",
     relatedPlaceId: "prayagraj",
-    coverImage: "/images/prayagraj.jpg",
+    coverImage: "/images/pryagraj.jpg",
     excerpt:
       "Everything pilgrims need for a smooth Prayagraj yatra—from booking verified Sangam boats and performing Pitru rituals to visiting Bade Hanuman Ji, Akshayavat, and Alopi Devi Shakti Peeth.",
     metaDescription:
@@ -140,7 +140,7 @@ export const BLOG_POSTS = [
     publishedDate: "2026-12-10",
     readTime: "5 min read",
     relatedPlaceId: "vaishali-kesaria",
-    coverImage: "/images/vaishali-kesaria.jpg",
+    coverImage: "/images/kesariya-stupa.jpg",
     excerpt:
       "Explore Vaishali—birthplace of Lord Mahavira, site of Buddha's last sermon, and home to the intact Lion Pillar of Ashoka—paired with a scenic day excursion to the towering Kesaria Buddha Stupa.",
     metaDescription:
@@ -207,7 +207,7 @@ export const BLOG_POSTS = [
     publishedDate: "2026-12-10",
     readTime: "7 min read",
     relatedPlaceId: "varanasi",
-    coverImage: "/images/varanasi.jpg",
+    coverImage: "/images/varanasi.png",
     excerpt:
       "A seamlessly connected 7-day family pilgrimage route linking Gaya Ji, Bodh Gaya, Rajgir-Nalanda, Varanasi, Prayagraj, and Ayodhya—with realistic drive times, senior-friendly pacing, and route tips.",
     metaDescription:
