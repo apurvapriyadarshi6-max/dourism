@@ -11,6 +11,8 @@ import {
   MapPin,
   MessageCircle,
   HelpCircle,
+  Home,
+  Compass,
 } from "lucide-react";
 import Layout, { WHATSAPP_NUMBER } from "../components/Layout";
 import { usePageSEO } from "../utils/seo";
@@ -197,38 +199,55 @@ export default function BlogPostPage() {
           </div>
         </article>
 
-        {/* Internal Link Card to Destination Package (SEO + Conversion) */}
+        {/* Internal Link Card to Destination Package, Homestays & Guides (SEO + Conversion) */}
         {relatedPlace && (
-          <section className="glass-panel rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div className="space-y-1.5">
-              <span className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-white/65">
-                <MapPin className="w-3.5 h-3.5" /> Plan This Yatra
-              </span>
-              <h3 className="text-xl sm:text-2xl font-bold">
-                {relatedPlace.name} Packages ({relatedPlace.packages[0].price} onwards)
-              </h3>
-              <p className="text-xs sm:text-sm opacity-85">
-                Includes verified local guide, clean family stay, and custom itinerary.
-              </p>
+          <section className="glass-panel rounded-3xl p-6 sm:p-8 space-y-4">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="space-y-1.5">
+                <span className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-white/65">
+                  <MapPin className="w-3.5 h-3.5" /> Plan This Yatra
+                </span>
+                <h3 className="text-xl sm:text-2xl font-bold">
+                  {relatedPlace.name} Packages ({relatedPlace.packages[0].price} onwards)
+                </h3>
+                <p className="text-xs sm:text-sm opacity-85">
+                  Includes verified local guide, clean family stay, and custom itinerary.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-3 w-full sm:w-auto">
+                <Link
+                  to={`/place/${relatedPlace.id}`}
+                  className="flex-1 sm:flex-initial text-center px-5 py-3 rounded-xl font-semibold text-sm bg-white/90 hover:bg-white transition shadow-sm"
+                >
+                  View Packages →
+                </Link>
+                <a
+                  href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+                    `Namaste DOURISM! I read your guide "${post.title}" and want to plan a trip to ${relatedPlace.name}.`
+                  )}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex-1 sm:flex-initial text-center px-5 py-3 rounded-xl font-semibold text-sm bg-[#9EE5B5]/90 hover:bg-[#9EE5B5] transition flex items-center justify-center gap-2"
+                >
+                  <MessageCircle className="w-4 h-4" /> Ask on WhatsApp
+                </a>
+              </div>
             </div>
 
-            <div className="flex flex-wrap gap-3 w-full sm:w-auto">
+            <div className="pt-3 border-t border-white/50 flex flex-wrap items-center gap-3 text-xs font-semibold">
               <Link
-                to={`/place/${relatedPlace.id}`}
-                className="flex-1 sm:flex-initial text-center px-5 py-3 rounded-xl font-semibold text-sm bg-white/90 hover:bg-white transition shadow-sm"
+                to="/homestays"
+                className="px-3.5 py-2 rounded-xl glass-panel-strong hover:bg-white/85 transition flex items-center gap-1.5"
               >
-                View Packages →
+                <Home className="w-3.5 h-3.5" /> Browse Family Homestays
               </Link>
-              <a
-                href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-                  `Namaste DOURISM! I read your guide "${post.title}" and want to plan a trip to ${relatedPlace.name}.`
-                )}`}
-                target="_blank"
-                rel="noreferrer"
-                className="flex-1 sm:flex-initial text-center px-5 py-3 rounded-xl font-semibold text-sm bg-[#9EE5B5]/90 hover:bg-[#9EE5B5] transition flex items-center justify-center gap-2"
+              <Link
+                to="/guides"
+                className="px-3.5 py-2 rounded-xl glass-panel-strong hover:bg-white/85 transition flex items-center gap-1.5"
               >
-                <MessageCircle className="w-4 h-4" /> Ask on WhatsApp
-              </a>
+                <Compass className="w-3.5 h-3.5" /> Book Verified Local Guides
+              </Link>
             </div>
           </section>
         )}

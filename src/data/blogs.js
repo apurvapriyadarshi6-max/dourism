@@ -1,5 +1,171 @@
 export const BLOG_POSTS = [
   {
+    slug: "gaya-ji-pind-daan-cost-samagri-checklist-2026",
+    title: "Gaya Ji Pind Daan Complete Cost, Samagri Checklist & Auto Fare Guide (2026–2027)",
+    excerpt:
+      "Planning Pind Daan in Gaya Ji? Check realistic 2026–2027 ritual costs, full puja samagri list, Gaya Junction to Vishnupad auto fares, and senior-citizen darshan tips.",
+    coverImage: "/images/vishnupad.png",
+    relatedPlaceId: "gaya-ji",
+    category: "Pilgrim Budget & Rituals",
+    readTime: "7 min read",
+    publishedDate: "2026-12-11",
+    author: "Apurva Priyadarshi",
+    content: [
+      "Performing Pind Daan in Gaya Ji is one of the most sacred ancestral duties in Sanatana Dharma, yet first-time visiting families often worry about unclear ritual charges, missing puja items, or overpaying for local transport from Gaya Junction.",
+      "Understanding the exact sequence of vedis—starting from the Falgu River and Vishnupad Temple to Akshayavat and Pretshila—helps families complete their sankalp peacefully without confusion or last-minute rush.",
+      "1. Realistic Pind Daan Budget Breakdown in Gaya Ji: For a 1-day main ritual covering Falgu Ghat, Vishnupad Temple, and Akshayavat, total expenses typically range between ₹2,500 and ₹6,500 per family depending on the number of vedis covered and whether you choose standard or elaborate dana items. If your family performs the 3-day or 7-day multi-vedi parikrama including Pretshila, Ramshila, and Brahma Kund, budget ₹7,500 to ₹15,000 including local cab transfers.",
+      "2. Essential Puja Samagri Checklist: Most verified pandas arrange samagri locally, or you can pick up a fresh kit right outside Chand Chaura near Vishnupad Temple for ₹400 to ₹800. Standard items include barley flour (jau ka atta) or rice flour for pindas, black sesame seeds (kala til), kusha grass, Gangajal, honey, cow ghee, white cloth, tulsi leaves, janeu, supari, seasonal fruits, and dakshina envelopes.",
+      "3. Gaya Railway Station to Vishnupad Temple Transport & Fares: Gaya Junction (GAYA) is roughly 4.5 km from Vishnupad Temple. Shared e-rickshaws toward Chand Chaura cost ₹20 to ₹30 per person, while a reserved auto-rickshaw for a family with luggage costs ₹120 to ₹180. If you are traveling with elderly parents to Pretshila Hill (around 8 km away), booking a dedicated half-day cab (₹1,100–₹1,400) saves exhausting transfers.",
+      "4. Best Morning Timing & Senior-Citizen Tips: Reach Falgu Ghat by 6:00 AM to complete snan and sankalp before midday heat and temple queues build up. Wear easily removable footwear, carry drinking water and light satvik snacks for elders after the ritual concludes, and confirm your panda's ancestral register (bahi) details the evening before.",
+    ],
+    faqs: [
+      {
+        question: "How much does 1-day Pind Daan cost in Gaya Ji?",
+        answer:
+          "A standard 1-day Pind Daan covering Falgu River, Vishnupad Temple, and Akshayavat typically costs ₹2,500 to ₹6,500 per family, including samagri and dakshina.",
+      },
+      {
+        question: "What is the auto fare from Gaya Railway Station to Vishnupad Temple?",
+        answer:
+          "A reserved auto-rickshaw from Gaya Junction to Vishnupad Temple (Chand Chaura) costs ₹120 to ₹180, while shared e-rickshaws charge ₹20 to ₹30 per passenger.",
+      },
+      {
+        question: "Can Pind Daan in Gaya Ji be performed outside Pitru Paksha?",
+        answer:
+          "Yes, Pind Daan in Gaya Ji is performed year-round. Months between October and March offer the most comfortable weather and calmer queues compared to the peak Pitru Paksha fortnight.",
+      },
+      {
+        question: "How many hours does the main Gaya Ji Pind Daan ritual take?",
+        answer:
+          "The core 3-vedi ritual at Falgu Ghat, Vishnupad Temple, and Akshayavat takes approximately 3.5 to 4.5 hours when started around 6:00 AM.",
+      },
+    ],
+  },
+  {
+    slug: "rajgir-glass-bridge-ropeway-vishwa-shanti-stupa-timings-tickets",
+    title: "Rajgir Glass Bridge, Ropeway & Vishwa Shanti Stupa: Ticket Price, Timings & 1-Day Plan",
+    excerpt:
+      "Complete 2026–2027 visitor guide for Rajgir Nature Safari Glass Bridge, Ratnagiri Ropeway ticket rates, Monday closure rules, and a 1-day Rajgir–Nalanda route.",
+    coverImage: "/images/rajgir.png",
+    relatedPlaceId: "rajgir-nalanda",
+    category: "Itinerary & Ticket Guide",
+    readTime: "6 min read",
+    publishedDate: "2026-12-11",
+    author: "Apurva Priyadarshi",
+    content: [
+      "Surrounded by five rocky hills in Bihar's Nalanda district, Rajgir blends sacred Buddhist, Jain, and Hindu heritage with modern eco-tourism attractions like the Nature Safari Glass Bridge and Ratnagiri Hill Ropeway.",
+      "Because ticket counters and ropeway operations follow strict slot rules and weekly maintenance closures, planning your sequence in advance prevents wasted trips.",
+      "1. Rajgir Nature Safari & Glass Bridge Ticket Rules: Nature Safari operates Tuesday through Sunday from 9:00 AM to 5:00 PM and remains closed every Monday. Entry tickets plus the Sky Walk Glass Bridge pass generally cost around ₹150 to ₹250 per person depending on the chosen activity combo. Online slots sell out fast on weekends and winter holidays, so book online a day ahead or reach the ticket counter before 8:30 AM.",
+      "2. Vishwa Shanti Stupa & Ratnagiri Ropeway Timings: The aerial cabin ropeway to Ratnagiri Hill (Vishwa Shanti Stupa and Gridhakuta Vulture Peak) runs from 9:00 AM to 5:00 PM with a brief lunch break around 1:00 PM to 2:00 PM. Round-trip cabin tickets cost approximately ₹120 per adult. If you prefer walking, stone steps lead up to Gridhakuta Peak in 25 to 35 minutes.",
+      "3. Ideal 1-Day Rajgir & Nalanda Route from Gaya or Patna: Start at 7:00 AM from Gaya or Bodh Gaya (about 1.5 hours by road). Visit Nature Safari Glass Bridge at 9:00 AM, take the Ropeway to Vishwa Shanti Stupa and Gridhakuta by 11:30 AM, break for lunch near Kund Market, explore Venu Vana and Ajatshatru Fort at 2:00 PM, and reach the ancient Nalanda University Ruins (15 km away) by 3:30 PM before sunset.",
+      "4. Practical Tips for Families & Elders: Carry a government photo ID for Nature Safari entry, avoid carrying loose polythene bags inside the forest zone, and wear grip-friendly walking shoes for Gridhakuta's stone pathways.",
+    ],
+    faqs: [
+      {
+        question: "On which day is Rajgir Glass Bridge closed?",
+        answer:
+          "Rajgir Nature Safari and the Glass Bridge are closed every Monday for weekly maintenance, operating Tuesday to Sunday from 9:00 AM to 5:00 PM.",
+      },
+      {
+        question: "What is the ticket price for Rajgir Ropeway to Vishwa Shanti Stupa?",
+        answer:
+          "The round-trip cabin ropeway ticket to Ratnagiri Hill and Vishwa Shanti Stupa costs approximately ₹120 per adult.",
+      },
+      {
+        question: "How far is Nalanda University Ruins from Rajgir?",
+        answer:
+          "The ancient Nalanda Mahavihara ruins are roughly 15 km (25 minutes by road) from Rajgir, making it easy to cover both in a single day.",
+      },
+      {
+        question: "What is the best time of year to visit Rajgir and Nalanda?",
+        answer:
+          "October to March is the best season to visit Rajgir and Nalanda, offering cool, pleasant weather for hill walks and open-air ruins.",
+      },
+    ],
+  },
+  {
+    slug: "kashi-vishwanath-sugam-darshan-mangala-aarti-booking-guide",
+    title: "Kashi Vishwanath Sugam Darshan, Mangala Aarti & Mobile Locker Rules in Varanasi",
+    excerpt:
+      "Everything devotees need to know before entering Kashi Vishwanath Dham: Sugam Darshan pass price, Mangala Aarti timings, free cloakrooms, and best gate entry.",
+    coverImage: "/images/varansai.png",
+    relatedPlaceId: "varanasi",
+    category: "Darshan & Temple Rules",
+    readTime: "7 min read",
+    publishedDate: "2026-12-11",
+    author: "Apurva Priyadarshi",
+    content: [
+      "With the grand Kashi Vishwanath Dham Corridor connecting Lalita Ghat directly to the sanctum, darshan in Varanasi is far smoother than before—provided you know the exact entry gates, locker locations, and ticket windows.",
+      "1. Kashi Vishwanath Daily Aarti Timings: Mangala Aarti takes place from 3:00 AM to 4:00 AM, followed by Bhog Aarti (11:15 AM to 12:20 PM), Sandhya Aarti (7:00 PM to 8:15 PM), Shringar Bhog Aarti (9:00 PM to 10:15 PM), and Shayan Aarti (10:30 PM to 11:00 PM). General free darshan opens immediately after Mangala Aarti.",
+      "2. Sugam Darshan & Mangala Aarti Ticket Cost: For devotees traveling with senior citizens or tight train schedules, Sugam Darshan passes (₹250 per person) provide a dedicated queue with a Shastri escort and prasad. Mangala Aarti tickets cost ₹500 on regular days and sell out days in advance on the official Shri Kashi Vishwanath Temple Trust portal.",
+      "3. Mobile Phone, Bag & Leather Belt Rules: Mobile phones, smartwatches, cameras, leather belts, and large bags are strictly prohibited inside the inner temple zone. Free digital lockers are available inside the Mandir Chowk Help Desk (Gate 4 / Godowlia side and Ganga Dwar / Lalita Ghat side). Carry a valid Aadhaar or photo ID to issue a free locker token.",
+      "4. Which Gate Should You Choose? If you are staying near Assi Ghat or Dashashwamedh Ghat, take a morning boat to Lalita Ghat and enter via Ganga Dwar—this scenic corridor route avoids narrow Godowlia street congestion and offers escalators/ramps for elderly pilgrims.",
+    ],
+    faqs: [
+      {
+        question: "What is the ticket price for Kashi Vishwanath Sugam Darshan?",
+        answer:
+          "Sugam Darshan tickets cost ₹250 per person on regular days and can be booked online via the official Shri Kashi Vishwanath Temple Trust website or at the Mandir Help Desk.",
+      },
+      {
+        question: "Are mobile phones allowed inside Kashi Vishwanath Temple?",
+        answer:
+          "No, mobile phones, smartwatches, cameras, and leather items are not allowed inside the sanctum premises. Free digital lockers are provided near Gate 4 and Lalita Ghat.",
+      },
+      {
+        question: "What is the timing of Mangala Aarti at Kashi Vishwanath?",
+        answer:
+          "Mangala Aarti is held daily from 3:00 AM to 4:00 AM, and devotees with tickets should report at the entry gate by 2:15 AM.",
+      },
+      {
+        question: "Which entry gate is easiest for senior citizens at Kashi Vishwanath?",
+        answer:
+          "Entering from the riverfront side via Lalita Ghat (Ganga Dwar) or Gate 4 with a Sugam Darshan pass offers wide corridors, ramps, and wheelchair assistance for elders.",
+      },
+    ],
+  },
+  {
+    slug: "ayodhya-ram-mandir-darshan-slots-locker-wheelchair-guide",
+    title: "Ayodhya Ram Mandir Darshan Timings, Free Locker & Wheelchair Guide for Families",
+    excerpt:
+      "Step-by-step pilgrim guide for Shri Ram Janmabhoomi Ayodhya: darshan slots, free mobile cloakroom counters, wheelchair access for elders, and Hanuman Garhi order.",
+    coverImage: "/images/ram mandir.png",
+    relatedPlaceId: "ayodhya",
+    category: "Family Yatra Guide",
+    readTime: "6 min read",
+    publishedDate: "2026-12-11",
+    author: "Apurva Priyadarshi",
+    content: [
+      "Millions of devotees visit Shri Ram Janmabhoomi Mandir in Ayodhya every month. Knowing the free facility counters at Janmabhoomi Path makes the darshan experience effortless even for families with young children and elderly parents.",
+      "1. Darshan Timings & Best Reporting Window: General darshan at Shri Ram Mandir runs from 6:30 AM to 9:30 PM, with brief curtain closures during midday bhog around 12:00 PM to 12:30 PM. Arriving between 6:30 AM and 8:00 AM gives the shortest queue and pleasant walking temperatures along Janmabhoomi Path.",
+      "2. Free Locker & Footwear Counters: Mobile phones, smartwatches, power banks, earphones, and bags are not permitted past the security check. The Shri Ram Janmabhoomi Teerth Kshetra Trust provides completely free, barcode-tagged luggage/mobile lockers and footwear stands right at the entrance of Janmabhoomi Path. Avoid paying touts outside who claim lockers are full.",
+      "3. Free Wheelchair & Elderly Assistance: Senior citizens and differently-abled devotees can collect free wheelchairs at the Pilgrim Facilitation Centre (Yatri Suvidha Kendra) near the main entrance gate (a refundable ID deposit is required). Golf carts also operate for elderly visitors along the approach corridor.",
+      "4. Recommended Half-Day Temple Sequence: Visit Hanuman Garhi first (traditionally visited before Ram Lalla darshan), walk 5 minutes to Shri Ram Janmabhoomi Mandir, continue to Kanak Bhawan and Dashrath Mahal, and end your evening at Ram Ki Paidi for the 6:30 PM Saryu River Aarti.",
+    ],
+    faqs: [
+      {
+        question: "Is there a ticket fee for general darshan at Ayodhya Ram Mandir?",
+        answer:
+          "No, general darshan at Shri Ram Janmabhoomi Mandir in Ayodhya is completely free for all devotees from 6:30 AM to 9:30 PM.",
+      },
+      {
+        question: "Where can we keep mobile phones and bags at Ayodhya Ram Mandir?",
+        answer:
+          "Free barcode-enabled mobile lockers, cloakrooms, and shoe racks are available inside the Pilgrim Facilitation Centre at the start of Janmabhoomi Path.",
+      },
+      {
+        question: "Are wheelchairs available for senior citizens at Ayodhya Ram Mandir?",
+        answer:
+          "Yes, free wheelchairs and volunteer/attendant support are available at the Yatri Suvidha Kendra near the entrance gate upon showing a valid photo ID.",
+      },
+      {
+        question: "Should we visit Hanuman Garhi before or after Ram Mandir in Ayodhya?",
+        answer:
+          "According to Ayodhya pilgrimage tradition, devotees visit Hanuman Garhi first to seek Lord Hanuman's permission before proceeding to Shri Ram Janmabhoomi Mandir.",
+      },
+    ],
+  },
+  {
     id: "mathura-vrindavan-guide",
     slug: "mathura-vrindavan-2-day-darshan-guide-banke-bihari-prem-mandir",
     title: "Mathura & Vrindavan 2-Day Yatra Guide: Banke Bihari, Prem Mandir & Braj Parikrama",
