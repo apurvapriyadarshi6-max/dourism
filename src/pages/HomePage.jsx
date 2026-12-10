@@ -10,12 +10,14 @@ import {
   MessageCircle,
   Star,
   Quote,
+  Calculator,
 } from "lucide-react";
 import Layout, {
   SacredMandalaSVG,
   WHATSAPP_NUMBER,
   COMPANY_EMAIL,
 } from "../components/Layout";
+import YatraEstimator from "../components/YatraEstimator";
 import { usePageSEO } from "../utils/seo";
 
 const WHY_DOURISM_FEATURES = [
@@ -123,6 +125,13 @@ export default function HomePage() {
     return matchesCountry && matchesState && matchesText;
   });
 
+  const scrollToEstimator = () => {
+    const el = document.getElementById("yatra-estimator");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
     <Layout>
       <main className="max-w-6xl mx-auto px-4 py-8 sm:py-10 space-y-8 sm:space-y-12">
@@ -171,6 +180,22 @@ export default function HomePage() {
                 className="w-full glass-panel-strong rounded-xl pl-10 pr-4 py-3 outline-none placeholder:text-[#4A4A4A]/60"
               />
             </div>
+          </div>
+
+          <div className="relative z-10 flex flex-wrap items-center justify-center gap-3 pt-1">
+            <button
+              type="button"
+              onClick={scrollToEstimator}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm bg-white/85 hover:bg-white transition shadow-sm cursor-pointer"
+            >
+              <Calculator className="w-4 h-4" /> Estimate Custom Yatra Cost & Days
+            </button>
+            <Link
+              to="/blog"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm glass-panel-strong hover:bg-white/80 transition"
+            >
+              Read Pilgrim Travel Guides →
+            </Link>
           </div>
         </section>
 
@@ -268,6 +293,9 @@ export default function HomePage() {
             ))}
           </section>
         )}
+
+        {/* Interactive Yatra Cost & Day Estimator */}
+        <YatraEstimator />
 
         {/* Pilgrim Testimonials Section */}
         <section className="space-y-5 pt-2">
