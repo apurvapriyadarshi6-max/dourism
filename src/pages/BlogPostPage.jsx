@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useParams, Link } from "react-router-dom";
 import { BLOG_POSTS } from "../data/blogs";
 import { DESTINATIONS } from "../data/destinations";
@@ -13,6 +13,8 @@ import {
   HelpCircle,
   Home,
   Compass,
+  ChevronDown,
+  ArrowRight,
 } from "lucide-react";
 import Layout, { WHATSAPP_NUMBER } from "../components/Layout";
 import { usePageSEO } from "../utils/seo";
@@ -20,14 +22,21 @@ import { usePageSEO } from "../utils/seo";
 export default function BlogPostPage() {
   const { slug } = useParams();
   const post = BLOG_POSTS.find((p) => p.slug === slug);
+  const [openFaqIdx, setOpenFaqIdx] = useState(0);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
+    setOpenFaqIdx(0);
   }, [slug]);
 
   const relatedPlace = post
     ? DESTINATIONS.find((d) => d.id === post.relatedPlaceId)
     : null;
+
+  const relatedPosts = useMemo(() => {
+    if (!post) return [];
+    return BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 4);
+  }, [post]);
 
   const seoSchema = useMemo(() => {
     if (!post) return null;
@@ -94,12 +103,12 @@ export default function BlogPostPage() {
   if (!post) {
     return (
       <Layout>
-        <main className="max-w-3xl mx-auto px-4 py-16 text-center">
-          <div className="glass-panel rounded-3xl p-10 space-y-4">
-            <h1 className="text-2xl font-bold">Guide Not Found</h1>
+        <main className="max-w-3xl mx-auto px-3 sm:px-4 py-12 sm:py-16 text-center">
+          <div className="glass-panel rounded-2xl sm:rounded-3xl p-6 sm:p-10 space-y-4">
+            <h1 className="text-xl sm:text-2xl font-bold">Guide Not Found</h1>
             <Link
               to="/blog"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/85 font-semibold text-sm"
+              className="inline-flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-white/85 font-semibold text-xs sm:text-sm"
             >
               <ArrowLeft className="w-4 h-4" /> Back to All Guides
             </Link>
@@ -111,22 +120,23 @@ export default function BlogPostPage() {
 
   return (
     <Layout backgroundImage={post.coverImage}>
-      <main className="max-w-4xl mx-auto px-4 py-8 sm:py-10 space-y-8">
-        <div className="flex items-center justify-between">
+      <main className="max-w-4xl mx-auto px-3 sm:px-4 py-4 sm:py-10 space-y-4 sm:space-y-8">
+        {/* Top Bar */}
+        <div className="flex items-center justify-between gap-2">
           <Link
             to="/blog"
-            className="glass-panel-strong px-4 py-2.5 rounded-xl font-semibold text-sm flex items-center gap-2 hover:bg-white/85 transition"
+            className="glass-panel-strong px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl font-semibold text-xs sm:text-sm flex items-center gap-1.5 sm:gap-2 hover:bg-white/85 transition"
           >
-            <ArrowLeft className="w-4 h-4" /> All Travel Guides
+            <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> All Guides
           </Link>
-          <span className="text-xs font-semibold px-3.5 py-1.5 rounded-full glass-panel-strong">
+          <span className="text-[11px] sm:text-xs font-semibold px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full glass-panel-strong truncate max-w-[60%]">
             {post.category}
           </span>
         </div>
 
         {/* Main Article Container */}
-        <article className="glass-panel rounded-3xl overflow-hidden">
-          <div className="h-64 sm:h-80 overflow-hidden">
+        <article className="glass-panel rounded-2xl sm:rounded-3xl overflow-hidden">
+          <div className="h-44 sm:h-80 overflow-hidden">
             <img
               src={post.coverImage}
               alt={post.title}
@@ -134,52 +144,52 @@ export default function BlogPostPage() {
             />
           </div>
 
-          <div className="p-6 sm:p-10 space-y-6">
-            <div className="flex flex-wrap items-center gap-4 text-xs font-semibold opacity-80">
-              <span className="flex items-center gap-1.5">
-                <User className="w-3.5 h-3.5" /> {post.author}
+          <div className="p-4 sm:p-10 space-y-4 sm:space-y-6">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-4 text-[11px] sm:text-xs font-semibold opacity-80">
+              <span className="flex items-center gap-1">
+                <User className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> {post.author}
               </span>
-              <span className="flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5" /> {post.publishedDate}
+              <span className="flex items-center gap-1">
+                <Calendar className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> {post.publishedDate}
               </span>
-              <span className="flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5" /> {post.readTime}
+              <span className="flex items-center gap-1">
+                <Clock className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> {post.readTime}
               </span>
             </div>
 
-            <h1 className="text-2xl sm:text-4xl font-bold leading-tight">
+            <h1 className="text-xl sm:text-4xl font-bold leading-snug sm:leading-tight">
               {post.title}
             </h1>
 
-            <p className="text-base sm:text-lg font-medium opacity-90 leading-relaxed border-l-4 border-[#4A4A4A]/50 pl-4">
+            <p className="text-xs sm:text-lg font-medium opacity-90 leading-relaxed border-l-3 sm:border-l-4 border-[#4A4A4A]/50 pl-3 sm:pl-4">
               {post.excerpt}
             </p>
 
-            {/* Article Sections (Safely supports both `sections` and `content`) */}
-            <div className="space-y-8 pt-2">
+            {/* Article Sections */}
+            <div className="space-y-5 sm:space-y-8 pt-1 sm:pt-2">
               {Array.isArray(post.sections) && post.sections.length > 0
                 ? post.sections.map((sec, idx) => (
-                    <section key={idx} className="space-y-3">
-                      <h2 className="text-xl sm:text-2xl font-bold">
+                    <section key={idx} className="space-y-2 sm:space-y-3">
+                      <h2 className="text-base sm:text-2xl font-bold">
                         {sec.heading}
                       </h2>
                       {Array.isArray(sec.paragraphs) &&
                         sec.paragraphs.map((para, pIdx) => (
                           <p
                             key={pIdx}
-                            className="text-sm sm:text-base leading-relaxed opacity-90"
+                            className="text-xs sm:text-base leading-relaxed opacity-90"
                           >
                             {para}
                           </p>
                         ))}
                       {Array.isArray(sec.bullets) && (
-                        <ul className="space-y-2 pt-1">
+                        <ul className="space-y-1.5 sm:space-y-2 pt-0.5">
                           {sec.bullets.map((bullet, bIdx) => (
                             <li
                               key={bIdx}
-                              className="glass-panel-strong rounded-xl p-3.5 text-sm flex items-start gap-2.5"
+                              className="glass-panel-strong rounded-xl p-2.5 sm:p-3.5 text-xs sm:text-sm flex items-start gap-2 sm:gap-2.5"
                             >
-                              <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
+                              <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 mt-0.5" />
                               <span>{bullet}</span>
                             </li>
                           ))}
@@ -191,59 +201,76 @@ export default function BlogPostPage() {
                   post.content.map((para, idx) => (
                     <p
                       key={idx}
-                      className="text-sm sm:text-base leading-relaxed opacity-90"
+                      className="text-xs sm:text-base leading-relaxed opacity-90"
                     >
                       {para}
                     </p>
                   ))}
             </div>
 
-            {/* FAQ Section (Boosts Google Rich Results) */}
+            {/* Compact Accordion FAQ Section */}
             {Array.isArray(post.faqs) && post.faqs.length > 0 && (
-              <section className="pt-6 border-t border-white/60 space-y-4">
-                <h2 className="text-xl sm:text-2xl font-bold flex items-center gap-2">
-                  <HelpCircle className="w-5 h-5" /> Frequently Asked Questions
+              <section className="pt-4 sm:pt-6 border-t border-white/60 space-y-2.5 sm:space-y-4">
+                <h2 className="text-base sm:text-2xl font-bold flex items-center gap-2">
+                  <HelpCircle className="w-4 h-4 sm:w-5 sm:h-5" /> Frequently Asked Questions
                 </h2>
-                <div className="space-y-3">
-                  {post.faqs.map((faq, fIdx) => (
-                    <div
-                      key={fIdx}
-                      className="glass-panel-strong rounded-2xl p-4 sm:p-5 space-y-1.5"
-                    >
-                      <h3 className="font-bold text-base">{faq.question}</h3>
-                      <p className="text-sm opacity-85 leading-relaxed">
-                        {faq.answer}
-                      </p>
-                    </div>
-                  ))}
+                <div className="space-y-2 sm:space-y-3">
+                  {post.faqs.map((faq, fIdx) => {
+                    const isOpen = openFaqIdx === fIdx;
+                    return (
+                      <div
+                        key={fIdx}
+                        className="glass-panel-strong rounded-xl sm:rounded-2xl overflow-hidden"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => setOpenFaqIdx(isOpen ? -1 : fIdx)}
+                          className="w-full p-3 sm:p-4 text-left flex items-center justify-between gap-2 cursor-pointer"
+                        >
+                          <h3 className="font-bold text-xs sm:text-base leading-snug">
+                            {faq.question}
+                          </h3>
+                          <ChevronDown
+                            className={`w-4 h-4 shrink-0 transition-transform ${
+                              isOpen ? "rotate-180" : ""
+                            }`}
+                          />
+                        </button>
+                        {isOpen && (
+                          <div className="px-3 pb-3 sm:px-4 sm:pb-4 pt-0 text-xs sm:text-sm opacity-85 leading-relaxed border-t border-white/40">
+                            <p className="pt-2">{faq.answer}</p>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
                 </div>
               </section>
             )}
           </div>
         </article>
 
-        {/* Internal Link Card to Destination Package, Homestays & Guides (SEO + Conversion) */}
+        {/* Internal Link Card to Destination Package, Homestays & Guides */}
         {relatedPlace && (
-          <section className="glass-panel rounded-3xl p-6 sm:p-8 space-y-4">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-              <div className="space-y-1.5">
-                <span className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-white/65">
-                  <MapPin className="w-3.5 h-3.5" /> Plan This Yatra
+          <section className="glass-panel rounded-2xl sm:rounded-3xl p-4 sm:p-8 space-y-3.5 sm:space-y-4">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
+              <div className="space-y-1">
+                <span className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-white/65">
+                  <MapPin className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> Plan This Yatra
                 </span>
-                <h3 className="text-xl sm:text-2xl font-bold">
+                <h3 className="text-base sm:text-2xl font-bold leading-snug">
                   {relatedPlace.name} Packages (
                   {relatedPlace.packages?.[0]?.price || "Custom"} onwards)
                 </h3>
                 <p className="text-xs sm:text-sm opacity-85">
-                  Includes verified local guide, clean family stay, and custom
-                  itinerary.
+                  Includes verified local guide, clean family stay, and custom itinerary.
                 </p>
               </div>
 
-              <div className="flex flex-wrap gap-3 w-full sm:w-auto">
+              <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 sm:gap-3 w-full sm:w-auto">
                 <Link
                   to={`/place/${relatedPlace.id}`}
-                  className="flex-1 sm:flex-initial text-center px-5 py-3 rounded-xl font-semibold text-sm bg-white/90 hover:bg-white transition shadow-sm"
+                  className="text-center px-3 py-2.5 sm:px-5 sm:py-3 rounded-xl font-semibold text-xs sm:text-sm bg-white/90 hover:bg-white transition shadow-sm"
                 >
                   View Packages →
                 </Link>
@@ -253,26 +280,65 @@ export default function BlogPostPage() {
                   )}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex-1 sm:flex-initial text-center px-5 py-3 rounded-xl font-semibold text-sm bg-[#9EE5B5]/90 hover:bg-[#9EE5B5] transition flex items-center justify-center gap-2"
+                  className="text-center px-3 py-2.5 sm:px-5 sm:py-3 rounded-xl font-semibold text-xs sm:text-sm bg-[#9EE5B5]/90 hover:bg-[#9EE5B5] transition flex items-center justify-center gap-1.5 sm:gap-2"
                 >
-                  <MessageCircle className="w-4 h-4" /> Ask on WhatsApp
+                  <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                  <span>Ask WhatsApp</span>
                 </a>
               </div>
             </div>
 
-            <div className="pt-3 border-t border-white/50 flex flex-wrap items-center gap-3 text-xs font-semibold">
+            <div className="pt-2.5 sm:pt-3 border-t border-white/50 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-3 text-[11px] sm:text-xs font-semibold">
               <Link
                 to="/homestays"
-                className="px-3.5 py-2 rounded-xl glass-panel-strong hover:bg-white/85 transition flex items-center gap-1.5"
+                className="px-3 py-2 sm:px-3.5 rounded-xl glass-panel-strong hover:bg-white/85 transition flex items-center justify-center sm:justify-start gap-1.5"
               >
-                <Home className="w-3.5 h-3.5" /> Browse Family Homestays
+                <Home className="w-3.5 h-3.5 shrink-0" />
+                <span>Family Homestays</span>
               </Link>
               <Link
                 to="/guides"
-                className="px-3.5 py-2 rounded-xl glass-panel-strong hover:bg-white/85 transition flex items-center gap-1.5"
+                className="px-3 py-2 sm:px-3.5 rounded-xl glass-panel-strong hover:bg-white/85 transition flex items-center justify-center sm:justify-start gap-1.5"
               >
-                <Compass className="w-3.5 h-3.5" /> Book Verified Local Guides
+                <Compass className="w-3.5 h-3.5 shrink-0" />
+                <span>Local Guides</span>
               </Link>
+            </div>
+          </section>
+        )}
+
+        {/* More Related Pilgrim Guides (2-Column Grid) */}
+        {relatedPosts.length > 0 && (
+          <section className="space-y-2.5 sm:space-y-4">
+            <div className="flex items-center justify-between px-1">
+              <h2 className="text-base sm:text-xl font-bold">More Pilgrim Guides</h2>
+              <Link
+                to="/blog"
+                className="text-xs font-bold inline-flex items-center gap-1 hover:underline"
+              >
+                See All <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
+              {relatedPosts.map((rPost) => (
+                <Link
+                  key={rPost.slug}
+                  to={`/blog/${rPost.slug}`}
+                  className="glass-panel rounded-xl sm:rounded-2xl p-3 sm:p-4 flex flex-col justify-between space-y-2 hover:bg-white/55 transition"
+                >
+                  <div className="space-y-1">
+                    <span className="text-[10px] font-semibold opacity-70">
+                      {rPost.category}
+                    </span>
+                    <h3 className="text-xs sm:text-sm font-bold leading-snug line-clamp-2">
+                      {rPost.title}
+                    </h3>
+                  </div>
+                  <span className="text-[11px] font-bold inline-flex items-center gap-1">
+                    Read <ArrowRight className="w-3 h-3" />
+                  </span>
+                </Link>
+              ))}
             </div>
           </section>
         )}
