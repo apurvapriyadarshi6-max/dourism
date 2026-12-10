@@ -13,11 +13,12 @@
   --charcoal: #4A4A4A;
 }
 
-/* Prevent horizontal overflow on small mobile screens */
+/* Prevent horizontal overflow & enable smooth anchor/page scrolling */
 html,
 body {
   max-width: 100%;
   overflow-x: hidden;
+  scroll-behavior: smooth;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -34,7 +35,14 @@ body {
     var(--warm-ivory) 100%
   );
   background-attachment: fixed;
-  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+}
+
+/* Custom text selection matching brand palette */
+::selection {
+  background: rgba(124, 232, 243, 0.55);
+  color: var(--charcoal);
 }
 
 /* Prevent iOS Safari auto-zoom on input, select, and textarea focus */

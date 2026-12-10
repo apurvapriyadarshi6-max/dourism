@@ -1,6 +1,15 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Mail, Phone, Compass, Home, MessageCircle, Menu, X } from "lucide-react";
+import {
+  Mail,
+  Phone,
+  Compass,
+  Home,
+  MessageCircle,
+  Menu,
+  X,
+  BookOpen,
+} from "lucide-react";
 
 export const WHATSAPP_NUMBER = "919234949178";
 export const DISPLAY_PHONE = "+91 92349 49178";
@@ -92,12 +101,18 @@ export default function Layout({ children, backgroundImage = null }) {
           </Link>
 
           {/* Desktop & Tablet Navigation */}
-          <nav className="hidden md:flex items-center gap-2.5">
+          <nav className="hidden md:flex items-center gap-2">
             <Link
               to="/"
               className="text-sm font-medium px-3.5 py-2 rounded-full bg-white/55 hover:bg-white/85 transition"
             >
               Destinations
+            </Link>
+            <Link
+              to="/blog"
+              className="text-sm font-medium px-3.5 py-2 rounded-full bg-white/55 hover:bg-white/85 transition"
+            >
+              Travel Blog
             </Link>
             <Link
               to="/join-guide"
@@ -139,6 +154,13 @@ export default function Layout({ children, backgroundImage = null }) {
               className="px-4 py-3 rounded-xl bg-white/70 font-semibold text-sm"
             >
               All Destinations (UP & Bihar)
+            </Link>
+            <Link
+              to="/blog"
+              onClick={() => setMobileMenuOpen(false)}
+              className="px-4 py-3 rounded-xl bg-white/70 font-semibold text-sm flex items-center gap-2"
+            >
+              <BookOpen className="w-4 h-4" /> Spiritual Travel Blog
             </Link>
             <Link
               to="/join-guide"
@@ -242,8 +264,22 @@ export default function Layout({ children, backgroundImage = null }) {
           </div>
         </div>
 
-        <div className="border-t border-white/50 py-4 px-4 text-center text-xs opacity-75">
-          © {new Date().getFullYear()} DOURISM • Bihar & Uttar Pradesh Spiritual Tourism
+        {/* Bottom Copyright & AdSense Mandatory Policy Links */}
+        <div className="border-t border-white/50 py-4 px-4 text-center text-xs opacity-80 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+          <span>© {new Date().getFullYear()} DOURISM • Bihar & Uttar Pradesh Spiritual Tourism</span>
+          <span className="hidden sm:inline">•</span>
+          <Link to="/blog" className="hover:underline font-semibold">
+            Travel Blog
+          </Link>
+          <Link to="/about" className="hover:underline font-semibold">
+            About Us
+          </Link>
+          <Link to="/privacy-policy" className="hover:underline font-semibold">
+            Privacy Policy
+          </Link>
+          <Link to="/terms" className="hover:underline font-semibold">
+            Terms & Conditions
+          </Link>
         </div>
       </footer>
     </div>
