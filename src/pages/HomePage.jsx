@@ -96,17 +96,47 @@ export default function HomePage() {
       "@context": "https://schema.org",
       "@type": "TravelAgency",
       name: "DOURISM",
+      alternateName: [
+        "Dourism",
+        "DOURISM India",
+        "DOURISM Spiritual Yatra",
+        "dourism.com",
+      ],
       url: "https://www.dourism.com/",
       logo: "https://www.dourism.com/images/logo.png",
       image: "https://www.dourism.com/images/logo.png",
       description:
-        "Spiritual and cultural tourism platform offering custom yatra packages, verified local guides, and family homestays across Bihar and Uttar Pradesh.",
+        "DOURISM is a spiritual and cultural tourism platform offering custom yatra packages, verified local guides, and family homestays across Bihar and Uttar Pradesh.",
+      founder: {
+        "@type": "Person",
+        name: "Apurva Priyadarshi",
+      },
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Gaya",
+        addressRegion: "Bihar",
+        postalCode: "823003",
+        addressCountry: "IN",
+      },
       telephone: `+${WHATSAPP_NUMBER}`,
       email: COMPANY_EMAIL,
-      areaServed: ["Bihar", "Uttar Pradesh", "India"],
+      areaServed: [
+        "Gaya Ji",
+        "Bodh Gaya",
+        "Rajgir",
+        "Nalanda",
+        "Vaishali",
+        "Varanasi",
+        "Ayodhya",
+        "Prayagraj",
+        "Mathura-Vrindavan",
+        "Bihar",
+        "Uttar Pradesh",
+        "India",
+      ],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
-        name: "Spiritual Yatra Destinations",
+        name: "DOURISM Spiritual Yatra Destinations",
         itemListElement: DESTINATIONS.map((place, index) => ({
           "@type": "ListItem",
           position: index + 1,
@@ -123,7 +153,7 @@ export default function HomePage() {
     description:
       "Book customized spiritual yatra packages, verified local guides, and family homestays across Bodh Gaya, Gaya Ji, Rajgir, Varanasi, Ayodhya, Prayagraj, and Vrindavan with DOURISM.",
     keywords:
-      "DOURISM, Bihar spiritual tourism, UP pilgrimage packages, Bodh Gaya tour, Kashi Varanasi guide, Ayodhya Ram Mandir package, Gaya Ji Pind Daan, family homestay Bihar UP",
+      "DOURISM, Dourism India, dourism.com, Bihar spiritual tourism, UP pilgrimage packages, Bodh Gaya tour, Kashi Varanasi guide, Ayodhya Ram Mandir package, Gaya Ji Pind Daan, family homestay Bihar UP",
     canonicalPath: "/",
     ogImage: "https://www.dourism.com/images/logo.png",
     schema: homeSchema,
@@ -156,7 +186,7 @@ export default function HomePage() {
 
           <div className="relative z-10 space-y-1.5 sm:space-y-3">
             <span className="inline-block text-[10px] sm:text-xs font-semibold uppercase tracking-widest px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-white/55">
-              Spiritual & Cultural Expeditions
+              DOURISM • Spiritual & Cultural Expeditions
             </span>
             <h1 className="text-2xl sm:text-5xl font-bold tracking-tight leading-tight">
               Discover Sacred & Timeless India
@@ -312,6 +342,7 @@ export default function HomePage() {
                     <img
                       src={place.defaultBg}
                       alt={place.name}
+                      loading="lazy"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     <span className="absolute top-2 left-2 sm:top-3 sm:left-3 glass-panel-strong text-[10px] sm:text-xs font-semibold px-2 py-0.5 sm:px-3 sm:py-1 rounded-full flex items-center gap-1">
@@ -384,6 +415,7 @@ export default function HomePage() {
                       <img
                         src={post.coverImage}
                         alt={post.title}
+                        loading="lazy"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                       <span className="absolute top-2 left-2 glass-panel-strong text-[10px] font-semibold px-2.5 py-0.5 rounded-full">
