@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
 import { DESTINATIONS } from "../data/destinations";
-import { WHATSAPP_NUMBER } from "./Layout";
+import { WHATSAPP_NUMBER, COMPANY_EMAIL } from "./Layout";
 import {
   Calculator,
   Check,
@@ -9,6 +9,7 @@ import {
   Calendar,
   MapPin,
   MessageCircle,
+  Mail,
   Sparkles,
   RotateCcw,
 } from "lucide-react";
@@ -140,13 +141,11 @@ export default function YatraEstimator() {
       maximumFractionDigits: 0,
     }).format(amount);
 
-  const handleSendWhatsAppQuote = () => {
-    if (selectedPlaces.length === 0) return;
-
+  const buildQuoteMessage = () => {
     const placeNames = selectedPlaces.map((p) => p.name).join(" → ");
-    const message = [
+    return [
       "Namaste DOURISM! 🙏",
-      "I used the Yatra Cost Estimator on dourism.com. Please share a custom quote:",
+      "I used the Yatra Cost Estimator on dourism.com. Please share a custom quote and booking details:",
       "",
       `• Destinations: ${placeNames}`,
       `• Duration: ${estimate.days} Days / ${estimate.nights} Nights`,
@@ -156,11 +155,25 @@ export default function YatraEstimator() {
       `• Verified Local Guide: ${includeGuide ? "Yes" : "No"}`,
       `• Estimated Budget: ~${formatINR(estimate.perPerson)} / person (Total ~${formatINR(estimate.total)})`,
     ].join("\n");
+  };
 
+  const handleSendWhatsAppQuote = () => {
+    if (selectedPlaces.length === 0) return;
     window.open(
-      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+        buildQuoteMessage()
+      )}`,
       "_blank"
     );
+  };
+
+  const handleSendMailQuote = () => {
+    if (selectedPlaces.length === 0) return;
+    const placeNames = selectedPlaces.map((p) => p.name).join(", ");
+    const subject = `Custom Yatra Quote Request: ${placeNames} (${estimate.days}D/${estimate.nights}N)`;
+    window.location.href = `mailto:${COMPANY_EMAIL}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(buildQuoteMessage())}`;
   };
 
   return (
@@ -446,13 +459,31 @@ export default function YatraEstimator() {
                 *Indicative package estimate including accommodation, local temple coordination, and selected add-ons.
               </p>
 
-              <button
-                type="button"
-                onClick={handleSendWhatsAppQuote}
-                className="w-full py-3 sm:py-3.5 px-4 sm:px-5 rounded-xl font-bold text-xs sm:text-sm bg-[#9EE5B5]/90 hover:bg-[#9EE5B5] transition flex items-center justify-center gap-2 shadow-sm cursor-pointer"
-              >
-                <MessageCircle className="w-4 h-4" /> Get Exact Quote on WhatsApp
-              </button>
+              {/* Dual Booking Actions: WhatsApp & Mail */}
+              <div className="space-y-1.5">
+                <div className="text-[10px] sm:text-xs font-semibold opacity-75">
+                  Book & Get Exact Quote Through:
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={handleSendWhatsAppQuote}
+                    className="py-2.5 sm:py-3.5 px-3 rounded-xl font-bold text-xs sm:text-sm bg-[#9EE5B5]/90 hover:bg-[#9EE5B5] transition flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
+                  >
+                    <MessageCircle className="w-4 h-4 shrink-0" />
+                    <span>WhatsApp</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleSendMailQuote}
+                    className="py-2.5 sm:py-3.5 px-3 rounded-xl font-bold text-xs sm:text-sm bg-white/85 hover:bg-white transition flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
+                  >
+                    <Mail className="w-4 h-4 shrink-0" />
+                    <span>Mail</span>
+                  </button>
+                </div>
+              </div>
             </>
           )}
         </div>
