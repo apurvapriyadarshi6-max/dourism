@@ -1,5 +1,207 @@
 export const BLOG_POSTS = [
   {
+    slug: "bodh-gaya-winter-travel-guide-mahabodhi-timings-itinerary",
+    title: "Bodh Gaya Winter Travel Guide (Dec–Feb): Mahabodhi Temple Timings, Monasteries & 2-Day Plan",
+    category: "Bodh Gaya Yatra",
+    author: "Apurva Priyadarshi",
+    publishedDate: "December 11, 2026",
+    readTime: "5 min read",
+    coverImage: "/images/bodhgaya 2.jpg",
+    relatedPlaceId: "bodh-gaya",
+    metaDescription:
+      "Complete Bodh Gaya winter travel guide for December to February. Check Mahabodhi Temple darshan timings, phone deposit rules, international monasteries, and family homestays.",
+    keywords:
+      "Bodh Gaya winter travel guide, Mahabodhi Temple timings 2026, Bodh Gaya 2 day itinerary, Bodh Gaya monasteries list, family homestay Bodh Gaya",
+    excerpt:
+      "December to February is the most peaceful season in Bodh Gaya. Here is a ground-level guide to Mahabodhi Temple timings, meditation rules, international monasteries, and local stays.",
+    sections: [
+      {
+        heading: "1. Why December to February is Best for Bodh Gaya",
+        paragraphs: [
+          "During winter, Bodh Gaya transforms into a vibrant global center of peace and meditation. Pleasant daytime temperatures (14°C to 24°C) make walking between the Mahabodhi Temple complex and international monasteries comfortable for families and senior citizens.",
+          "Because international Buddhist prayer assemblies take place during winter, booking verified local guides and family homestays in advance helps avoid last-minute rush."
+        ],
+        bullets: [
+          "Mahabodhi Temple Timings: Open daily from 5:00 AM to 9:00 PM (Early morning chanting around 5:30 AM is deeply serene).",
+          "Mobile & Electronics Rule: Mobile phones are strictly prohibited inside the Mahabodhi Temple complex—deposit them at the free cloakroom counter outside.",
+          "Camera Pass: Still cameras are permitted inside after purchasing a nominal camera ticket at the entrance gate."
+        ]
+      },
+      {
+        heading: "2. Must-Visit Monasteries & Sacred Spots",
+        paragraphs: [
+          "Beyond the sacred Bodhi Tree and Vajrasana (Diamond Throne), set aside half a day to explore the architectural beauty of international monasteries within a 2 km radius."
+        ],
+        bullets: [
+          "80-Foot Great Buddha Statue: Iconic sandstone and granite statue surrounded by smaller sculptures of Buddha's disciples.",
+          "Royal Bhutan Monastery & Thai Monastery: Known for intricate wood carvings, golden roofs, and quiet meditation halls.",
+          "Dungeshwari Cave Temples (Pragbodhi): Located ~12 km away, where Prince Siddhartha practiced severe austerity before attaining enlightenment."
+        ]
+      },
+      {
+        heading: "3. Suggested 2-Day Bodh Gaya & Gaya Ji Plan",
+        paragraphs: [
+          "Since Gaya Ji is only 15 km from Bodh Gaya, combining both destinations in a 2-day itinerary gives families a complete spiritual experience."
+        ],
+        bullets: [
+          "Day 1: Early morning Mahabodhi Temple meditation → Bodhi Tree & Muchalinda Lake → Great Buddha Statue & International Monasteries.",
+          "Day 2: Morning excursion to Dungeshwari Caves → Afternoon visit to Vishnupad Temple & Falgu River Ghat in Gaya Ji."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "How far is Bodh Gaya from Gaya Junction railway station?",
+        answer:
+          "Bodh Gaya is approximately 15 to 17 km from Gaya Junction and about 10 km from Gaya International Airport, typically taking 25 to 35 minutes by cab or auto."
+      },
+      {
+        question: "Are mobile phones allowed inside Mahabodhi Temple?",
+        answer:
+          "No, mobile phones and smartwatches are not allowed inside the main temple complex. Free locker tokens are provided right outside the main gate."
+      },
+      {
+        question: "Can we cover Bodh Gaya and Rajgir in one trip?",
+        answer:
+          "Yes, Rajgir and Nalanda are about 70–80 km (around 2 hours by road) from Bodh Gaya, making a 3-day Bodh Gaya–Rajgir–Nalanda circuit very convenient."
+      }
+    ]
+  },
+  {
+    slug: "bihar-spiritual-heritage-circuit-gaya-rajgir-nalanda-vaishali-guide",
+    title: "Complete Bihar Spiritual Circuit Guide: Gaya Ji, Rajgir, Nalanda, Vaishali & Kesaria",
+    category: "Bihar Yatra",
+    author: "Apurva Priyadarshi",
+    publishedDate: "December 11, 2026",
+    readTime: "6 min read",
+    coverImage: "/images/rajgir.png",
+    relatedPlaceId: "rajgir-nalanda",
+    metaDescription:
+      "Plan a complete Bihar pilgrimage and heritage yatra covering Gaya Ji, Rajgir Brahmakund, Nalanda University ruins, Vaishali, and Kesaria Stupa with route tips and stays.",
+    keywords:
+      "Bihar spiritual tour circuit, Gaya Rajgir Nalanda itinerary, Vaishali Kesaria Stupa travel guide, Bihar pilgrimage packages, Rajgir ropeway timings",
+    excerpt:
+      "Bihar holds the sacred roots of Hinduism, Buddhism, and Jainism. Discover how to plan a smooth multi-day family circuit across Gaya Ji, Rajgir, Nalanda, Vaishali, and Kesaria.",
+    sections: [
+      {
+        heading: "1. South Bihar Sacred Triangle: Gaya Ji, Rajgir & Nalanda",
+        paragraphs: [
+          "Starting from Gaya Ji—the foremost teerth for ancestral Pind Daan at Vishnupad Temple and Falgu River—travelers can easily head north-east toward the historic hills of Rajgir and ancient Nalanda.",
+          "Winter (November to February) is ideal for exploring Rajgir's hot springs, hilltop stupas, and open archaeological ruins without summer heat."
+        ],
+        bullets: [
+          "Gaya Ji: Vishnupad Temple, Mangla Gauri Shaktipeeth, Pretshila Hill, and Akshayavat.",
+          "Rajgir: Vishwa Shanti Stupa (accessible via aerial ropeway), Griddhakuta (Vulture Peak), Brahmakund hot springs, and Venu Vana.",
+          "Nalanda (15 km from Rajgir): UNESCO World Heritage ruins of ancient Nalanda Mahavihara and Hiuen Tsang Memorial Hall."
+        ]
+      },
+      {
+        heading: "2. North Bihar Heritage Leg: Vaishali & Kesaria Stupa",
+        paragraphs: [
+          "Crossing the Ganga via Patna takes pilgrims to Vaishali—birthplace of Lord Mahavira and site of Buddha's last sermon—and onward to Kesaria in East Champaran, home to one of the tallest excavated Buddhist stupas in the world."
+        ],
+        bullets: [
+          "Vaishali Highlights: Ashokan Pillar (Lion Pillar), Relic Stupa, Vishwa Shanti Stupa, and Kundalpur.",
+          "Kesaria Stupa: Located roughly 65–75 km north-west of Vaishali, best visited in morning sunlight for photography and peaceful walks."
+        ]
+      },
+      {
+        heading: "3. Smart Travel Tips for Families & Senior Citizens",
+        paragraphs: [
+          "Public transport between rural heritage sites in Bihar often requires multiple auto changes. Hiring a dedicated cab with a verified local storyteller saves hours of transit fatigue."
+        ],
+        bullets: [
+          "Ropeway Timing Note: Rajgir Vishwa Shanti Stupa ropeway typically operates from 8:00 AM to 5:00 PM (with a short midday break—arrive before 11:00 AM on weekends).",
+          "Base Cities for Stay: Use Gaya Ji/Bodh Gaya for South Bihar sightseeing and Patna or Muzaffarpur for Vaishali–Kesaria day trips."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "How many days are needed for Gaya Ji, Bodh Gaya, Rajgir, and Nalanda?",
+        answer:
+          "A comfortable 3 to 4 days allows families to complete Pind Daan or temple darshan in Gaya Ji, meditate in Bodh Gaya, and explore Rajgir and Nalanda without rushing."
+      },
+      {
+        question: "Is the Rajgir ropeway suitable for senior citizens?",
+        answer:
+          "Yes, the cabin ropeway at Ratnagiri Hill makes visiting Vishwa Shanti Stupa accessible for elderly travelers who cannot climb steep stone steps."
+      },
+      {
+        question: "What is the best route to visit Vaishali and Kesaria?",
+        answer:
+          "Starting early morning from Patna (via Hajipur) covers Vaishali in the first half and Kesaria Stupa by afternoon, returning to Patna by evening."
+      }
+    ]
+  },
+  {
+    slug: "ayodhya-ram-mandir-winter-new-year-darshan-guide",
+    title: "Ayodhya Ram Mandir Winter & New Year Darshan Guide: Timings, Crowd Tips & Stay",
+    category: "Ayodhya Yatra",
+    author: "Apurva Priyadarshi",
+    publishedDate: "December 11, 2026",
+    readTime: "5 min read",
+    coverImage: "/images/ram mandir.png",
+    relatedPlaceId: "ayodhya",
+    metaDescription:
+      "Planning Ayodhya Ram Mandir darshan in December or January? Check winter aarti timings, senior citizen wheelchair facilities, best time to avoid crowds, and family homestays.",
+    keywords:
+      "Ayodhya Ram Mandir winter darshan timings, Ayodhya New Year trip 2026 2027, senior citizen darshan Ayodhya, family homestay near Ram Mandir",
+    excerpt:
+      "Visiting Ayodhya this winter or New Year? Here is a practical ground guide covering early morning darshan slots, fog travel tips, senior citizen facilities, and peaceful stays.",
+    sections: [
+      {
+        heading: "1. Best Time for Peaceful Darshan in December & January",
+        paragraphs: [
+          "Winter mornings in Ayodhya are misty and serene, making early morning darshan between 6:30 AM and 8:30 AM the most peaceful window before day-trippers arrive.",
+          "If you are visiting around New Year (December 28 to January 5) or Makar Sankranti, expect heavy footfall. Reaching Janmabhoomi Path at least 45 minutes before your preferred slot helps avoid long queues."
+        ],
+        bullets: [
+          "Morning Darshan Window: 6:30 AM to 11:30 AM (Carry warm shawls and socks as marble floors get very cold).",
+          "Evening Darshan Window: 2:00 PM to 9:00 PM (Saryu Ghat Sandhya Aarti around 6:00 PM is unmissable).",
+          "Locker Rule: Mobile phones, smartwatches, leather belts, and bags are strictly deposited at free lockers before entry."
+        ]
+      },
+      {
+        heading: "2. Facilities for Senior Citizens & Families",
+        paragraphs: [
+          "Traveling with elderly parents becomes much easier when you plan entry logistics ahead of time. Free wheelchairs and golf-cart assistance are available from the main entrance gate for senior citizens and differently-abled devotees."
+        ],
+        bullets: [
+          "Carry a valid government ID (Aadhaar Card) for every family member.",
+          "Book a verified family homestay within 1–2 km of Ram Path or Saryu Ghat so elderly members can rest between morning and evening temple visits."
+        ]
+      },
+      {
+        heading: "3. Suggested 2-Day Ayodhya Yatra Plan",
+        paragraphs: [
+          "A relaxed 2-day schedule lets your family cover major temples without rushing."
+        ],
+        bullets: [
+          "Day 1: Morning Shri Ram Janmabhoomi Darshan → Hanuman Garhi → Kanak Bhawan → Evening Saryu River Aarti.",
+          "Day 2: Nageshwarnath Temple → Guptar Ghat → Local heritage walk with a verified DOURISM guide."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "Is winter a good time to visit Ayodhya with elderly parents?",
+        answer:
+          "Yes, daytime weather between 15°C and 22°C is very pleasant for walking, though early mornings and nights require proper winter layers and warm socks."
+      },
+      {
+        question: "Are mobile phones allowed inside Ram Mandir Ayodhya?",
+        answer:
+          "No, mobile phones, cameras, and electronic gadgets are not permitted inside the temple premises. Free cloakroom lockers are available near the entrance."
+      },
+      {
+        question: "How far is Ayodhya Dham Junction from Ram Mandir?",
+        answer:
+          "Ayodhya Dham Junction railway station is approximately 1.5 to 2 km from Shri Ram Janmabhoomi, easily reachable within 10 minutes by e-rickshaw."
+      }
+    ]
+  },
+  {
     slug: "gaya-ji-pind-daan-cost-samagri-checklist-2026",
     title: "Gaya Ji Pind Daan Complete Cost, Samagri Checklist & Auto Fare Guide (2026–2027)",
     excerpt:
