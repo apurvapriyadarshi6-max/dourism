@@ -11,6 +11,7 @@ import {
   BookOpen,
   MapPin,
 } from "lucide-react";
+import LanguageSwitcher from "./LanguageSwitcher";
 
 export const WHATSAPP_NUMBER = "919234949178";
 export const DISPLAY_PHONE = "+91 92349 49178";
@@ -91,11 +92,11 @@ export default function Layout({ children, backgroundImage = null }) {
 
       {/* Responsive Navbar (Compact on Mobile, Full on Desktop) */}
       <header className="sticky top-0 z-30 glass-panel px-3 sm:px-6 py-2 sm:py-3">
-        <div className="max-w-6xl mx-auto flex items-center justify-between">
+        <div className="max-w-6xl mx-auto flex items-center justify-between gap-2">
           <Link
             to="/"
             onClick={() => setMobileMenuOpen(false)}
-            className="flex items-center gap-2 sm:gap-3"
+            className="flex items-center gap-2 sm:gap-3 shrink-0"
           >
             <img
               src="/images/logo.png"
@@ -111,57 +112,65 @@ export default function Layout({ children, backgroundImage = null }) {
           <nav className="hidden lg:flex items-center gap-1.5">
             <Link
               to="/"
-              className="text-sm font-medium px-3.5 py-2 rounded-full bg-white/55 hover:bg-white/85 transition"
+              className="text-sm font-medium px-3 py-2 rounded-full bg-white/55 hover:bg-white/85 transition"
             >
               Destinations
             </Link>
             <Link
               to="/homestays"
-              className="text-sm font-medium px-3.5 py-2 rounded-full bg-white/55 hover:bg-white/85 transition"
+              className="text-sm font-medium px-3 py-2 rounded-full bg-white/55 hover:bg-white/85 transition"
             >
               Find Homestays
             </Link>
             <Link
               to="/guides"
-              className="text-sm font-medium px-3.5 py-2 rounded-full bg-white/55 hover:bg-white/85 transition"
+              className="text-sm font-medium px-3 py-2 rounded-full bg-white/55 hover:bg-white/85 transition"
             >
               Local Guides
             </Link>
             <Link
               to="/blog"
-              className="text-sm font-medium px-3.5 py-2 rounded-full bg-white/55 hover:bg-white/85 transition"
+              className="text-sm font-medium px-3 py-2 rounded-full bg-white/55 hover:bg-white/85 transition"
             >
               Travel Blog
             </Link>
             <Link
               to="/join-guide"
-              className="text-sm font-medium px-3.5 py-2 rounded-full bg-white/55 hover:bg-white/85 transition"
+              className="text-sm font-medium px-3 py-2 rounded-full bg-white/55 hover:bg-white/85 transition"
             >
               Join as Guide
             </Link>
             <Link
               to="/list-homestay"
-              className="text-sm font-medium px-3.5 py-2 rounded-full bg-white/55 hover:bg-white/85 transition"
+              className="text-sm font-medium px-3 py-2 rounded-full bg-white/55 hover:bg-white/85 transition"
             >
               List Homestay
             </Link>
             <Link
               to="/contact"
-              className="text-sm font-semibold px-4 py-2 rounded-full bg-white/85 hover:bg-white transition shadow-sm"
+              className="text-sm font-semibold px-3.5 py-2 rounded-full bg-white/85 hover:bg-white transition shadow-sm"
             >
-              Contact Us
+              Contact
             </Link>
+            <LanguageSwitcher />
           </nav>
 
-          {/* Mobile & Tablet Menu Toggle Button */}
-          <button
-            type="button"
-            aria-label="Toggle Menu"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 rounded-xl bg-white/75 hover:bg-white transition cursor-pointer"
-          >
-            {mobileMenuOpen ? <X className="w-4 h-4 sm:w-5 sm:h-5" /> : <Menu className="w-4 h-4 sm:w-5 sm:h-5" />}
-          </button>
+          {/* Mobile Language Switcher + Menu Toggle Button */}
+          <div className="lg:hidden flex items-center gap-1.5 shrink-0">
+            <LanguageSwitcher />
+            <button
+              type="button"
+              aria-label="Toggle Menu"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="p-2 rounded-xl bg-white/75 hover:bg-white transition cursor-pointer"
+            >
+              {mobileMenuOpen ? (
+                <X className="w-4 h-4 sm:w-5 sm:h-5" />
+              ) : (
+                <Menu className="w-4 h-4 sm:w-5 sm:h-5" />
+              )}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Quick-Access Pill Bar (1-Tap Navigation Without Opening Menu) */}

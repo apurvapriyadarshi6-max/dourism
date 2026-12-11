@@ -19,8 +19,10 @@ import Layout, {
   COMPANY_EMAIL,
 } from "../components/Layout";
 import { usePageSEO } from "../utils/seo";
+import { formatDualPrice, useLiveUsdRate } from "../utils/currency";
 
 export default function FindHomestayPage() {
+  const usdRate = useLiveUsdRate();
   const [cityFilter, setCityFilter] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -74,7 +76,7 @@ export default function FindHomestayPage() {
   usePageSEO({
     title: "Find Verified Family Homestays Near Temples in Bihar & UP | DOURISM",
     description:
-      "Browse clean, peaceful, and verified family homestays walking distance from temples in Gaya Ji, Bodh Gaya, Varanasi, Ayodhya, Prayagraj, and Vrindavan.",
+      "Browse clean, peaceful, and verified family homestays walking distance from temples in Gaya Ji, Bodh Gaya, Varanasi, Ayodhya, Prayagraj, and Vrindavan with transparent INR & USD pricing.",
     keywords:
       "family homestay Gaya Ji Vishnupad, Bodh Gaya homestay, Varanasi homestay near Assi Ghat, Ayodhya homestay near Ram Mandir, Vrindavan family stay, Prayagraj Sangam homestay",
     canonicalPath: "/homestays",
@@ -96,7 +98,7 @@ export default function FindHomestayPage() {
             <h1 className="text-2xl sm:text-5xl font-bold tracking-tight leading-tight">
               Peaceful Family Homestays Near Sacred Temples
             </h1>
-            <p className="max-w-2xl mx-auto text-xs sm:text-base opacity-90 line-clamp-2 sm:line-clamp-none">
+            <p className="max-w-2xl mx-auto text-xs sm:text-base opacity-90">
               Clean, senior-friendly family homes with satvik meals and local hospitality across Gaya Ji, Bodh Gaya, Kashi, Ayodhya, Prayagraj & Vrindavan.
             </p>
           </div>
@@ -156,7 +158,7 @@ export default function FindHomestayPage() {
           </span>
         </div>
 
-        {/* Homestays Grid */}
+        {/* Homestays Grid (1-Col on Mobile so nothing cuts off with ..., 2-Col on Tablet/Desktop) */}
         {filteredHomestays.length === 0 ? (
           <div className="glass-panel rounded-2xl sm:rounded-3xl p-8 sm:p-10 text-center space-y-2.5 sm:space-y-3">
             <p className="text-base sm:text-lg font-bold">No matching homestay found</p>
@@ -172,11 +174,15 @@ export default function FindHomestayPage() {
             </button>
           </div>
         ) : (
-          <section className="grid grid-cols-2 gap-3 sm:gap-6">
+          <section className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
             {filteredHomestays.map((stay) => {
-              const whatsappMsg = `Namaste DOURISM! I want to check availability and book "${stay.name}" in ${stay.city} (${stay.pricePerNight}/night).`;
+              const dualNightPrice = formatDualPrice(stay.pricePerNight, {
+                compact: true,
+                rate: usdRate,
+              });
+              const whatsappMsg = `Namaste DOURISM! I want to check availability and book "${stay.name}" in ${stay.city} (${dualNightPrice}/night).`;
               const mailSubject = `Homestay Booking: ${stay.name} (${stay.city})`;
-              const mailBody = `Namaste DOURISM!\n\nI want to check availability and book "${stay.name}" in ${stay.city} (${stay.pricePerNight}/night).\n\nCheck-in Date:\nNumber of Guests:\nContact Number:`;
+              const mailBody = `Namaste DOURISM!\n\nI want to check availability and book "${stay.name}" in ${stay.city} (${dualNightPrice}/night).\n\nCheck-in Date:\nNumber of Guests:\nContact Number:`;
 
               return (
                 <article
@@ -184,65 +190,56 @@ export default function FindHomestayPage() {
                   className="glass-panel rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col justify-between transition-transform hover:-translate-y-1"
                 >
                   <div>
-                    <div className="h-28 sm:h-56 overflow-hidden relative">
+                    <div className="h-44 sm:h-56 overflow-hidden relative bg-white/40">
                       <img
-                        src={stay.coverImage}
-                        alt={stay.name}
+                        src={stay.coverImage || "/images/bodh-gaya.jpg"}
+                        alt={`${stay.name} in ${stay.city}`}
                         loading="lazy"
+                        onError={(e) => {
+                          e.currentTarget.onerror = null;
+                          e.currentTarget.src = "/images/bodh-gaya.jpg";
+                        }}
                         className="w-full h-full object-cover"
                       />
-                      <span className="absolute top-2 left-2 sm:top-3 sm:left-3 glass-panel-strong text-[10px] sm:text-xs font-semibold px-2 py-0.5 sm:px-3 sm:py-1 rounded-full flex items-center gap-1">
-                        <MapPin className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 shrink-0" />
-                        <span className="truncate max-w-[70px] sm:max-w-none">
-                          {stay.city}
-                        </span>
+                      <span className="absolute top-3 left-3 glass-panel-strong text-xs font-semibold px-3 py-1 rounded-full flex items-center gap-1.5">
+                        <MapPin className="w-3.5 h-3.5 shrink-0" />
+                        <span>{stay.city}</span>
                       </span>
-                      <span className="absolute top-2 right-2 sm:top-3 sm:right-3 glass-panel-strong text-[10px] sm:text-xs font-bold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full flex items-center gap-1">
-                        <Star className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 fill-[#4A4A4A]" />{" "}
+                      <span className="absolute top-3 right-3 glass-panel-strong text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-1">
+                        <Star className="w-3.5 h-3.5 fill-[#4A4A4A] shrink-0" />{" "}
                         {stay.rating}
                       </span>
                     </div>
 
-                    <div className="p-3 sm:p-6 space-y-2 sm:space-y-4">
+                    <div className="p-4 sm:p-6 space-y-3 sm:space-y-4">
                       <div>
-                        <h3 className="text-sm sm:text-2xl font-bold leading-snug line-clamp-1">
+                        <h3 className="text-lg sm:text-2xl font-bold leading-snug">
                           {stay.name}
                         </h3>
-                        <p className="text-[10px] sm:text-xs font-semibold opacity-75 pt-0.5 line-clamp-1">
+                        <p className="text-xs font-semibold opacity-75 pt-0.5">
                           {stay.distanceFromTemple}
                         </p>
                       </div>
 
-                      <p className="text-xs sm:text-sm leading-relaxed opacity-90 line-clamp-2 sm:line-clamp-none">
+                      <p className="text-xs sm:text-sm leading-relaxed opacity-90">
                         {stay.description}
                       </p>
 
-                      <div className="flex flex-wrap gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-semibold">
-                        <span className="px-2 py-0.5 sm:px-3 sm:py-1 rounded-full bg-white/65 flex items-center gap-1">
-                          <Users className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />{" "}
+                      <div className="flex flex-wrap gap-2 text-xs font-semibold">
+                        <span className="px-3 py-1 rounded-full bg-white/65 inline-flex items-center gap-1.5">
+                          <Users className="w-3.5 h-3.5 shrink-0" />{" "}
                           {stay.capacity}
                         </span>
-                        <span className="hidden sm:inline-block px-3 py-1 rounded-full bg-white/65">
+                        <span className="px-3 py-1 rounded-full bg-white/65">
                           Hosted by {stay.hostName}
                         </span>
                       </div>
 
-                      <ul className="space-y-1 sm:space-y-1.5 pt-0.5">
-                        {stay.amenities.slice(0, 2).map((item, idx) => (
+                      <ul className="space-y-1.5 pt-0.5">
+                        {stay.amenities.map((item, idx) => (
                           <li
                             key={idx}
-                            className="text-[11px] sm:text-sm flex items-start gap-1.5 sm:gap-2 opacity-90"
-                          >
-                            <CheckCircle2 className="w-3 h-3 sm:w-4 sm:h-4 shrink-0 mt-0.5" />
-                            <span className="line-clamp-1 sm:line-clamp-none">
-                              {item}
-                            </span>
-                          </li>
-                        ))}
-                        {stay.amenities.slice(2).map((item, idx) => (
-                          <li
-                            key={`extra-${idx}`}
-                            className="hidden sm:flex text-sm items-start gap-2 opacity-90"
+                            className="text-xs sm:text-sm flex items-start gap-2 opacity-90 leading-relaxed"
                           >
                             <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
                             <span>{item}</span>
@@ -253,45 +250,45 @@ export default function FindHomestayPage() {
                   </div>
 
                   {/* Dual Booking Footer: Book through WhatsApp & Book through Mail */}
-                  <div className="px-3 pb-3 sm:px-6 sm:pb-6 pt-2 sm:pt-3 border-t border-white/50 space-y-2">
-                    <div className="flex items-center justify-between">
+                  <div className="px-4 pb-4 sm:px-6 sm:pb-6 pt-3 border-t border-white/50 space-y-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
-                        <span className="text-sm sm:text-xl font-extrabold">
-                          {stay.pricePerNight}
+                        <span className="text-base sm:text-xl font-extrabold">
+                          {dualNightPrice}
                         </span>
-                        <span className="text-[10px] sm:text-xs opacity-75"> / night</span>
+                        <span className="text-xs opacity-75"> / night</span>
                       </div>
                       <Link
                         to={`/place/${stay.placeId}`}
-                        className="hidden sm:inline-block text-xs font-semibold hover:underline"
+                        className="text-xs font-semibold hover:underline"
                       >
                         Explore {stay.city} →
                       </Link>
                     </div>
 
-                    <div className="text-[10px] sm:text-xs font-semibold opacity-75">
+                    <div className="text-xs font-semibold opacity-75">
                       Book Stay Through:
                     </div>
 
-                    <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
+                    <div className="grid grid-cols-2 gap-2">
                       <a
                         href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
                           whatsappMsg
                         )}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="px-2.5 py-1.5 sm:px-3 sm:py-2.5 rounded-lg sm:rounded-xl font-semibold text-[11px] sm:text-xs bg-[#9EE5B5]/90 hover:bg-[#9EE5B5] transition flex items-center justify-center gap-1 sm:gap-1.5 shadow-xs"
+                        className="px-3 py-2.5 rounded-xl font-semibold text-xs sm:text-sm bg-[#9EE5B5]/90 hover:bg-[#9EE5B5] transition flex items-center justify-center gap-1.5 shadow-xs"
                       >
-                        <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+                        <MessageCircle className="w-4 h-4 shrink-0" />
                         <span>WhatsApp</span>
                       </a>
                       <a
                         href={`mailto:${COMPANY_EMAIL}?subject=${encodeURIComponent(
                           mailSubject
                         )}&body=${encodeURIComponent(mailBody)}`}
-                        className="px-2.5 py-1.5 sm:px-3 sm:py-2.5 rounded-lg sm:rounded-xl font-semibold text-[11px] sm:text-xs bg-white/85 hover:bg-white transition flex items-center justify-center gap-1 sm:gap-1.5 shadow-xs"
+                        className="px-3 py-2.5 rounded-xl font-semibold text-xs sm:text-sm bg-white/85 hover:bg-white transition flex items-center justify-center gap-1.5 shadow-xs"
                       >
-                        <Mail className="w-3.5 h-3.5 shrink-0" />
+                        <Mail className="w-4 h-4 shrink-0" />
                         <span>Mail</span>
                       </a>
                     </div>

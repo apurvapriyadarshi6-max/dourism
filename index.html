@@ -15,6 +15,24 @@
       gtag('config', 'G-7428L7S8B0');
     </script>
 
+    <!-- Hide default Google Translate top frame & tooltip for clean glass UI -->
+    <style>
+      .goog-te-banner-frame.skiptranslate,
+      .goog-te-gadget-icon,
+      #goog-gt-tt,
+      .goog-te-balloon-frame,
+      .VIpgJd-ZVi9od-ORHb-OEVmcd,
+      .VIpgJd-ZVi9od-l4eHX-hSRGPd {
+        display: none !important;
+      }
+      body {
+        top: 0px !important;
+      }
+      .skiptranslate > iframe {
+        display: none !important;
+      }
+    </style>
+
     <title>DOURISM • Sacred Journeys, Local Guides & Homestays in Bihar & UP</title>
     <meta
       name="description"
@@ -82,7 +100,17 @@
           "@type": "ContactPoint",
           "telephone": "+91-92349-49178",
           "contactType": "customer service",
-          "availableLanguage": ["English", "Hindi"]
+          "availableLanguage": [
+            "English",
+            "Hindi",
+            "Chinese",
+            "French",
+            "Japanese",
+            "Thai",
+            "Korean",
+            "German",
+            "Spanish"
+          ]
         },
         "telephone": "+91-92349-49178",
         "email": "apurva.explore@gmail.com",

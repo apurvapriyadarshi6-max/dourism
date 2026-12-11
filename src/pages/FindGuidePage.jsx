@@ -19,8 +19,10 @@ import Layout, {
   COMPANY_EMAIL,
 } from "../components/Layout";
 import { usePageSEO } from "../utils/seo";
+import { formatDualPrice, useLiveUsdRate } from "../utils/currency";
 
 export default function FindGuidePage() {
+  const usdRate = useLiveUsdRate();
   const [cityFilter, setCityFilter] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -72,7 +74,7 @@ export default function FindGuidePage() {
   usePageSEO({
     title: "Hire Verified Local Travel & Temple Guides in Bihar & UP | DOURISM",
     description:
-      "Book trusted local storytellers and ritual guides in Varanasi, Gaya Ji, Bodh Gaya, Rajgir, Ayodhya, Prayagraj, and Mathura-Vrindavan with transparent half-day and full-day fees.",
+      "Book trusted local storytellers and ritual guides in Varanasi, Gaya Ji, Bodh Gaya, Rajgir, Ayodhya, Prayagraj, and Mathura-Vrindavan with transparent half-day and full-day fees in INR & USD.",
     keywords:
       "hire local guide Varanasi, Gaya Ji Pind Daan guide, Bodh Gaya Buddhist guide, Ayodhya Ram Mandir tour guide, Mathura Vrindavan local guide, Prayagraj Sangam guide",
     canonicalPath: "/guides",
@@ -94,8 +96,8 @@ export default function FindGuidePage() {
             <h1 className="text-2xl sm:text-5xl font-bold tracking-tight leading-tight">
               Book Verified Local Temple & Heritage Guides
             </h1>
-            <p className="max-w-2xl mx-auto text-xs sm:text-base opacity-90 line-clamp-2 sm:line-clamp-none">
-              Skip touts and rushed tours—walk with knowledgeable local guides who explain sacred history, darshan timings, and authentic rituals with transparent pricing.
+            <p className="max-w-2xl mx-auto text-xs sm:text-base opacity-90">
+              Skip touts and rushed tours—walk with knowledgeable local guides who explain sacred history, darshan timings, and authentic rituals with transparent INR & USD pricing.
             </p>
           </div>
 
@@ -154,7 +156,7 @@ export default function FindGuidePage() {
           </span>
         </div>
 
-        {/* Guides Grid (2-Column Compact on Mobile -> 4 Guides Visible at Once!) */}
+        {/* Guides Grid (1-Col on Mobile so zero text cuts off with ..., 2-Col on Tablet/Desktop) */}
         {filteredGuides.length === 0 ? (
           <div className="glass-panel rounded-2xl sm:rounded-3xl p-8 sm:p-10 text-center space-y-2.5 sm:space-y-3">
             <p className="text-base sm:text-lg font-bold">No matching local guide found</p>
@@ -170,11 +172,19 @@ export default function FindGuidePage() {
             </button>
           </div>
         ) : (
-          <section className="grid grid-cols-2 gap-3 sm:gap-6">
+          <section className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
             {filteredGuides.map((guide) => {
-              const whatsappMsg = `Namaste DOURISM! I would like to book local guide "${guide.name}" in ${guide.city} (${guide.halfDayFee} Half-Day / ${guide.fullDayFee} Full-Day).`;
+              const dualHalfFee = formatDualPrice(guide.halfDayFee, {
+                compact: true,
+                rate: usdRate,
+              });
+              const dualFullFee = formatDualPrice(guide.fullDayFee, {
+                compact: true,
+                rate: usdRate,
+              });
+              const whatsappMsg = `Namaste DOURISM! I would like to book local guide "${guide.name}" in ${guide.city} (${dualHalfFee} Half-Day / ${dualFullFee} Full-Day).`;
               const mailSubject = `Local Guide Booking: ${guide.name} (${guide.city})`;
-              const mailBody = `Namaste DOURISM!\n\nI would like to book local guide "${guide.name}" in ${guide.city} (${guide.halfDayFee} Half-Day / ${guide.fullDayFee} Full-Day).\n\nYatra Date:\nDuration (Half-Day / Full-Day):\nNumber of Pilgrims:\nContact Number:`;
+              const mailBody = `Namaste DOURISM!\n\nI would like to book local guide "${guide.name}" in ${guide.city} (${dualHalfFee} Half-Day / ${dualFullFee} Full-Day).\n\nYatra Date:\nDuration (Half-Day / Full-Day):\nNumber of Pilgrims:\nContact Number:`;
 
               return (
                 <article
@@ -182,62 +192,48 @@ export default function FindGuidePage() {
                   className="glass-panel rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col justify-between transition-transform hover:-translate-y-1"
                 >
                   <div>
-                    <div className="h-28 sm:h-48 overflow-hidden relative">
+                    <div className="h-44 sm:h-52 overflow-hidden relative bg-white/40">
                       <img
-                        src={guide.coverImage}
+                        src={guide.coverImage || "/images/varansai.png"}
                         alt={`${guide.name} - ${guide.city} Guide`}
                         loading="lazy"
+                        onError={(e) => {
+                          e.currentTarget.onerror = null;
+                          e.currentTarget.src = "/images/varansai.png";
+                        }}
                         className="w-full h-full object-cover"
                       />
-                      <span className="absolute top-2 left-2 sm:top-3 sm:left-3 glass-panel-strong text-[10px] sm:text-xs font-semibold px-2 py-0.5 sm:px-3 sm:py-1 rounded-full flex items-center gap-1">
-                        <MapPin className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 shrink-0" />
-                        <span className="truncate max-w-[75px] sm:max-w-none">
-                          {guide.city}
-                        </span>
+                      <span className="absolute top-3 left-3 glass-panel-strong text-xs font-semibold px-3 py-1 rounded-full flex items-center gap-1.5">
+                        <MapPin className="w-3.5 h-3.5 shrink-0" />
+                        <span>{guide.city}</span>
                       </span>
-                      <span className="hidden sm:flex absolute top-3 right-3 glass-panel-strong text-xs font-semibold px-3 py-1 rounded-full items-center gap-1">
-                        <Award className="w-3.5 h-3.5" /> {guide.experience}
+                      <span className="absolute top-3 right-3 glass-panel-strong text-xs font-semibold px-3 py-1 rounded-full flex items-center gap-1">
+                        <Award className="w-3.5 h-3.5 shrink-0" /> {guide.experience}
                       </span>
                     </div>
 
-                    <div className="p-3 sm:p-6 space-y-2 sm:space-y-4">
+                    <div className="p-4 sm:p-6 space-y-3 sm:space-y-4">
                       <div>
-                        <h3 className="text-sm sm:text-2xl font-bold leading-snug line-clamp-1">
+                        <h3 className="text-lg sm:text-2xl font-bold leading-snug">
                           {guide.name}
                         </h3>
-                        <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider opacity-75 pt-0.5 line-clamp-1">
+                        <p className="text-xs font-semibold uppercase tracking-wider opacity-75 pt-0.5">
                           {guide.specialty}
                         </p>
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-semibold">
-                        <span className="px-2 py-0.5 sm:px-3 sm:py-1 rounded-full bg-white/70 flex items-center gap-1 sm:gap-1.5 max-w-full">
-                          <Languages className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
-                          <span className="truncate">
-                            {guide.languages.join(" • ")}
-                          </span>
-                        </span>
-                        <span className="sm:hidden px-2 py-0.5 rounded-full bg-white/60 flex items-center gap-1">
-                          <Award className="w-2.5 h-2.5 shrink-0" /> {guide.experience}
+                      <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
+                        <span className="px-3 py-1 rounded-full bg-white/70 inline-flex items-center gap-1.5">
+                          <Languages className="w-3.5 h-3.5 shrink-0" />
+                          <span>{guide.languages.join(" • ")}</span>
                         </span>
                       </div>
 
-                      <ul className="space-y-1 sm:space-y-1.5">
-                        {guide.highlights.slice(0, 2).map((item, idx) => (
+                      <ul className="space-y-1.5">
+                        {guide.highlights.map((item, idx) => (
                           <li
                             key={idx}
-                            className="text-[11px] sm:text-sm flex items-start gap-1.5 sm:gap-2 opacity-90"
-                          >
-                            <CheckCircle2 className="w-3 h-3 sm:w-4 sm:h-4 shrink-0 mt-0.5" />
-                            <span className="line-clamp-1 sm:line-clamp-none">
-                              {item}
-                            </span>
-                          </li>
-                        ))}
-                        {guide.highlights.slice(2).map((item, idx) => (
-                          <li
-                            key={`extra-${idx}`}
-                            className="hidden sm:flex text-sm items-start gap-2 opacity-90"
+                            className="text-xs sm:text-sm flex items-start gap-2 opacity-90 leading-relaxed"
                           >
                             <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
                             <span>{item}</span>
@@ -248,51 +244,53 @@ export default function FindGuidePage() {
                   </div>
 
                   {/* Dual Booking Footer: Book through WhatsApp & Book through Mail */}
-                  <div className="px-3 pb-3 sm:px-6 sm:pb-6 pt-2 sm:pt-3 border-t border-white/50 space-y-2">
-                    <div className="flex items-center justify-between">
-                      <div className="text-[11px] sm:text-xs flex items-baseline gap-2">
+                  <div className="px-4 pb-4 sm:px-6 sm:pb-6 pt-3 border-t border-white/50 space-y-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="text-xs flex flex-wrap items-baseline gap-x-3 gap-y-1">
                         <div>
                           <span className="text-sm sm:text-base font-extrabold">
-                            {guide.halfDayFee}
+                            {dualHalfFee}
                           </span>{" "}
-                          <span className="opacity-75">Half</span>
+                          <span className="opacity-75">Half-Day</span>
                         </div>
                         <div>
-                          <span className="font-bold">{guide.fullDayFee}</span>{" "}
-                          <span className="opacity-75">Full</span>
+                          <span className="text-sm sm:text-base font-extrabold">
+                            {dualFullFee}
+                          </span>{" "}
+                          <span className="opacity-75">Full-Day</span>
                         </div>
                       </div>
                       <Link
                         to={`/place/${guide.placeId}`}
-                        className="hidden sm:inline-block text-xs font-semibold hover:underline"
+                        className="text-xs font-semibold hover:underline"
                       >
                         {guide.city} Packages →
                       </Link>
                     </div>
 
-                    <div className="text-[10px] sm:text-xs font-semibold opacity-75">
+                    <div className="text-xs font-semibold opacity-75">
                       Book Guide Through:
                     </div>
 
-                    <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
+                    <div className="grid grid-cols-2 gap-2">
                       <a
                         href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
                           whatsappMsg
                         )}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="px-2.5 py-1.5 sm:px-3 sm:py-2.5 rounded-lg sm:rounded-xl font-semibold text-[11px] sm:text-xs bg-[#9EE5B5]/90 hover:bg-[#9EE5B5] transition flex items-center justify-center gap-1 sm:gap-1.5 shadow-xs"
+                        className="px-3 py-2.5 rounded-xl font-semibold text-xs sm:text-sm bg-[#9EE5B5]/90 hover:bg-[#9EE5B5] transition flex items-center justify-center gap-1.5 shadow-xs"
                       >
-                        <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+                        <MessageCircle className="w-4 h-4 shrink-0" />
                         <span>WhatsApp</span>
                       </a>
                       <a
                         href={`mailto:${COMPANY_EMAIL}?subject=${encodeURIComponent(
                           mailSubject
                         )}&body=${encodeURIComponent(mailBody)}`}
-                        className="px-2.5 py-1.5 sm:px-3 sm:py-2.5 rounded-lg sm:rounded-xl font-semibold text-[11px] sm:text-xs bg-white/85 hover:bg-white transition flex items-center justify-center gap-1 sm:gap-1.5 shadow-xs"
+                        className="px-3 py-2.5 rounded-xl font-semibold text-xs sm:text-sm bg-white/85 hover:bg-white transition flex items-center justify-center gap-1.5 shadow-xs"
                       >
-                        <Mail className="w-3.5 h-3.5 shrink-0" />
+                        <Mail className="w-4 h-4 shrink-0" />
                         <span>Mail</span>
                       </a>
                     </div>
