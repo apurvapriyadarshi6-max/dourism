@@ -2,6 +2,11 @@ import { useState, useMemo } from "react";
 import { DESTINATIONS } from "../data/destinations";
 import { WHATSAPP_NUMBER, COMPANY_EMAIL } from "./Layout";
 import {
+  formatDualPrice,
+  parseINR,
+  useLiveUsdRate,
+} from "../utils/currency";
+import {
   Calculator,
   Check,
   Users,
@@ -54,6 +59,7 @@ const DESTINATION_DAYS = {
 };
 
 export default function YatraEstimator() {
+  const usdRate = useLiveUsdRate();
   const [selectedIds, setSelectedIds] = useState(["varanasi", "ayodhya"]);
   const [travelers, setTravelers] = useState(4);
   const [stayTierId, setStayTierId] = useState("homestay");
@@ -89,9 +95,7 @@ export default function YatraEstimator() {
     }
 
     const basePerPersonSum = selectedPlaces.reduce((sum, place) => {
-      const numericPrice = Number(
-        String(place.packages?.[0]?.price || "2500").replace(/[^\d]/g, "")
-      );
+      const numericPrice = parseINR(place.packages?.[0]?.price || 2500);
       return sum + (numericPrice || 2500);
     }, 0);
 
@@ -134,13 +138,6 @@ export default function YatraEstimator() {
     };
   }, [selectedPlaces, activeStay, includeCab, includeGuide, travelers]);
 
-  const formatINR = (amount) =>
-    new Intl.NumberFormat("en-IN", {
-      style: "currency",
-      currency: "INR",
-      maximumFractionDigits: 0,
-    }).format(amount);
-
   const buildQuoteMessage = () => {
     const placeNames = selectedPlaces.map((p) => p.name).join(" → ");
     return [
@@ -153,7 +150,7 @@ export default function YatraEstimator() {
       `• Stay Preference: ${activeStay.label}`,
       `• Private AC Cab: ${includeCab ? "Yes" : "No"}`,
       `• Verified Local Guide: ${includeGuide ? "Yes" : "No"}`,
-      `• Estimated Budget: ~${formatINR(estimate.perPerson)} / person (Total ~${formatINR(estimate.total)})`,
+      `• Estimated Budget: ~${formatDualPrice(estimate.perPerson, { rate: usdRate })} / person (Total ~${formatDualPrice(estimate.total, { rate: usdRate })})`,
     ].join("\n");
   };
 
@@ -185,13 +182,13 @@ export default function YatraEstimator() {
       <div className="flex items-start sm:items-center justify-between gap-2">
         <div className="space-y-1">
           <span className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-semibold uppercase tracking-widest px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-white/60">
-            <Calculator className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> Instant Yatra Planner
+            <Calculator className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> Instant Yatra Planner (₹ & $)
           </span>
           <h2 className="text-lg sm:text-3xl font-bold leading-snug">
             Custom Yatra Cost & Day Estimator
           </h2>
           <p className="text-xs sm:text-sm opacity-85 line-clamp-2 sm:line-clamp-none">
-            Tap sacred destinations across Bihar & UP for an instant duration and budget estimate.
+            Tap sacred destinations across Bihar & UP for an instant duration and budget estimate in INR (₹) & live USD ($).
           </p>
         </div>
 
@@ -240,7 +237,11 @@ export default function YatraEstimator() {
                         {place.name}
                       </div>
                       <div className="text-[10px] sm:text-[11px] opacity-75 truncate">
-                        {place.state} • {place.packages?.[0]?.price}
+                        {place.state} •{" "}
+                        {formatDualPrice(place.packages?.[0]?.price, {
+                          compact: true,
+                          rate: usdRate,
+                        })}
                       </div>
                     </div>
 
@@ -428,8 +429,11 @@ export default function YatraEstimator() {
                   <div className="text-[10px] sm:text-[11px] font-semibold opacity-75">
                     Per Person
                   </div>
-                  <div className="text-base sm:text-xl font-extrabold">
-                    {formatINR(estimate.perPerson)}
+                  <div className="text-sm sm:text-lg font-extrabold leading-tight">
+                    {formatDualPrice(estimate.perPerson, {
+                      compact: true,
+                      rate: usdRate,
+                    })}
                   </div>
                   <div className="text-[10px] sm:text-[11px] opacity-75 truncate">
                     {activeStay.label}
@@ -438,25 +442,28 @@ export default function YatraEstimator() {
               </div>
 
               {/* Total Group Estimate */}
-              <div className="rounded-xl sm:rounded-2xl bg-white/85 p-3.5 sm:p-4 flex items-center justify-between">
+              <div className="rounded-xl sm:rounded-2xl bg-white/85 p-3.5 sm:p-4 flex items-center justify-between gap-2">
                 <div>
                   <div className="text-[11px] sm:text-xs font-semibold opacity-75">
                     Estimated Total ({travelers}{" "}
                     {travelers === 1 ? "Traveler" : "Travelers"})
                   </div>
-                  <div className="text-xl sm:text-3xl font-extrabold">
-                    {formatINR(estimate.total)}
+                  <div className="text-lg sm:text-2xl font-extrabold">
+                    {formatDualPrice(estimate.total, {
+                      compact: true,
+                      rate: usdRate,
+                    })}
                   </div>
                 </div>
                 {estimate.groupDiscountPercent > 0 && (
-                  <span className="text-[11px] sm:text-xs font-bold px-2.5 py-1 rounded-full bg-[#9EE5B5]">
+                  <span className="shrink-0 text-[11px] sm:text-xs font-bold px-2.5 py-1 rounded-full bg-[#9EE5B5]">
                     Saved {estimate.groupDiscountPercent}%
                   </span>
                 )}
               </div>
 
               <p className="text-[10px] sm:text-[11px] opacity-75 leading-relaxed">
-                *Indicative package estimate including accommodation, local temple coordination, and selected add-ons.
+                *Indicative package estimate in INR (₹) & live USD ($) at 1 USD ≈ ₹{usdRate}, including stay, temple coordination, and selected add-ons.
               </p>
 
               {/* Dual Booking Actions: WhatsApp & Mail */}

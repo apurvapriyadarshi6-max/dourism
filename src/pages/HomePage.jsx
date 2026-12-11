@@ -24,6 +24,7 @@ import Layout, {
 } from "../components/Layout";
 import YatraEstimator from "../components/YatraEstimator";
 import { usePageSEO } from "../utils/seo";
+import { formatDualPrice, useLiveUsdRate } from "../utils/currency";
 
 const WHY_DOURISM_FEATURES = [
   {
@@ -84,6 +85,7 @@ const PILGRIM_TESTIMONIALS = [
 ];
 
 export default function HomePage() {
+  const usdRate = useLiveUsdRate();
   const [country, setCountry] = useState("India");
   const [stateFilter, setStateFilter] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
@@ -267,7 +269,11 @@ export default function HomePage() {
                     {place.name}
                   </div>
                   <div className="text-[10px] sm:text-xs opacity-75">
-                    {place.state} • From {place.packages[0].price}
+                    {place.state} • From{" "}
+                    {formatDualPrice(place.packages[0].price, {
+                      compact: true,
+                      rate: usdRate,
+                    })}
                   </div>
                 </div>
               </Link>
@@ -367,7 +373,11 @@ export default function HomePage() {
 
                 <div className="px-3 pb-3 sm:px-6 sm:pb-6 pt-1 sm:pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <span className="text-xs sm:text-sm font-bold sm:font-semibold">
-                    From {place.packages[0].price}
+                    From{" "}
+                    {formatDualPrice(place.packages[0].price, {
+                      compact: true,
+                      rate: usdRate,
+                    })}
                   </span>
                   <span className="w-full sm:w-auto text-center px-3 py-1.5 sm:px-5 sm:py-2.5 rounded-lg sm:rounded-xl font-semibold text-[11px] sm:text-sm bg-white/85 group-hover:bg-white transition shadow-sm">
                     Explore →

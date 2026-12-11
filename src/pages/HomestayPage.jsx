@@ -1,10 +1,16 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Mail, MessageCircle, Home } from "lucide-react";
 import Layout, { WHATSAPP_NUMBER, COMPANY_EMAIL } from "../components/Layout";
 import { usePageSEO } from "../utils/seo";
+import {
+  formatDualPrice,
+  parseINR,
+  useLiveUsdRate,
+} from "../utils/currency";
 
 export default function HomestayPage() {
+  const usdRate = useLiveUsdRate();
   const [ownerName, setOwnerName] = useState("");
   const [phone, setPhone] = useState("");
   const [location, setLocation] = useState("");
@@ -23,8 +29,14 @@ export default function HomestayPage() {
     canonicalPath: "/list-homestay",
   });
 
+  const formattedTariff = useMemo(() => {
+    const numeric = parseINR(expectedPrice);
+    if (!numeric) return expectedPrice;
+    return formatDualPrice(numeric, { compact: true, rate: usdRate });
+  }, [expectedPrice, usdRate]);
+
   const buildMessage = () =>
-    `Namaste DOURISM!\nI want to rent my home as a Homestay.\n\nOwner Name: ${ownerName}\nPhone: ${phone}\nProperty Location / City: ${location}\nAvailable Rooms: ${rooms}\nExpected Per-Night Tariff: ${expectedPrice}\nAmenities & Distance from Temple/Station: ${details}`;
+    `Namaste DOURISM!\nI want to rent my home as a Homestay.\n\nOwner Name: ${ownerName}\nPhone: ${phone}\nProperty Location / City: ${location}\nAvailable Rooms: ${rooms}\nExpected Per-Night Tariff: ${formattedTariff || expectedPrice}\nAmenities & Distance from Temple/Station: ${details}`;
 
   const sendMail = (e) => {
     e.preventDefault();
@@ -67,7 +79,7 @@ export default function HomestayPage() {
               Rent Your Home as a Homestay
             </h1>
             <p className="text-xs sm:text-sm opacity-85 leading-relaxed">
-              Have clean spare rooms or a family home near sacred destinations in Bihar or Uttar Pradesh? Partner with DOURISM to host verified spiritual travelers.
+              Have clean spare rooms or a family home near sacred destinations in Bihar or Uttar Pradesh? Partner with DOURISM to host verified Indian & international spiritual travelers.
             </p>
           </div>
 
@@ -102,7 +114,7 @@ export default function HomestayPage() {
             />
 
             {/* Side-by-side Rooms & Expected Tariff on Mobile */}
-            <div className="grid grid-cols-2 gap-2 sm:gap-4">
+            <div className="grid grid-cols-2 gap-2 sm:gap-4 items-start">
               <input
                 type="text"
                 placeholder="Rooms (e.g. 3 Rooms)"
@@ -110,13 +122,20 @@ export default function HomestayPage() {
                 onChange={(e) => setRooms(e.target.value)}
                 className="w-full glass-panel-strong rounded-xl px-3.5 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-base outline-none"
               />
-              <input
-                type="text"
-                placeholder="Tariff (e.g. ₹1,200/night)"
-                value={expectedPrice}
-                onChange={(e) => setExpectedPrice(e.target.value)}
-                className="w-full glass-panel-strong rounded-xl px-3.5 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-base outline-none"
-              />
+              <div className="space-y-1">
+                <input
+                  type="text"
+                  placeholder="Tariff (e.g. ₹1,200/night)"
+                  value={expectedPrice}
+                  onChange={(e) => setExpectedPrice(e.target.value)}
+                  className="w-full glass-panel-strong rounded-xl px-3.5 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-base outline-none"
+                />
+                {parseINR(expectedPrice) > 0 && (
+                  <p className="text-[10px] sm:text-xs font-semibold opacity-80 px-1">
+                    International rate: {formattedTariff} / night
+                  </p>
+                )}
+              </div>
             </div>
 
             <textarea

@@ -15,6 +15,7 @@ import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
 import TermsPage from "./pages/TermsPage";
 import Layout from "./components/Layout";
 import { usePageSEO } from "./utils/seo";
+import { syncLiveUsdRate } from "./utils/currency";
 
 const GA_MEASUREMENT_ID = "G-7428L7S8B0";
 
@@ -68,6 +69,10 @@ function NotFoundPage() {
 }
 
 export default function App() {
+  useEffect(() => {
+    syncLiveUsdRate();
+  }, []);
+
   return (
     <BrowserRouter>
       <ScrollToTop />

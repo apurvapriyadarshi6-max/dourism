@@ -19,8 +19,10 @@ import {
 } from "lucide-react";
 import Layout, { WHATSAPP_NUMBER, COMPANY_EMAIL } from "../components/Layout";
 import { usePageSEO } from "../utils/seo";
+import { formatDualPrice, useLiveUsdRate } from "../utils/currency";
 
 export default function PlacePage() {
+  const usdRate = useLiveUsdRate();
   const { placeId } = useParams();
   const cleanId = placeId?.toLowerCase().trim();
 
@@ -217,14 +219,18 @@ export default function PlacePage() {
           </section>
         )}
 
-        {/* Curated Spiritual Packages (Dual Book through WhatsApp + Mail) */}
+        {/* Curated Spiritual Packages (Dual INR + USD & WhatsApp + Mail) */}
         <section className="space-y-2.5 sm:space-y-4">
           <h2 className="text-base sm:text-2xl font-bold px-1">
             Curated Spiritual Packages
           </h2>
           <div className="grid grid-cols-2 gap-2.5 sm:gap-6">
             {place.packages.map((pkg, idx) => {
-              const bookingMsg = `Namaste DOURISM! I want to book the package "${pkg.title}" (${pkg.price}) for ${place.name}.`;
+              const dualPrice = formatDualPrice(pkg.price, {
+                compact: true,
+                rate: usdRate,
+              });
+              const bookingMsg = `Namaste DOURISM! I want to book the package "${pkg.title}" (${dualPrice}) for ${place.name}.`;
               return (
                 <div
                   key={idx}
@@ -234,8 +240,8 @@ export default function PlacePage() {
                     <h3 className="text-sm sm:text-xl font-bold leading-snug">
                       {pkg.title}
                     </h3>
-                    <p className="text-base sm:text-2xl font-extrabold">
-                      {pkg.price}{" "}
+                    <p className="text-sm sm:text-xl font-extrabold leading-tight">
+                      {dualPrice}{" "}
                       <span className="text-[10px] sm:text-xs font-normal opacity-80">
                         / person
                       </span>
@@ -279,7 +285,7 @@ export default function PlacePage() {
           </div>
         </section>
 
-        {/* Verified Family Homestay & Local Guide (Dual Book through WhatsApp + Mail) */}
+        {/* Verified Family Homestay & Local Guide (Dual INR + USD & WhatsApp + Mail) */}
         {(matchingHomestays.length > 0 || matchingGuides.length > 0) && (
           <section className="space-y-2.5 sm:space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-1 px-1">
@@ -304,7 +310,11 @@ export default function PlacePage() {
 
             <div className="grid grid-cols-2 gap-2.5 sm:gap-6">
               {matchingHomestays.map((stay) => {
-                const stayMsg = `Namaste DOURISM! I want to book "${stay.name}" in ${place.name} (${stay.pricePerNight}/night).`;
+                const dualNightPrice = formatDualPrice(stay.pricePerNight, {
+                  compact: true,
+                  rate: usdRate,
+                });
+                const stayMsg = `Namaste DOURISM! I want to book "${stay.name}" in ${place.name} (${dualNightPrice}/night).`;
                 return (
                   <div
                     key={stay.id}
@@ -351,16 +361,16 @@ export default function PlacePage() {
                     </div>
 
                     <div className="pt-2 sm:pt-3 border-t border-white/50 space-y-2">
-                      <div className="flex items-center justify-between">
+                      <div className="flex items-center justify-between gap-1">
                         <div>
-                          <span className="text-sm sm:text-lg font-extrabold">
-                            {stay.pricePerNight}
+                          <span className="text-xs sm:text-base font-extrabold">
+                            {dualNightPrice}
                           </span>
                           <span className="text-[10px] sm:text-xs opacity-75"> / night</span>
                         </div>
                         <Link
                           to="/homestays"
-                          className="hidden sm:inline-flex text-xs font-semibold hover:underline items-center gap-1"
+                          className="hidden sm:inline-flex text-xs font-semibold hover:underline items-center gap-1 shrink-0"
                         >
                           Details <ArrowRight className="w-3 h-3" />
                         </Link>
@@ -399,7 +409,15 @@ export default function PlacePage() {
               })}
 
               {matchingGuides.map((guide) => {
-                const guideMsg = `Namaste DOURISM! I want to book local guide "${guide.name}" for my ${place.name} yatra.`;
+                const dualHalfFee = formatDualPrice(guide.halfDayFee, {
+                  compact: true,
+                  rate: usdRate,
+                });
+                const dualFullFee = formatDualPrice(guide.fullDayFee, {
+                  compact: true,
+                  rate: usdRate,
+                });
+                const guideMsg = `Namaste DOURISM! I want to book local guide "${guide.name}" (${dualHalfFee} Half-Day / ${dualFullFee} Full-Day) for my ${place.name} yatra.`;
                 return (
                   <div
                     key={guide.id}
@@ -449,18 +467,21 @@ export default function PlacePage() {
                     </div>
 
                     <div className="pt-2 sm:pt-3 border-t border-white/50 space-y-2">
-                      <div className="flex items-center justify-between">
-                        <div className="text-[10px] sm:text-xs">
-                          <span className="text-sm sm:text-base font-extrabold">
-                            {guide.halfDayFee}
+                      <div className="flex items-center justify-between gap-1">
+                        <div className="text-[10px] sm:text-xs leading-snug">
+                          <span className="text-xs sm:text-sm font-extrabold">
+                            {dualHalfFee}
                           </span>{" "}
-                          <span className="opacity-75">Half</span> •{" "}
-                          <span className="font-bold">{guide.fullDayFee}</span>{" "}
-                          <span className="opacity-75">Full</span>
+                          <span className="opacity-75">Half</span>
+                          <span className="block sm:inline">
+                            <span className="hidden sm:inline"> • </span>
+                            <span className="font-bold">{dualFullFee}</span>{" "}
+                            <span className="opacity-75">Full</span>
+                          </span>
                         </div>
                         <Link
                           to="/guides"
-                          className="hidden sm:inline-flex text-xs font-semibold hover:underline items-center gap-1"
+                          className="hidden sm:inline-flex text-xs font-semibold hover:underline items-center gap-1 shrink-0"
                         >
                           All Guides <ArrowRight className="w-3 h-3" />
                         </Link>
@@ -522,7 +543,7 @@ export default function PlacePage() {
 
           <textarea
             rows="3"
-            placeholder={`Write your query for ${place.name} (travel dates, number of people, budget)...`}
+            placeholder={`Write your query for ${place.name} (travel dates, number of people, budget in INR/USD)...`}
             value={queryText}
             onChange={(e) => setQueryText(e.target.value)}
             className="w-full glass-panel-strong rounded-xl p-3.5 sm:p-4 text-xs sm:text-base outline-none"
