@@ -12,8 +12,11 @@ export default function TermsPage() {
   usePageSEO({
     title: "Terms & Conditions • DOURISM",
     description:
-      "Terms and conditions for using DOURISM spiritual travel guides, yatra packages, local guide applications, and homestay listings.",
+      "Terms and conditions for using DOURISM spiritual travel guides, yatra packages in INR & USD, local guide applications, and homestay listings.",
+    keywords:
+      "DOURISM terms and conditions, dourism.com terms, yatra package terms, homestay and guide partnership terms",
     canonicalPath: "/terms",
+    ogImage: "https://www.dourism.com/images/logo.png",
   });
 
   return (
@@ -59,10 +62,10 @@ export default function TermsPage() {
 
             <section className="glass-panel-strong rounded-xl sm:rounded-2xl p-3.5 sm:p-5 space-y-1.5">
               <h2 className="text-sm sm:text-xl font-bold">
-                2. Custom Packages & Pricing
+                2. Custom Packages & Dual Pricing (INR & USD)
               </h2>
               <p className="opacity-90">
-                Starting prices listed on destination pages are indicative per-person estimates. Final package quotes depend on travel dates, group size, accommodation category, and transport requirements confirmed over email or WhatsApp.
+                Starting prices listed on destination pages and estimator summaries are indicative estimates in Indian Rupees (INR) with approximate US Dollar (USD) conversions based on current exchange rates. Final package quotes depend on travel dates, group size, accommodation category, and transport requirements confirmed over email or WhatsApp.
               </p>
             </section>
 
@@ -71,7 +74,7 @@ export default function TermsPage() {
                 3. Local Guides & Homestay Partners
               </h2>
               <p className="opacity-90">
-                Submitting a guide or homestay registration form expresses interest in partnering with DOURISM. All listings undergo basic verification before being recommended to travelers.
+                Submitting a guide or homestay registration form expresses interest in partnering with DOURISM. All listings undergo basic verification before being recommended to domestic or international travelers.
               </p>
             </section>
 
