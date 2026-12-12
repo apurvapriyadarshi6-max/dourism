@@ -12,8 +12,11 @@ export default function PrivacyPolicyPage() {
   usePageSEO({
     title: "Privacy Policy • DOURISM (dourism.com)",
     description:
-      "Read the Privacy Policy for DOURISM regarding visitor inquiries, cookies, Google AdSense advertising, and data protection.",
+      "Read the Privacy Policy for DOURISM regarding visitor inquiries, cookies, Google Analytics, Google AdSense advertising, and data protection.",
+    keywords:
+      "DOURISM privacy policy, dourism.com privacy, Google AdSense cookies policy, traveler inquiry data protection",
     canonicalPath: "/privacy-policy",
+    ogImage: "https://www.dourism.com/images/logo.png",
   });
 
   return (
@@ -53,16 +56,16 @@ export default function PrivacyPolicyPage() {
                 1. Information You Voluntarily Provide
               </h2>
               <p className="opacity-90">
-                When you submit a travel package inquiry, apply as a local guide, or register a homestay property through our forms, you voluntarily share details such as your name, phone/WhatsApp number, city, and travel preferences. We use this information solely to respond to your request and coordinate your yatra or partnership.
+                When you submit a travel package inquiry, apply as a local guide, or register a homestay property through our forms or direct email/WhatsApp links, you voluntarily share details such as your name, phone/WhatsApp number, city, and travel preferences. We use this information solely to respond to your request and coordinate your yatra or partnership.
               </p>
             </section>
 
             <section className="glass-panel-strong rounded-xl sm:rounded-2xl p-3.5 sm:p-5 space-y-1.5">
               <h2 className="text-sm sm:text-xl font-bold">
-                2. Log Files & Analytics
+                2. Log Files, Analytics & Preferences
               </h2>
               <p className="opacity-90">
-                Like standard websites, dourism.com uses hosting analytics and server logs (such as browser type, device type, referring pages, and timestamps) to improve mobile responsiveness, site speed, and user experience.
+                Like standard websites, dourism.com uses Google Analytics and server/hosting logs (such as browser type, device type, approximate region, referring pages, and timestamps) to improve mobile responsiveness, site speed, and user experience. Browser storage or cookies may also be used to remember language selection and currency display preferences.
               </p>
             </section>
 
@@ -71,7 +74,7 @@ export default function PrivacyPolicyPage() {
                 3. Cookies & Google AdSense
               </h2>
               <p className="opacity-90">
-                DOURISM may display advertisements served by Google AdSense and third-party ad networks. Third-party vendors, including Google, use cookies (such as the DoubleClick DART cookie) to serve ads based on a user's prior visits to dourism.com or other websites on the internet.
+                DOURISM may display advertisements served by Google AdSense and third-party ad networks. Third-party vendors, including Google, use cookies (such as the DoubleClick DART cookie) to serve ads based on a user&apos;s prior visits to dourism.com or other websites on the internet.
               </p>
               <p className="opacity-90">
                 Visitors may opt out of personalized advertising by visiting{" "}
@@ -92,7 +95,7 @@ export default function PrivacyPolicyPage() {
                 4. Third-Party Links
               </h2>
               <p className="opacity-90">
-                Our website contains links to external services such as WhatsApp and email clients to facilitate direct communication. We encourage users to review the privacy policies of any external platforms they interact with.
+                Our website contains links to external services such as WhatsApp, email clients, and translation tools to facilitate direct communication and accessibility. We encourage users to review the privacy policies of any external platforms they interact with.
               </p>
             </section>
 
