@@ -21,7 +21,7 @@ import { usePageSEO } from "../utils/seo";
 import { formatDualPrice, useLiveUsdRate } from "../utils/currency";
 
 function resolveImageUrl(path) {
-  if (!path) return "https://www.dourism.com/images/logo.png";
+  if (!path) return "";
   if (/^https?:\/\//i.test(path)) return path;
   return `https://www.dourism.com${path.startsWith("/") ? path : `/${path}`}`;
 }
@@ -127,7 +127,7 @@ export default function BlogPostPage() {
   }
 
   return (
-    <Layout backgroundImage={post.coverImage || "/images/logo.png"}>
+    <Layout backgroundImage={post.coverImage}>
       <main className="max-w-4xl mx-auto px-3 sm:px-4 py-4 sm:py-10 space-y-4 sm:space-y-8">
         {/* Top Bar */}
         <div className="flex items-center justify-between gap-2">
@@ -144,19 +144,15 @@ export default function BlogPostPage() {
 
         {/* Main Article Container */}
         <article className="glass-panel rounded-2xl sm:rounded-3xl overflow-hidden">
-          <div className="h-44 sm:h-80 overflow-hidden bg-white/40">
-            <img
-              src={post.coverImage || "/images/logo.png"}
-              alt={post.title}
-              onError={(e) => {
-                e.currentTarget.onerror = null;
-                e.currentTarget.src = "/images/logo.png";
-                e.currentTarget.className =
-                  "w-full h-full object-contain p-8 bg-white/50";
-              }}
-              className="w-full h-full object-cover"
-            />
-          </div>
+          {post.coverImage && (
+            <div className="h-44 sm:h-80 overflow-hidden bg-white/40">
+              <img
+                src={post.coverImage}
+                alt={post.title}
+                className="w-full h-full object-cover"
+              />
+            </div>
+          )}
 
           <div className="p-4 sm:p-10 space-y-4 sm:space-y-6">
             <div className="flex flex-wrap items-center gap-2.5 sm:gap-4 text-[11px] sm:text-xs font-semibold opacity-80">

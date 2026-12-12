@@ -6,7 +6,7 @@ import Layout from "../components/Layout";
 import { usePageSEO } from "../utils/seo";
 
 function resolveImageUrl(path) {
-  if (!path) return "https://www.dourism.com/images/logo.png";
+  if (!path) return "";
   if (/^https?:\/\//i.test(path)) return path;
   return `https://www.dourism.com${path.startsWith("/") ? path : `/${path}`}`;
 }
@@ -175,25 +175,27 @@ export default function BlogListPage() {
                 className="glass-panel rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col justify-between transition-transform hover:-translate-y-1 group"
               >
                 <div>
-                  <div className="h-44 sm:h-56 overflow-hidden relative bg-white/40">
-                    <img
-                      src={post.coverImage || "/images/logo.png"}
-                      alt={post.title}
-                      loading="lazy"
-                      onError={(e) => {
-                        e.currentTarget.onerror = null;
-                        e.currentTarget.src = "/images/logo.png";
-                        e.currentTarget.className =
-                          "w-full h-full object-contain p-8 bg-white/50";
-                      }}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <span className="absolute top-3 left-3 glass-panel-strong text-xs font-semibold px-3 py-1 rounded-full">
-                      {post.category}
-                    </span>
-                  </div>
+                  {post.coverImage && (
+                    <div className="h-44 sm:h-56 overflow-hidden relative bg-white/40">
+                      <img
+                        src={post.coverImage}
+                        alt={post.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <span className="absolute top-3 left-3 glass-panel-strong text-xs font-semibold px-3 py-1 rounded-full">
+                        {post.category}
+                      </span>
+                    </div>
+                  )}
 
                   <div className="p-4 sm:p-6 space-y-2 sm:space-y-3">
+                    {!post.coverImage && (
+                      <span className="inline-block glass-panel-strong text-xs font-semibold px-3 py-1 rounded-full">
+                        {post.category}
+                      </span>
+                    )}
+
                     <div className="flex items-center gap-2.5 text-xs opacity-75 font-medium">
                       <span className="flex items-center gap-1">
                         <Clock className="w-3.5 h-3.5 shrink-0" />{" "}

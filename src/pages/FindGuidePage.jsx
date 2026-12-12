@@ -194,9 +194,13 @@ export default function FindGuidePage() {
                   <div>
                     <div className="h-44 sm:h-52 overflow-hidden relative bg-white/40">
                       <img
-                        src={guide.coverImage}
+                        src={guide.coverImage || "/images/varansai.png"}
                         alt={`${guide.name} - ${guide.city} Guide`}
                         loading="lazy"
+                        onError={(e) => {
+                          e.currentTarget.onerror = null;
+                          e.currentTarget.src = "/images/varansai.png";
+                        }}
                         className="w-full h-full object-cover"
                       />
                       <span className="absolute top-3 left-3 glass-panel-strong text-xs font-semibold px-3 py-1 rounded-full flex items-center gap-1.5">

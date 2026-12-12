@@ -192,9 +192,13 @@ export default function FindHomestayPage() {
                   <div>
                     <div className="h-44 sm:h-56 overflow-hidden relative bg-white/40">
                       <img
-                        src={stay.coverImage}
+                        src={stay.coverImage || "/images/bodh-gaya.jpg"}
                         alt={`${stay.name} in ${stay.city}`}
                         loading="lazy"
+                        onError={(e) => {
+                          e.currentTarget.onerror = null;
+                          e.currentTarget.src = "/images/bodh-gaya.jpg";
+                        }}
                         className="w-full h-full object-cover"
                       />
                       <span className="absolute top-3 left-3 glass-panel-strong text-xs font-semibold px-3 py-1 rounded-full flex items-center gap-1.5">
