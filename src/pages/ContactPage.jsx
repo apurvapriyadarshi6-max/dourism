@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Mail, MessageCircle, Phone } from "lucide-react";
 import Layout, {
@@ -18,11 +18,32 @@ export default function ContactPage() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
+  const contactSchema = useMemo(
+    () => ({
+      "@context": "https://schema.org",
+      "@type": "ContactPage",
+      name: "Contact DOURISM",
+      url: "https://www.dourism.com/contact",
+      mainEntity: {
+        "@type": "TravelAgency",
+        name: "DOURISM",
+        url: "https://www.dourism.com",
+        telephone: `+${WHATSAPP_NUMBER}`,
+        email: COMPANY_EMAIL,
+      },
+    }),
+    []
+  );
+
   usePageSEO({
     title: "Contact Us • DOURISM Bihar & UP Spiritual Tours",
     description:
       "Get in touch with DOURISM via WhatsApp, phone, or email for custom spiritual yatra packages, local guides, and family homestays across Bihar and Uttar Pradesh.",
+    keywords:
+      "contact DOURISM, dourism.com contact, Bihar UP yatra inquiry, WhatsApp travel desk DOURISM",
     canonicalPath: "/contact",
+    ogImage: "https://www.dourism.com/images/logo.png",
+    schema: contactSchema,
   });
 
   const buildMessage = () =>
@@ -41,7 +62,8 @@ export default function ContactPage() {
       `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
         buildMessage()
       )}`,
-      "_blank"
+      "_blank",
+      "noopener,noreferrer"
     );
   };
 
@@ -72,7 +94,7 @@ export default function ContactPage() {
               </p>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-1 gap-2.5 sm:gap-4 text-xs sm:text-sm font-semibold">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-2.5 sm:gap-4 text-xs sm:text-sm font-semibold">
               <a
                 href={`mailto:${COMPANY_EMAIL}`}
                 className="glass-panel-strong p-3 sm:p-4 rounded-xl sm:rounded-2xl flex items-center gap-2 sm:gap-3 hover:bg-white/90 transition min-w-0"
@@ -82,7 +104,7 @@ export default function ContactPage() {
                   <div className="text-[10px] sm:text-xs opacity-70 font-normal">
                     Email Us
                   </div>
-                  <div className="truncate">{COMPANY_EMAIL}</div>
+                  <div className="break-all">{COMPANY_EMAIL}</div>
                 </div>
               </a>
 
