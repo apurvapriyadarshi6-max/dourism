@@ -112,37 +112,37 @@ export default function Layout({ children, backgroundImage = null }) {
           <nav className="hidden lg:flex items-center gap-1.5">
             <Link
               to="/"
-              className="text-sm font-medium px-3 py-2 rounded-full bg-white/55 hover:bg-white/85 transition"
+              className={`text-sm px-3 py-2 rounded-full transition ${isActive("/")}`}
             >
               Destinations
             </Link>
             <Link
               to="/homestays"
-              className="text-sm font-medium px-3 py-2 rounded-full bg-white/55 hover:bg-white/85 transition"
+              className={`text-sm px-3 py-2 rounded-full transition ${isActive("/homestays")}`}
             >
               Find Homestays
             </Link>
             <Link
               to="/guides"
-              className="text-sm font-medium px-3 py-2 rounded-full bg-white/55 hover:bg-white/85 transition"
+              className={`text-sm px-3 py-2 rounded-full transition ${isActive("/guides")}`}
             >
               Local Guides
             </Link>
             <Link
               to="/blog"
-              className="text-sm font-medium px-3 py-2 rounded-full bg-white/55 hover:bg-white/85 transition"
+              className={`text-sm px-3 py-2 rounded-full transition ${isActive("/blog")}`}
             >
               Travel Blog
             </Link>
             <Link
               to="/join-guide"
-              className="text-sm font-medium px-3 py-2 rounded-full bg-white/55 hover:bg-white/85 transition"
+              className={`text-sm px-3 py-2 rounded-full transition ${isActive("/join-guide")}`}
             >
               Join as Guide
             </Link>
             <Link
               to="/list-homestay"
-              className="text-sm font-medium px-3 py-2 rounded-full bg-white/55 hover:bg-white/85 transition"
+              className={`text-sm px-3 py-2 rounded-full transition ${isActive("/list-homestay")}`}
             >
               List Homestay
             </Link>
