@@ -423,9 +423,15 @@ export default function HomePage() {
                   <div>
                     <div className="h-32 sm:h-40 overflow-hidden relative">
                       <img
-                        src={post.coverImage}
+                        src={post.coverImage || "/images/logo.png"}
                         alt={post.title}
                         loading="lazy"
+                        onError={(e) => {
+                          e.currentTarget.onerror = null;
+                          e.currentTarget.src = "/images/logo.png";
+                          e.currentTarget.className =
+                            "w-full h-full object-contain p-6 bg-white/50";
+                        }}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                       <span className="absolute top-2 left-2 glass-panel-strong text-[10px] font-semibold px-2.5 py-0.5 rounded-full">

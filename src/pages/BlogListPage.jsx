@@ -5,6 +5,12 @@ import { BookOpen, Clock, ArrowRight, Search, X } from "lucide-react";
 import Layout from "../components/Layout";
 import { usePageSEO } from "../utils/seo";
 
+function resolveImageUrl(path) {
+  if (!path) return "https://www.dourism.com/images/logo.png";
+  if (/^https?:\/\//i.test(path)) return path;
+  return `https://www.dourism.com${path.startsWith("/") ? path : `/${path}`}`;
+}
+
 export default function BlogListPage() {
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
@@ -17,9 +23,9 @@ export default function BlogListPage() {
     () => ({
       "@context": "https://schema.org",
       "@type": "Blog",
-      name: "DOURISM Spiritual Travel Blog",
+      name: "DOURISM Spiritual & India Travel Blog",
       description:
-        "Authentic pilgrimage guides, darshan timings, itineraries, and local travel tips for Gaya Ji, Bodh Gaya, Rajgir, Varanasi, Ayodhya, Prayagraj, and Vrindavan.",
+        "Authentic pilgrimage guides, slow travel retreats, solo budgets, darshan timings, and local travel tips across India.",
       url: "https://www.dourism.com/blog",
       publisher: {
         "@type": "Organization",
@@ -34,7 +40,7 @@ export default function BlogListPage() {
         headline: post.title,
         description: post.excerpt,
         datePublished: post.publishedDate,
-        image: `https://www.dourism.com${post.coverImage}`,
+        image: resolveImageUrl(post.coverImage),
         url: `https://www.dourism.com/blog/${post.slug}`,
       })),
     }),
@@ -42,11 +48,11 @@ export default function BlogListPage() {
   );
 
   usePageSEO({
-    title: "DOURISM Spiritual Travel Blog • Bihar & UP Pilgrimage Guides",
+    title: "DOURISM Travel Blog • Pilgrimage, Slow Travel & India Yatra Guides",
     description:
-      "Read authentic pilgrimage guides, darshan timings, itineraries, and local travel tips for Gaya Ji, Bodh Gaya, Rajgir, Varanasi, Ayodhya, Prayagraj, and Vrindavan.",
+      "Read authentic pilgrimage guides, wellness retreats, solo travel budgets, darshan timings, and itineraries across Bihar, Uttar Pradesh, and India.",
     keywords:
-      "Bihar spiritual travel blog, UP yatra guide, Gaya Ji Pind Daan vidhi, Kashi itinerary, Ayodhya darshan guide, Mathura Vrindavan guide, Prayagraj Sangam guide, Vaishali Kesaria guide",
+      "Bihar spiritual travel blog, UP yatra guide, India solo travel cost, slow travel homestays India, Gaya Ji Pind Daan vidhi, Kashi itinerary, Ayodhya darshan guide",
     canonicalPath: "/blog",
     ogImage: "https://www.dourism.com/images/logo.png",
     schema: blogSchema,
@@ -94,8 +100,8 @@ export default function BlogListPage() {
           <h1 className="text-2xl sm:text-5xl font-bold tracking-tight leading-tight">
             Sacred Travel Guides & Local Wisdom
           </h1>
-          <p className="max-w-2xl mx-auto text-xs sm:text-base opacity-85 line-clamp-2 sm:line-clamp-none">
-            Practical temple timings, ritual guides, and peaceful itineraries to help families plan stress-free yatras across Bihar and Uttar Pradesh.
+          <p className="max-w-2xl mx-auto text-xs sm:text-base opacity-85">
+            Practical temple timings, slow-travel retreats, solo budgets, and peaceful itineraries across Bihar, Uttar Pradesh, and India.
           </p>
 
           {/* Search & Horizontal Category Pills */}
@@ -104,7 +110,7 @@ export default function BlogListPage() {
               <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4 absolute left-3 sm:left-3.5 top-2.5 sm:top-3.5 opacity-60" />
               <input
                 type="text"
-                placeholder="Search Pind Daan, Kashi, Ram Mandir, Rajgir..."
+                placeholder="Search Pind Daan, Kashi, Coorg, Solo Cost, Ram Mandir..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 className="w-full glass-panel-strong rounded-xl pl-8 sm:pl-10 pr-8 sm:pr-10 py-2 sm:py-3 text-xs sm:text-base outline-none placeholder:text-[#4A4A4A]/60"
@@ -140,14 +146,14 @@ export default function BlogListPage() {
           </div>
         </section>
 
-        {/* Blog Cards Grid (2-Column Compact on Mobile -> 4 Guides Visible at Once!) */}
+        {/* Blog Cards Grid (1-Column on Mobile for clean readability, 2-Column on Tablet/Desktop) */}
         {filteredPosts.length === 0 ? (
           <div className="glass-panel rounded-2xl sm:rounded-3xl p-8 sm:p-10 text-center space-y-2.5 sm:space-y-3">
             <p className="text-base sm:text-lg font-bold">
               No matching travel guides found
             </p>
             <p className="text-xs sm:text-sm opacity-80">
-              Try another temple name or reset your search and category filter.
+              Try another destination name or reset your search and category filter.
             </p>
             <button
               type="button"
@@ -161,7 +167,7 @@ export default function BlogListPage() {
             </button>
           </div>
         ) : (
-          <section className="grid grid-cols-2 gap-3 sm:gap-6">
+          <section className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
             {filteredPosts.map((post) => (
               <Link
                 key={post.slug}
@@ -169,44 +175,51 @@ export default function BlogListPage() {
                 className="glass-panel rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col justify-between transition-transform hover:-translate-y-1 group"
               >
                 <div>
-                  <div className="h-28 sm:h-56 overflow-hidden relative">
+                  <div className="h-44 sm:h-56 overflow-hidden relative bg-white/40">
                     <img
-                      src={post.coverImage}
+                      src={post.coverImage || "/images/logo.png"}
                       alt={post.title}
+                      loading="lazy"
+                      onError={(e) => {
+                        e.currentTarget.onerror = null;
+                        e.currentTarget.src = "/images/logo.png";
+                        e.currentTarget.className =
+                          "w-full h-full object-contain p-8 bg-white/50";
+                      }}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <span className="absolute top-2 left-2 sm:top-3 sm:left-3 glass-panel-strong text-[9px] sm:text-xs font-semibold px-2 py-0.5 sm:px-3 sm:py-1 rounded-full max-w-[85%] truncate">
+                    <span className="absolute top-3 left-3 glass-panel-strong text-xs font-semibold px-3 py-1 rounded-full">
                       {post.category}
                     </span>
                   </div>
 
-                  <div className="p-3 sm:p-6 space-y-1.5 sm:space-y-3">
-                    <div className="flex items-center gap-1.5 sm:gap-3 text-[10px] sm:text-xs opacity-75 font-medium">
+                  <div className="p-4 sm:p-6 space-y-2 sm:space-y-3">
+                    <div className="flex items-center gap-2.5 text-xs opacity-75 font-medium">
                       <span className="flex items-center gap-1">
-                        <Clock className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />{" "}
+                        <Clock className="w-3.5 h-3.5 shrink-0" />{" "}
                         {post.readTime}
                       </span>
-                      <span className="hidden sm:inline">•</span>
-                      <span className="hidden sm:inline">{post.publishedDate}</span>
+                      <span>•</span>
+                      <span>{post.publishedDate}</span>
                     </div>
 
-                    <h2 className="text-xs sm:text-2xl font-bold leading-snug line-clamp-2 group-hover:underline">
+                    <h2 className="text-base sm:text-2xl font-bold leading-snug group-hover:underline">
                       {post.title}
                     </h2>
 
-                    <p className="text-[11px] sm:text-sm opacity-85 leading-relaxed line-clamp-2 sm:line-clamp-3">
+                    <p className="text-xs sm:text-sm opacity-85 leading-relaxed line-clamp-3">
                       {post.excerpt}
                     </p>
                   </div>
                 </div>
 
-                <div className="px-3 pb-3 sm:px-6 sm:pb-6 pt-1 sm:pt-2 flex items-center justify-between">
-                  <span className="hidden sm:inline text-xs font-medium opacity-75">
-                    {post.author}
+                <div className="px-4 pb-4 sm:px-6 sm:pb-6 pt-2 flex items-center justify-between">
+                  <span className="text-xs font-medium opacity-75">
+                    {post.author || "Apurva Priyadarshi"}
                   </span>
-                  <span className="w-full sm:w-auto inline-flex items-center justify-center gap-1 sm:gap-1.5 px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg sm:rounded-xl text-[11px] sm:text-sm font-semibold bg-white/85 group-hover:bg-white transition shadow-sm">
+                  <span className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/85 group-hover:bg-white transition shadow-sm">
                     <span>Read Guide</span>
-                    <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4" />
+                    <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   </span>
                 </div>
               </Link>

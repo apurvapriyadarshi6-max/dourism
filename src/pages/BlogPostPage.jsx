@@ -18,8 +18,16 @@ import {
 } from "lucide-react";
 import Layout, { WHATSAPP_NUMBER } from "../components/Layout";
 import { usePageSEO } from "../utils/seo";
+import { formatDualPrice, useLiveUsdRate } from "../utils/currency";
+
+function resolveImageUrl(path) {
+  if (!path) return "https://www.dourism.com/images/logo.png";
+  if (/^https?:\/\//i.test(path)) return path;
+  return `https://www.dourism.com${path.startsWith("/") ? path : `/${path}`}`;
+}
 
 export default function BlogPostPage() {
+  const usdRate = useLiveUsdRate();
   const { slug } = useParams();
   const post = BLOG_POSTS.find((p) => p.slug === slug);
   const [openFaqIdx, setOpenFaqIdx] = useState(0);
@@ -46,7 +54,7 @@ export default function BlogPostPage() {
         "@type": "BlogPosting",
         headline: post.title,
         description: post.metaDescription || post.excerpt,
-        image: `https://www.dourism.com${post.coverImage}`,
+        image: resolveImageUrl(post.coverImage),
         url: `https://www.dourism.com/blog/${post.slug}`,
         datePublished: post.publishedDate,
         author: {
@@ -94,7 +102,7 @@ export default function BlogPostPage() {
     keywords: post ? post.keywords || "" : "",
     canonicalPath: post ? `/blog/${post.slug}` : "/blog",
     ogImage: post
-      ? `https://www.dourism.com${post.coverImage}`
+      ? resolveImageUrl(post.coverImage)
       : "https://www.dourism.com/images/logo.png",
     schema: seoSchema,
     noIndex: !post,
@@ -119,7 +127,7 @@ export default function BlogPostPage() {
   }
 
   return (
-    <Layout backgroundImage={post.coverImage}>
+    <Layout backgroundImage={post.coverImage || "/images/logo.png"}>
       <main className="max-w-4xl mx-auto px-3 sm:px-4 py-4 sm:py-10 space-y-4 sm:space-y-8">
         {/* Top Bar */}
         <div className="flex items-center justify-between gap-2">
@@ -136,10 +144,16 @@ export default function BlogPostPage() {
 
         {/* Main Article Container */}
         <article className="glass-panel rounded-2xl sm:rounded-3xl overflow-hidden">
-          <div className="h-44 sm:h-80 overflow-hidden">
+          <div className="h-44 sm:h-80 overflow-hidden bg-white/40">
             <img
-              src={post.coverImage}
+              src={post.coverImage || "/images/logo.png"}
               alt={post.title}
+              onError={(e) => {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src = "/images/logo.png";
+                e.currentTarget.className =
+                  "w-full h-full object-contain p-8 bg-white/50";
+              }}
               className="w-full h-full object-cover"
             />
           </div>
@@ -147,7 +161,8 @@ export default function BlogPostPage() {
           <div className="p-4 sm:p-10 space-y-4 sm:space-y-6">
             <div className="flex flex-wrap items-center gap-2.5 sm:gap-4 text-[11px] sm:text-xs font-semibold opacity-80">
               <span className="flex items-center gap-1">
-                <User className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> {post.author}
+                <User className="w-3 h-3 sm:w-3.5 sm:h-3.5" />{" "}
+                {post.author || "Apurva Priyadarshi"}
               </span>
               <span className="flex items-center gap-1">
                 <Calendar className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> {post.publishedDate}
@@ -165,7 +180,7 @@ export default function BlogPostPage() {
               {post.excerpt}
             </p>
 
-            {/* Article Sections */}
+            {/* Article Sections (Supports both `sections` and `{ heading, body }` `content` structures) */}
             <div className="space-y-5 sm:space-y-8 pt-1 sm:pt-2">
               {Array.isArray(post.sections) && post.sections.length > 0
                 ? post.sections.map((sec, idx) => (
@@ -198,14 +213,32 @@ export default function BlogPostPage() {
                     </section>
                   ))
                 : Array.isArray(post.content) &&
-                  post.content.map((para, idx) => (
-                    <p
-                      key={idx}
-                      className="text-xs sm:text-base leading-relaxed opacity-90"
-                    >
-                      {para}
-                    </p>
-                  ))}
+                  post.content.map((item, idx) => {
+                    if (typeof item === "string") {
+                      return (
+                        <p
+                          key={idx}
+                          className="text-xs sm:text-base leading-relaxed opacity-90"
+                        >
+                          {item}
+                        </p>
+                      );
+                    }
+                    return (
+                      <section key={idx} className="space-y-2 sm:space-y-3">
+                        {item.heading && (
+                          <h2 className="text-base sm:text-2xl font-bold">
+                            {item.heading}
+                          </h2>
+                        )}
+                        {item.body && (
+                          <p className="text-xs sm:text-base leading-relaxed opacity-90 whitespace-pre-line">
+                            {item.body}
+                          </p>
+                        )}
+                      </section>
+                    );
+                  })}
             </div>
 
             {/* Compact Accordion FAQ Section */}
@@ -260,7 +293,13 @@ export default function BlogPostPage() {
                 </span>
                 <h3 className="text-base sm:text-2xl font-bold leading-snug">
                   {relatedPlace.name} Packages (
-                  {relatedPlace.packages?.[0]?.price || "Custom"} onwards)
+                  {relatedPlace.packages?.[0]?.price
+                    ? formatDualPrice(relatedPlace.packages[0].price, {
+                        compact: true,
+                        rate: usdRate,
+                      })
+                    : "Custom"}{" "}
+                  onwards)
                 </h3>
                 <p className="text-xs sm:text-sm opacity-85">
                   Includes verified local guide, clean family stay, and custom itinerary.
@@ -307,7 +346,7 @@ export default function BlogPostPage() {
           </section>
         )}
 
-        {/* More Related Pilgrim Guides (2-Column Grid) */}
+        {/* More Related Pilgrim Guides (1-Col on Mobile, 2-Col on Tablet/Desktop) */}
         {relatedPosts.length > 0 && (
           <section className="space-y-2.5 sm:space-y-4">
             <div className="flex items-center justify-between px-1">
@@ -319,7 +358,7 @@ export default function BlogPostPage() {
                 See All <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
-            <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-4">
               {relatedPosts.map((rPost) => (
                 <Link
                   key={rPost.slug}
@@ -330,7 +369,7 @@ export default function BlogPostPage() {
                     <span className="text-[10px] font-semibold opacity-70">
                       {rPost.category}
                     </span>
-                    <h3 className="text-xs sm:text-sm font-bold leading-snug line-clamp-2">
+                    <h3 className="text-xs sm:text-sm font-bold leading-snug">
                       {rPost.title}
                     </h3>
                   </div>
