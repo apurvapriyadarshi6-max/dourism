@@ -26,6 +26,35 @@ function resolveImageUrl(path) {
   return `https://www.dourism.com${path.startsWith("/") ? path : `/${path}`}`;
 }
 
+function AdSenseSlot({ adSlot = "YOUR_AD_SLOT_ID", className = "" }) {
+  useEffect(() => {
+    try {
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    } catch {
+      // AdSense script not loaded or blocked in local/preview environment
+    }
+  }, []);
+
+  return (
+    <div
+      aria-label="Sponsored Advertisement"
+      className={`glass-panel-strong rounded-2xl p-3 sm:p-4 text-center space-y-1.5 ${className}`}
+    >
+      <span className="block text-[10px] font-semibold uppercase tracking-widest opacity-60">
+        Advertisement
+      </span>
+      <ins
+        className="adsbygoogle block"
+        style={{ display: "block" }}
+        data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+        data-ad-slot={adSlot}
+        data-ad-format="auto"
+        data-full-width-responsive="true"
+      />
+    </div>
+  );
+}
+
 export default function BlogPostPage() {
   const usdRate = useLiveUsdRate();
   const { slug } = useParams();
@@ -126,6 +155,14 @@ export default function BlogPostPage() {
     );
   }
 
+  const hasSections = Array.isArray(post.sections) && post.sections.length > 0;
+  const contentLength = hasSections
+    ? post.sections.length
+    : Array.isArray(post.content)
+    ? post.content.length
+    : 0;
+  const midAdIndex = contentLength >= 2 ? 1 : -1;
+
   return (
     <Layout backgroundImage={post.coverImage}>
       <main className="max-w-4xl mx-auto px-3 sm:px-4 py-4 sm:py-10 space-y-4 sm:space-y-8">
@@ -178,61 +215,66 @@ export default function BlogPostPage() {
 
             {/* Article Sections (Supports both `sections` and `{ heading, body }` `content` structures) */}
             <div className="space-y-5 sm:space-y-8 pt-1 sm:pt-2">
-              {Array.isArray(post.sections) && post.sections.length > 0
+              {hasSections
                 ? post.sections.map((sec, idx) => (
-                    <section key={idx} className="space-y-2 sm:space-y-3">
-                      <h2 className="text-base sm:text-2xl font-bold">
-                        {sec.heading}
-                      </h2>
-                      {Array.isArray(sec.paragraphs) &&
-                        sec.paragraphs.map((para, pIdx) => (
-                          <p
-                            key={pIdx}
-                            className="text-xs sm:text-base leading-relaxed opacity-90"
-                          >
-                            {para}
-                          </p>
-                        ))}
-                      {Array.isArray(sec.bullets) && (
-                        <ul className="space-y-1.5 sm:space-y-2 pt-0.5">
-                          {sec.bullets.map((bullet, bIdx) => (
-                            <li
-                              key={bIdx}
-                              className="glass-panel-strong rounded-xl p-2.5 sm:p-3.5 text-xs sm:text-sm flex items-start gap-2 sm:gap-2.5"
+                    <div key={idx} className="space-y-5 sm:space-y-8">
+                      <section className="space-y-2 sm:space-y-3">
+                        <h2 className="text-base sm:text-2xl font-bold">
+                          {sec.heading}
+                        </h2>
+                        {Array.isArray(sec.paragraphs) &&
+                          sec.paragraphs.map((para, pIdx) => (
+                            <p
+                              key={pIdx}
+                              className="text-xs sm:text-base leading-relaxed opacity-90"
                             >
-                              <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 mt-0.5" />
-                              <span>{bullet}</span>
-                            </li>
+                              {para}
+                            </p>
                           ))}
-                        </ul>
-                      )}
-                    </section>
+                        {Array.isArray(sec.bullets) && (
+                          <ul className="space-y-1.5 sm:space-y-2 pt-0.5">
+                            {sec.bullets.map((bullet, bIdx) => (
+                              <li
+                                key={bIdx}
+                                className="glass-panel-strong rounded-xl p-2.5 sm:p-3.5 text-xs sm:text-sm flex items-start gap-2 sm:gap-2.5"
+                              >
+                                <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 mt-0.5" />
+                                <span>{bullet}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </section>
+                      {idx === midAdIndex && <AdSenseSlot />}
+                    </div>
                   ))
                 : Array.isArray(post.content) &&
                   post.content.map((item, idx) => {
-                    if (typeof item === "string") {
-                      return (
-                        <p
-                          key={idx}
-                          className="text-xs sm:text-base leading-relaxed opacity-90"
-                        >
+                    const node =
+                      typeof item === "string" ? (
+                        <p className="text-xs sm:text-base leading-relaxed opacity-90">
                           {item}
                         </p>
+                      ) : (
+                        <section className="space-y-2 sm:space-y-3">
+                          {item.heading && (
+                            <h2 className="text-base sm:text-2xl font-bold">
+                              {item.heading}
+                            </h2>
+                          )}
+                          {item.body && (
+                            <p className="text-xs sm:text-base leading-relaxed opacity-90 whitespace-pre-line">
+                              {item.body}
+                            </p>
+                          )}
+                        </section>
                       );
-                    }
+
                     return (
-                      <section key={idx} className="space-y-2 sm:space-y-3">
-                        {item.heading && (
-                          <h2 className="text-base sm:text-2xl font-bold">
-                            {item.heading}
-                          </h2>
-                        )}
-                        {item.body && (
-                          <p className="text-xs sm:text-base leading-relaxed opacity-90 whitespace-pre-line">
-                            {item.body}
-                          </p>
-                        )}
-                      </section>
+                      <div key={idx} className="space-y-5 sm:space-y-8">
+                        {node}
+                        {idx === midAdIndex && <AdSenseSlot />}
+                      </div>
                     );
                   })}
             </div>
