@@ -14,7 +14,7 @@
   ],
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/((?!ads\\.txt$|sitemap\\.xml$|robots\\.txt$).*)",
       "destination": "/index.html"
     }
   ]
