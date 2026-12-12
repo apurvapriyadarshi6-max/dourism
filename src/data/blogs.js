@@ -2,120 +2,206 @@ export const BLOG_POSTS = [
   {
     slug: "coorg-darjeeling-slow-travel-homestay-retreat-guide-india",
     title: "Coorg & Darjeeling Slow Travel Guide: Coffee Estates, Tea Gardens & Cozy Homestays",
-    excerpt:
-      "Why Coorg and Darjeeling are India's top trending destinations—explore slow morning estate walks, heritage toy trains, and verified family homestay budgets in INR & USD.",
+    metaDescription:
+      "Why Coorg and Darjeeling are top trending destinations—explore slow morning estate walks, heritage toy trains, and verified family homestay budgets in INR & USD.",
+    keywords:
+      "Coorg slow travel guide, Darjeeling tea garden homestay, coffee plantation stay India, hill station homestay budget INR USD",
     category: "Slow Travel & Homestays",
     readTime: "6 min read",
     publishedDate: "December 12, 2026",
+    author: "Apurva Priyadarshi • DOURISM Editorial",
     relatedPlaceId: "varanasi",
-    coverImage:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Darjeeling_tea_estate.jpg/1280px-Darjeeling_tea_estate.jpg",
-    content: [
+    excerpt:
+      "Instead of rushing through crowded commercial resorts, travelers are choosing mist-covered plantation homestays in Coorg and Darjeeling for unhurried mornings and local hospitality.",
+    sections: [
       {
-        heading: "Why Hill-Station Homestays Are Leading India's Travel Shift",
-        body: "Instead of crowded commercial resorts, travelers across India and abroad are choosing mist-covered plantation homestays in Coorg (Kodagu) and Darjeeling—spending unhurried mornings amid coffee blossoms, Himalayan tea gardens, and local home-cooked food.",
+        heading: "1. Why Hill-Station Homestays Are Leading India's Slow Travel Shift",
+        paragraphs: [
+          "Travelers across India and international visitors are increasingly stepping away from exhausting checklist itineraries toward slow travel, nature retreats, and warm family-run homestays.",
+          "Both Coorg (Kodagu) in Karnataka and Darjeeling in West Bengal offer crisp air, scenic trails, and local home-cooked meals that make multi-day stays restful.",
+        ],
+        bullets: [
+          "Coorg (Western Ghats): Known for misty coffee estates, Abbey Falls, Dubare elephant camp, and Raja's Seat sunset views.",
+          "Darjeeling (Eastern Himalayas): Famous for Tiger Hill sunrise views, Happy Valley tea gardens, and the heritage Himalayan Railway.",
+          "Indicative Budget: A 3-Day / 2-Night stay typically ranges around ₹7,500 – ₹12,500 (~$88 – $147 USD) per person depending on stay tier and cab.",
+        ],
       },
       {
-        heading: "1. Coorg (Karnataka): Coffee Plantations, Abbey Falls & Kodava Hospitality",
-        body: "Set in the Western Ghats, Coorg offers misty forest trails, Dubare elephant camp visits, Raja's Seat sunset views, and warm family estate stays. A 3-Day / 2-Night Coorg slow retreat typically costs around ₹7,500 – ₹11,000 (~$88 – $130 USD) per person including homestay and local cab.",
+        heading: "2. Pairing Mountain Retreats with Sacred Heritage Circuits",
+        paragraphs: [
+          "Many domestic and international travelers flying into Kolkata or Bengaluru also pair hill-station retreats with heritage and spiritual journeys in Varanasi (Kashi), Ayodhya, or Bodh Gaya.",
+          "Combining mountain calm with river ghats and ancient temples gives a balanced mix of outdoor relaxation and cultural depth.",
+        ],
+        bullets: [
+          "Route Idea: Darjeeling → Kolkata → Varanasi (Kashi) & Bodh Gaya for a mix of Himalayan tea hills and sacred heritage.",
+          "Booking Tip: Confirm homestay room location, local cab transfers, and meal inclusions in advance.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How many days are ideal for a slow trip to Coorg or Darjeeling?",
+        answer:
+          "A 3-day to 4-day trip is ideal for slow walks through estates, viewpoints, and local markets without rushing every hour.",
       },
       {
-        heading: "2. Darjeeling (West Bengal): Himalayan Sunrise, Tea Estates & Heritage Toy Train",
-        body: "Watch the first golden rays hit Kanchenjunga from Tiger Hill, ride the UNESCO-listed Darjeeling Himalayan Railway, and walk through Happy Valley tea estates. A 3-Day / 2-Night Darjeeling getaway generally averages ₹8,000 – ₹12,500 (~$94 – $147 USD) per person.",
-      },
-      {
-        heading: "How to Pair Nature Retreats with Spiritual Heritage",
-        body: "Many international travelers flying into Kolkata or Bengaluru combine Darjeeling's Himalayan calm with a direct overnight train or short flight to Varanasi (Kashi) and Bodh Gaya—blending mountain slow travel with timeless river and temple heritage.",
+        question: "Are family homestays good for slow travel?",
+        answer:
+          "Yes, family homestays offer quieter surroundings, home-style meals, and local guidance on nearby trails and viewpoints.",
       },
     ],
   },
   {
     slug: "solo-travel-india-cost-guide-kashmir-spiti-varanasi",
     title: "Solo Travel Cost in India: Complete Budget & Safety Guide for Kashmir, Spiti & Kashi",
-    excerpt:
-      "Planning a solo adventure across India? Compare real daily budgets in INR (₹) & USD ($), verified homestay tips, and smart transit routes across Kashmir, Spiti Valley, and Varanasi.",
+    metaDescription:
+      "Planning a solo adventure across India? Compare real daily budgets in INR & USD, verified homestay tips, and smart routes across Kashmir, Spiti Valley, and Varanasi.",
+    keywords:
+      "solo travel cost India, solo trip budget Kashmir Spiti Varanasi, solo travel safety India, homestay solo budget INR USD",
     category: "Solo Travel Guide",
     readTime: "7 min read",
     publishedDate: "December 12, 2026",
+    author: "Apurva Priyadarshi • DOURISM Editorial",
     relatedPlaceId: "varanasi",
-    coverImage:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Key_Monastery%2C_Spiti_Valley.jpg/1280px-Key_Monastery%2C_Spiti_Valley.jpg",
-    content: [
+    excerpt:
+      "Solo travel across India has become easier with faster rail links, verified local guides, and family homestays—here is how to budget smartly across mountains and sacred cities.",
+    sections: [
       {
-        heading: "The Rise of Solo & Community Travel Across India",
-        body: "From high-altitude Himalayan valleys to ancient river ghats, solo travel in India has become smoother thanks to better Vande Bharat rail connectivity, transparent local guides, and verified family-run homestays.",
+        heading: "1. Daily Solo Budget Breakdown Across Popular Routes",
+        paragraphs: [
+          "Solo budgets vary widely depending on altitude, season, and whether you use shared transport, private cabs, or family homestays.",
+          "Setting a realistic daily range for stay, meals, local transit, and guided walks prevents unexpected expenses mid-trip.",
+        ],
+        bullets: [
+          "Kashmir (Srinagar, Gulmarg, Pahalgam): Roughly ₹2,800 – ₹4,200 (~$33 – $50 USD) per day for stay, meals, and local/shared transport.",
+          "Spiti Valley (Kaza, Monasteries): Roughly ₹2,200 – ₹3,500 (~$26 – $41 USD) per day during open summer/early-autumn months with gradual acclimatization.",
+          "Varanasi & Ayodhya Cultural Trail: Roughly ₹1,800 – ₹2,800 (~$21 – $33 USD) per day with walkable ghats, morning boat rides, and verified local guides.",
+        ],
       },
       {
-        heading: "1. Kashmir Solo Itinerary (Srinagar, Gulmarg & Pahalgam)",
-        body: "Stay in a traditional Nigeen Lake houseboat or local family guesthouse, explore Mughal gardens, and take the Gulmarg Gondola. Solo daily budget: ₹2,800 – ₹4,200 (~$33 – $50 USD) per day including stay, meals, and shared/local transport.",
+        heading: "2. Practical Safety & Planning Habits for Solo Travelers",
+        paragraphs: [
+          "Solo travelers get the smoothest experience when they keep flexible buffers for weather or transit delays and book trusted local support for early-morning or remote routes.",
+        ],
+        bullets: [
+          "Keep digital and physical copies of ID/passport and emergency contacts handy.",
+          "Choose verified family homestays or well-reviewed stays near main transit/temple corridors.",
+          "Share cab or boat details with family or trusted contacts before starting early-morning outings.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is Varanasi good for solo travelers?",
+        answer:
+          "Yes, Varanasi has walkable ghats, active morning boat rides, and local guides who help solo visitors navigate temple lanes and cultural spots smoothly.",
       },
       {
-        heading: "2. Spiti Valley High-Altitude Circuit (Kaza, Key Monastery & Chandratal)",
-        body: "Ideal for slow mountain explorers between May and October. Acclimatize gradually in Kaza, stay in warm mud-brick homestays, and visit centuries-old monasteries. Solo daily budget: ₹2,200 – ₹3,500 (~$26 – $41 USD) per day.",
-      },
-      {
-        heading: "3. Varanasi & Ayodhya Cultural Solo Trail",
-        body: "For solo travelers seeking culture, photography, and spiritual depth without high-altitude logistics, Varanasi (Kashi) and Ayodhya offer walkable ghats, morning boat rides, and verified local guides starting around ₹1,800 – ₹2,800 (~$21 – $33 USD) per day.",
+        question: "How can solo travelers keep costs down in India?",
+        answer:
+          "Traveling off-peak, using trains or shared transfers where practical, and staying in verified homestays help keep daily costs predictable.",
       },
     ],
   },
   {
     slug: "best-1-to-2-day-weekend-micro-trips-india-near-major-cities",
     title: "Best 1-to-2 Day Weekend Micro-Trips in India: Quick Escapes Near Delhi, Mumbai, Bengaluru & Lucknow",
-    excerpt:
-      "No long vacation needed—explore the top 48-hour weekend road trips and train getaways across India with realistic budgets in INR & USD.",
+    metaDescription:
+      "Short on leave? Explore the top 1-to-2 day weekend micro-trips across India with realistic budgets in INR & USD and quick route ideas.",
+    keywords:
+      "1 day trip near me India, 2 day weekend getaway India, micro trips near Delhi Mumbai Bengaluru Lucknow, weekend pilgrimage trips",
     category: "Weekend Micro-Trips",
     readTime: "5 min read",
     publishedDate: "December 12, 2026",
+    author: "Apurva Priyadarshi • DOURISM Editorial",
     relatedPlaceId: "mathura-vrindavan",
-    coverImage:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Keshi_Ghat%2C_Vrindavan.jpg/1280px-Keshi_Ghat%2C_Vrindavan.jpg",
-    content: [
+    excerpt:
+      "Short 1-to-2 day micro-trips let you recharge over a weekend without taking long leave—ideal for quick cultural, hill, and spiritual escapes.",
+    sections: [
       {
-        heading: "Why 48-Hour Micro-Trips Are Trending Across Indian Metros",
-        body: "Short 1-to-2 day trips require zero long-leave approvals and minimal packing—making them the top choice for weekend travelers from Delhi NCR, Mumbai, Pune, Bengaluru, and Lucknow.",
+        heading: "1. Why 1-to-2 Day Micro-Trips Are So Popular",
+        paragraphs: [
+          "Many travelers prefer frequent short getaways of 24 to 48 hours near their city rather than waiting months for a week-long vacation.",
+          "Picking a single nearby hub or two close stops keeps road/rail travel time low and maximizes actual time on the ground.",
+        ],
+        bullets: [
+          "Near Delhi NCR: Mathura–Vrindavan or Rishikesh for 1–2 day temple, ghat, and yoga/nature getaways (around ₹3,200 – ₹5,500 / ~$38 – $65 USD).",
+          "Near Mumbai & Pune: Sahyadri hills, Lonavala, or Mahabaleshwar for 1-day drives and viewpoints.",
+          "Near Lucknow & Prayagraj: Ayodhya Dham and Varanasi corridors for 2-day cultural and riverfront yatras.",
+        ],
       },
       {
-        heading: "1. Near Delhi NCR: Mathura–Vrindavan & Rishikesh (1 to 2 Days)",
-        body: "Drive 2.5 hours down the Yamuna Expressway to Mathura and Vrindavan for serene Yamuna ghat walks, Banke Bihari darshan, and evening temple aarti—or head north to Rishikesh for Ganga-side yoga and forest trails. Typical weekend budget: ₹3,200 – ₹5,500 (~$38 – $65 USD) per person.",
+        heading: "2. How to Make a 48-Hour Trip Feel Unhurried",
+        paragraphs: [
+          "On a short weekend trip, avoid packing too many distant spots into one afternoon. Start early in the morning and keep one calm evening by a river ghat, lake, or viewpoint.",
+        ],
+        bullets: [
+          "Leave early in the morning to beat highway traffic and temple queues.",
+          "Pre-plan your top 2–3 stops per day and leave room for local meals and rest.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How many places should I include in a 2-day weekend trip?",
+        answer:
+          "Stick to 1 main destination or 2 closely connected stops (such as Mathura and Vrindavan) so most of your weekend goes into experiencing the place rather than sitting in transit.",
       },
       {
-        heading: "2. Near Mumbai & Pune: Lonavala, Mahabaleshwar & Sahyadri Trails (1 Day)",
-        body: "Early-morning misty drives through the Western Ghats offer waterfall viewpoints, strawberry farms, and heritage fort hikes within 2 to 3 hours of Mumbai and Pune.",
-      },
-      {
-        heading: "3. Near Lucknow & Prayagraj: Ayodhya Dham & Kashi Corridor (2 Days)",
-        body: "Connected by fast expressways and Vande Bharat trains, a weekend circuit linking Ayodhya's Saryu ghats with Varanasi's sunrise boat rides delivers one of India's richest cultural experiences in just 48 hours.",
+        question: "What is the best way to plan a 1-day trip with family?",
+        answer:
+          "Start early, carry water and light snacks, and keep walking distances manageable for children and senior citizens.",
       },
     ],
   },
   {
     slug: "how-to-plan-india-trip-with-ai-dual-currency-budget-guide",
     title: "How to Plan an India Trip Using Smart Cost Estimators & AI: Complete INR & USD Guide",
-    excerpt:
-      "Avoid hidden tourist markups—learn how domestic and international travelers use instant cost calculators, live INR-to-USD pricing, and local guides to plan stress-free India trips.",
+    metaDescription:
+      "Learn how travelers combine AI itinerary planning, live INR & USD cost calculators, and verified local guides to plan stress-free trips across India.",
+    keywords:
+      "AI trip planning India, dual currency travel budget INR USD, yatra cost estimator India, plan spiritual trip India",
     category: "Smart Travel Planning",
     readTime: "5 min read",
     publishedDate: "December 12, 2026",
+    author: "Apurva Priyadarshi • DOURISM Editorial",
     relatedPlaceId: "ayodhya",
-    coverImage:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Saryu_Ghat_Ayodhya.jpg/1280px-Saryu_Ghat_Ayodhya.jpg",
-    content: [
+    excerpt:
+      "AI tools and instant cost estimators make itinerary drafting fast, while real-time INR & USD budgets and verified local coordinators make on-ground execution smooth.",
+    sections: [
       {
-        heading: "Why Travelers Are Combining AI Itineraries with Verified Local Hosts",
-        body: "AI tools make it effortless to compare routes, train connections, and seasonal weather across India—but on the ground, clean family homestays, honest cab rates, and verified local guides turn a digital plan into a smooth real-world journey.",
+        heading: "1. Combining AI Itineraries with Real On-Ground Budgets",
+        paragraphs: [
+          "AI tools are great for generating route ideas, checking seasonal weather, and listing must-see spots in seconds—but turning an AI draft into a real trip requires accurate pricing and local ground realities.",
+          "Checking both INR (₹) and USD ($) estimates helps domestic families and international visitors compare stay tiers, group sizes, and travel durations clearly.",
+        ],
+        bullets: [
+          "Compare stay options (family homestay vs. hotel), cab type, and number of days before locking a budget.",
+          "Account for temple darshan queues, seasonal weather, and realistic intercity travel hours.",
+        ],
       },
       {
-        heading: "1. Check Real-Time INR (₹) & USD ($) Pricing Before Booking",
-        body: "Whether you are paying in Indian Rupees or budgeting in US Dollars, Euros, or Pounds, always compare per-person package estimates against stay tier (homestay vs. 3-star hotel), private AC cab inclusions, and group discounts.",
+        heading: "2. Using DOURISM's Instant Yatra Estimator & Direct Support",
+        paragraphs: [
+          "When planning yatras across Varanasi, Ayodhya, Prayagraj, Mathura-Vrindavan, Bodh Gaya, or Gaya Ji, you can test day counts, traveler counts, and live INR + USD estimates right on DOURISM.",
+          "Once you have a rough estimate, confirming details directly over WhatsApp or email helps tailor darshan timings and family preferences.",
+        ],
+        bullets: [
+          "Adjust days and travelers in the Yatra Estimator to see indicative per-person and total estimates.",
+          "Reach out with your exact dates and group needs for a customized itinerary.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Why check both INR and USD estimates when planning a trip?",
+        answer:
+          "Viewing both INR and USD makes budgeting easier for international travelers and NRI families while keeping local Indian pricing transparent.",
       },
       {
-        heading: "2. Book Direct Local Coordinators Instead of Multi-Layer Aggregators",
-        body: "Direct WhatsApp and email coordination with verified regional hosts eliminates middleman commissions and lets you adjust darshan timings, satvik meal preferences, and senior-citizen assistance in real time.",
-      },
-      {
-        heading: "3. Try the DOURISM Instant Yatra Cost & Day Estimator",
-        body: "Planning a trip across Varanasi, Ayodhya, Prayagraj, Mathura-Vrindavan, or Bodh Gaya? Use the interactive Yatra Estimator on the DOURISM home page to calculate exact days, group savings, and live INR + USD budgets in seconds.",
+        question: "Can I customize an estimated yatra plan after checking the cost?",
+        answer:
+          "Yes, you can use the estimate as a starting point and customize your stay, pace, and temple priorities with DOURISM.",
       },
     ],
   },
