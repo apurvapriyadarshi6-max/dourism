@@ -9,7 +9,7 @@ export const VERIFIED_GUIDES = [
     languages: ["Hindi", "English", "Bhojpuri"],
     halfDayFee: "₹1,200",
     fullDayFee: "₹2,000",
-    coverImage: "/images/varanasi.jpg",
+    coverImage: "/images/localguide.png",
     specialty: "Kashi Vishwanath Corridor, 84 Ghats History & Sarnath",
     highlights: [
       "Smooth darshan routing & crowd-timing guidance",
@@ -27,7 +27,7 @@ export const VERIFIED_GUIDES = [
     languages: ["Hindi", "Sanskrit", "Magahi", "English"],
     halfDayFee: "₹1,100",
     fullDayFee: "₹1,800",
-    coverImage: "/images/gaya-ji.jpg",
+    coverImage: "/images/localguide.png",
     specialty: "Vishnupad Temple, Falgu River & Vedic Pind Daan Coordination",
     highlights: [
       "Transparent samagri checklist with zero hidden charges",
@@ -45,7 +45,7 @@ export const VERIFIED_GUIDES = [
     languages: ["English", "Hindi"],
     halfDayFee: "₹1,300",
     fullDayFee: "₹2,200",
-    coverImage: "/images/bodh-gaya.jpg",
+    coverImage: "/images/localguide.png",
     specialty: "Mahabodhi Temple, Vulture Peak (Gridhakuta) & Nalanda Ruins",
     highlights: [
       "Licensed Buddhist circuit heritage storyteller",
@@ -63,7 +63,7 @@ export const VERIFIED_GUIDES = [
     languages: ["Hindi", "English", "Awadhi"],
     halfDayFee: "₹1,100",
     fullDayFee: "₹1,900",
-    coverImage: "/images/ayodhya.jpg",
+    coverImage: "/images/localguide.png",
     specialty: "Shri Ram Janmabhoomi, Hanuman Garhi, Kanak Bhawan & Saryu Aarti",
     highlights: [
       "Exact slot & locker guidance for Ram Mandir darshan",
@@ -81,7 +81,7 @@ export const VERIFIED_GUIDES = [
     languages: ["Hindi", "English", "Braj Bhasha"],
     halfDayFee: "₹1,200",
     fullDayFee: "₹2,100",
-    coverImage: "/images/mathura-vrindavan.jpg",
+    coverImage: "/images/localguide.png",
     specialty: "Banke Bihari Ji, Krishna Janmabhoomi, Nidhivan & Govardhan",
     highlights: [
       "Navigates inner Vrindavan lanes smoothly with families",
@@ -99,7 +99,7 @@ export const VERIFIED_GUIDES = [
     languages: ["Hindi", "English"],
     halfDayFee: "₹1,000",
     fullDayFee: "₹1,700",
-    coverImage: "/images/prayagraj.jpg",
+    coverImage: "/images/localguide.png",
     specialty: "Triveni Sangam Boat Coordination, Bade Hanuman Ji & Akshayavat",
     highlights: [
       "Arranges safe, fixed-rate boats from Arail or Sangam Ghat",

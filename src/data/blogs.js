@@ -64,7 +64,7 @@ export const BLOG_POSTS = [
     readTime: "7 min read",
     publishedDate: "December 12, 2026",
     author: "Apurva Priyadarshi • DOURISM Editorial",
-    coverImage: "/images/bodhgaya 2.jpg",
+    coverImage: "/images/spiti.jpg",
     excerpt:
       "Practical daily cost ranges in INR & USD, homestay stay tips, and solo safety habits for exploring mountain circuits and sacred river cities in India.",
     sections: [
