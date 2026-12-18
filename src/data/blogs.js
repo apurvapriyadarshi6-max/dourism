@@ -1,5 +1,108 @@
 export const BLOG_POSTS = [
   {
+    slug: "silent-retreats-sleep-tourism-india-digital-detox-guide",
+    title: "Silent Retreats & Sleep Tourism in India: Best Quiet Stays & Digital Detox Guide (2026–2027)",
+    metaDescription:
+      "Discover the rising trend of sleep tourism and silent retreats in India. Explore restful hill stays, digital detox tips, and realistic INR & USD budgets for burnout recovery.",
+    keywords:
+      "sleep tourism India, silent retreat India, digital detox homestay India, quiet vacation spots India, calm travel guide INR USD",
+    category: "Trending Travel Styles",
+    readTime: "6 min read",
+    publishedDate: "December 18, 2026",
+    author: "Apurva Priyadarshi • DOURISM Editorial",
+    coverImage: "/images/darjeling.jpg",
+    relatedPlaceId: "bodh-gaya",
+    excerpt:
+      "Tired of rushed sightseeing checklists? Explore India's fast-growing sleep tourism and digital detox trend—slow mornings, phone-free hours, and restorative homestays.",
+    sections: [
+      {
+        heading: "1. Why Sleep Tourism & Digital Detox Are Trending Right Now",
+        paragraphs: [
+          "Across India, travelers dealing with screen fatigue and tight schedules are shifting away from packed 5-city itineraries toward restorative trips built around deep rest, quiet walks, and unhurried routines.",
+          "Instead of chasing crowded landmarks, a digital detox stay focuses on early nights, sunrise views, warm home-cooked meals, and minimal notifications."
+        ],
+        bullets: [
+          "Best Destinations for Quiet Rest: Bodh Gaya's meditation corners, Rishikesh's upper hills, Coorg coffee estates, and quiet Darjeeling tea valleys.",
+          "Indicative 3D/2N Budget: Roughly ₹6,500 – ₹10,500 (~$76 – $124 USD) per person for a calm family homestay, simple sattvic/home meals, and local walking trails.",
+          "Simple Detox Rule: Keep your phone on airplane mode from 9:00 PM to 8:00 AM and skip morning alarms for at least two days."
+        ]
+      },
+      {
+        heading: "2. How to Plan a Restful Homestay Trip Without FOMO",
+        paragraphs: [
+          "The biggest mistake on a slow retreat is filling the afternoon with long cab rides. Pick one peaceful stay surrounded by greenery or sacred calm and let the day unfold naturally."
+        ],
+        bullets: [
+          "Choose properties slightly away from main highway markets for quieter nights.",
+          "Pair one short morning walk or meditation session with reading, journaling, or simply resting on a balcony."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "What is sleep tourism?",
+        answer:
+          "Sleep tourism is a growing travel trend focused on getting deep, uninterrupted rest in quiet environments rather than packing days with tiring sightseeing."
+      },
+      {
+        question: "Is Bodh Gaya good for a quiet digital detox trip?",
+        answer:
+          "Yes, especially between November and February—early morning chanting at Mahabodhi Temple and peaceful international monasteries make it ideal for silent reflection."
+      }
+    ]
+  },
+  {
+    slug: "astro-tourism-stargazing-trips-india-hanle-spiti-kutch-guide",
+    title: "Astro-Tourism in India: Stargazing Trips to Hanle, Spiti & Rann of Kutch (Budget & Timing)",
+    metaDescription:
+      "Plan a stargazing and astro-tourism trip in India. Compare dark-sky destinations like Hanle, Spiti Valley, and Kutch with best moonless dates and INR & USD budgets.",
+    keywords:
+      "astro tourism India, stargazing trips India, Hanle dark sky reserve guide, Spiti Milky Way season, night sky travel India INR USD",
+    category: "Trending Travel Styles",
+    readTime: "6 min read",
+    publishedDate: "December 18, 2026",
+    author: "Apurva Priyadarshi • DOURISM Editorial",
+    coverImage: "/images/spiti.jpg",
+    excerpt:
+      "Escape city light pollution and witness the Milky Way with the naked eye. A practical beginner's guide to India's top dark-sky destinations, moon phase timing, and budgets.",
+    sections: [
+      {
+        heading: "1. Top Dark-Sky Destinations in India Right Now",
+        paragraphs: [
+          "Astro-tourism—traveling specifically for clear night skies, meteor showers, and Milky Way photography—has surged in popularity among young travelers and solo explorers looking for unique experiences off the regular map.",
+          "High-altitude deserts and remote white-salt plains offer minimal light pollution and crisp winter visibility."
+        ],
+        bullets: [
+          "Hanle Dark Sky Reserve (Ladakh): India's flagship dark-sky destination offering ultra-clear views of the Milky Way and constellations (~₹4,500 – ₹7,000 / ~$53 – $82 USD per day with local homestays).",
+          "Spiti Valley (Himachal Pradesh): High-altitude villages like Kaza, Langza, and Komic shine brightly during clear open months (~₹2,800 – ₹4,500 / ~$33 – $53 USD per day).",
+          "Rann of Kutch & Remote Rajasthan: Accessible winter stargazing closer to major rail/air hubs with cozy tent or village stays."
+        ]
+      },
+      {
+        heading: "2. Beginner Checklist Before Booking a Stargazing Trip",
+        paragraphs: [
+          "Even the darkest valley looks washed out during a full moon. Timing your travel window correctly matters more than expensive camera gear."
+        ],
+        bullets: [
+          "Always book around New Moon (Amavasya) dates for the brightest star and Milky Way visibility.",
+          "Carry heavy winter layers, a thermos of hot tea, and a red-light headlamp so you don't ruin your night vision."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "Do I need a DSLR camera to enjoy astro-tourism?",
+        answer:
+          "Not at all. Under dark skies like Hanle or Spiti, the Milky Way and shooting stars are clearly visible to the naked eye—and modern smartphones on a tripod capture great night-mode shots."
+      },
+      {
+        question: "What is the best moon phase for stargazing trips in India?",
+        answer:
+          "The 5-to-7 days surrounding the New Moon (Amavasya) provide the darkest skies with zero moonlight glare."
+      }
+    ]
+  },
+  {
     slug: "coorg-darjeeling-slow-travel-homestay-retreat-guide-india",
     title: "Coorg & Darjeeling Slow Travel Guide: Coffee Estates, Tea Gardens & Cozy Homestays",
     metaDescription:
