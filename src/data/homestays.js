@@ -8,7 +8,7 @@ export const VERIFIED_HOMESTAYS = [
     distanceFromTemple: "450 m from Vishnupad Temple & Falgu Ghat",
     pricePerNight: "₹1,499",
     capacity: "Up to 4 Guests (2 AC Rooms)",
-    coverImage: "/images/home stay.png",
+    coverImage: "/images/homestay.png",
     hostName: "Subodh & Family",
     rating: "4.9",
     amenities: [
@@ -29,7 +29,7 @@ export const VERIFIED_HOMESTAYS = [
     distanceFromTemple: "600 m from Mahabodhi Temple Complex",
     pricePerNight: "₹1,799",
     capacity: "Up to 3 Guests (Deluxe AC Room)",
-    coverImage: "/images/home stay.png",
+    coverImage: "/images/homestay.png",
     hostName: "Anand & Meera",
     rating: "4.9",
     amenities: [
@@ -50,7 +50,7 @@ export const VERIFIED_HOMESTAYS = [
     distanceFromTemple: "300 m from Assi Ghat • 1.8 km from Kashi Vishwanath",
     pricePerNight: "₹1,999",
     capacity: "Up to 4 Guests (Family Suite)",
-    coverImage: "/images/home stay.png",
+    coverImage: "/images/homestay.png",
     hostName: "Pt. Harishankar Tiwari & Family",
     rating: "5.0",
     amenities: [
@@ -71,7 +71,7 @@ export const VERIFIED_HOMESTAYS = [
     distanceFromTemple: "900 m from Shri Ram Janmabhoomi Gate & Hanuman Garhi",
     pricePerNight: "₹1,899",
     capacity: "Up to 5 Guests (2 Interconnected Rooms)",
-    coverImage: "/images/home stay.png",
+    coverImage: "/images/homestay.png",
     hostName: "Raghavendra & Family",
     rating: "4.9",
     amenities: [
@@ -92,7 +92,7 @@ export const VERIFIED_HOMESTAYS = [
     distanceFromTemple: "800 m from Arail Sangam Ghat",
     pricePerNight: "₹1,599",
     capacity: "Up to 4 Guests (AC Family Room)",
-    coverImage: "/images/home stay.png",
+    coverImage: "/images/homestay.png",
     hostName: "Dr. Arvind Mishra & Family",
     rating: "4.8",
     amenities: [
@@ -113,7 +113,7 @@ export const VERIFIED_HOMESTAYS = [
     distanceFromTemple: "500 m from Prem Mandir & ISKCON Vrindavan",
     pricePerNight: "₹1,799",
     capacity: "Up to 4 Guests (AC Suite)",
-    coverImage: "/images/home stay.png",
+    coverImage: "/images/homestay.png",
     hostName: "Gopal Das & Family",
     rating: "4.9",
     amenities: [
